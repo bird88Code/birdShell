@@ -21,6 +21,10 @@ async function buildPortable () {
         ...config,
         npmRebuild: false,
         artifactName: 'birdShell-' + version + '-win-x64-portable.zip',
+        extraFiles: [
+          { from: 'LICENSE', to: 'LICENSE.birdShell.txt' },
+          { from: 'node_modules/@fontsource/maple-mono/LICENSE', to: 'licenses/Maple-Mono.txt' }
+        ],
         win: {
           target: ['zip'],
           executableName: 'birdShell',
