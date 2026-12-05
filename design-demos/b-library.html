@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>birdShell · 浅色连接册</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f3ee;
+      --sidebar: #fbfaf7;
+      --surface: #fffdf9;
+      --ink: #232b28;
+      --muted: #545e58;
+      --line: #dedfd5;
+      --line-strong: #c7ccc0;
+      --accent: #9a482d;
+      --accent-soft: #f3e7de;
+      --green: #2f6954;
+      --term: #172320;
+      --term-head: #202e29;
+      --term-line: #3b4a43;
+      --sans: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+      --mono: "Cascadia Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.5 var(--sans); }
+    button, input, select { color: inherit; font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 3px;
+    }
+    [hidden], .symbols { display: none !important; }
+    .icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
+    .titlebar {
+      min-height: 61px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; gap: 16px; background: var(--surface); border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 700; letter-spacing: -.6px; white-space: nowrap; }
+    .brand .icon { width: 27px; height: 25px; color: var(--accent); stroke-width: 1.5; }
+    .title-tools, .detail-actions, .metadata, .panel-tools { display: flex; align-items: center; gap: 12px; }
+    .demo { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .demo .icon { width: 15px; height: 15px; color: var(--accent); }
+    .button {
+      min-height: 44px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; white-space: nowrap;
+      font-weight: 600;
+    }
+    .button:hover { background: var(--page); }
+    .button:disabled { cursor: default; color: #5e6961; background: #efefe8; }
+    .button.primary { border-color: #2e4c40; background: #2e4c40; color: #fffdf9; }
+    .button.primary:hover { background: #203d33; }
+    .layout { display: grid; grid-template-columns: 70px minmax(300px, 352px) minmax(0, 1fr); min-height: calc(100dvh - 61px); }
+    .rail {
+      display: flex; flex-direction: column; align-items: center; gap: 13px; padding: 21px 7px 16px;
+      border-right: 1px solid var(--line); background: #eeeee7;
+    }
+    .rail button {
+      padding: 6px 0; width: 53px; min-height: 54px; border: 0; border-radius: 8px;
+      background: none; display: grid; align-content: center; justify-items: center; gap: 3px; font-size: 12px;
+      color: var(--muted); font-weight: 600;
+    }
+    .rail button .icon { width: 20px; height: 20px; }
+    .rail button:hover { background: #e4e8df; }
+    .rail button[aria-pressed="true"] { color: #2c4f42; background: #dfe8de; }
+    .directory {
+      padding: 30px 22px 22px; display: flex; flex-direction: column;
+      background: var(--sidebar); border-right: 1px solid var(--line); min-width: 0;
+    }
+    .directory h1 { font-size: 27px; line-height: 1.15; letter-spacing: -.4px; margin: 0 0 18px; }
+    .directory-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .directory-count { color: var(--muted); font-size: 12px; margin: 0 0 18px; }
+    .search {
+      display: flex; align-items: center; gap: 9px; background: var(--surface); border: 1px solid var(--line-strong);
+      border-radius: 7px; min-height: 44px; padding: 0 11px; color: var(--muted);
+    }
+    .search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .search input { outline: none; width: 100%; min-width: 0; border: 0; background: transparent; color: var(--ink); }
+    .search input::placeholder { color: var(--muted); }
+    kbd {
+      flex: none; border: 1px solid var(--line); border-radius: 4px; padding: 1px 4px;
+      font: 12px/1.35 var(--mono); background: #f5f4ee; color: var(--muted);
+    }
+    .filters { display: flex; gap: 6px; margin: 10px 0 15px; }
+    .filters button {
+      min-height: 44px; background: transparent; border: 0; border-radius: 6px; color: var(--muted);
+      font-weight: 600; padding: 0 11px; white-space: nowrap;
+    }
+    .filters button:hover { background: #eeeee7; }
+    .filters button[aria-pressed="true"] { color: #2c4f42; background: #e5ece3; }
+    .host-group + .host-group { margin-top: 17px; }
+    .host-group h2 {
+      display: flex; align-items: center; gap: 7px; color: var(--muted);
+      font-size: 12px; margin: 0 0 7px; padding: 0 5px; font-weight: 700;
+    }
+    .host-group h2 .icon { width: 16px; height: 16px; }
+    .host {
+      min-height: 60px; width: 100%; text-align: left; background: none; border: 1px solid transparent; border-radius: 7px;
+      display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 9px;
+    }
+    .host:hover { background: #f2f1ea; }
+    .host[aria-pressed="true"] { background: var(--accent-soft); border-color: #e0c5b3; }
+    .host-mark {
+      display: grid; place-items: center; width: 32px; height: 32px; color: #58695c;
+      border: 1px solid var(--line); border-radius: 6px; background: var(--surface);
+    }
+    .host[aria-pressed="true"] .host-mark { color: var(--accent); border-color: #e0c5b3; background: #faeee5; }
+    .host-name { font-weight: 700; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .host-ip { font: 12px/1.55 var(--mono); color: var(--muted); display: block; white-space: nowrap; }
+    .host-track { width: 8px; height: 8px; border-radius: 100%; background: var(--green); margin-right: 6px; }
+    .directory-note { color: var(--muted); font-size: 12px; padding: 14px 4px 0; margin: auto 0 0; }
+    .work {
+      min-width: 0; padding: 32px clamp(22px,3.3vw,53px) 20px; display: flex; flex-direction: column;
+      background: var(--page);
+    }
+    .back { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 7px; margin: 0 0 8px; }
+    .back .icon { width: 14px; height: 14px; }
+    .workspace-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .workspace-heading h2 { font-size: clamp(30px, 3vw, 43px); letter-spacing: -.035em; line-height: 1.06; margin: 0; font-weight: 720; }
+    .metadata { color: var(--muted); margin: 11px 0 20px; flex-wrap: wrap; }
+    .metadata .address { font: 13px var(--mono); }
+    .status { color: var(--green); font-size: 12px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .workspace-tabs {
+      display: flex; gap: 22px; align-items: stretch; min-height: 45px; border-bottom: 1px solid var(--line-strong);
+      margin-bottom: 17px;
+    }
+    .workspace-tabs button {
+      display: flex; align-items: center; gap: 7px; border: 0; border-bottom: 2px solid transparent;
+      background: transparent; font-weight: 650; color: var(--muted); padding: 0 8px; white-space: nowrap;
+    }
+    .workspace-tabs button:hover { color: var(--ink); }
+    .workspace-tabs button[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--accent); }
+    .surface { display: flex; flex-direction: column; flex: 1; min-height: 445px; }
+    .terminal {
+      overflow: hidden; color: #e1e9e2; background: var(--term); border: 1px solid #26342e; border-radius: 9px;
+      flex: 1; display: flex; flex-direction: column; min-height: 100%;
+    }
+    .term-header {
+      min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 0 11px 0 16px; background: var(--term-head); border-bottom: 1px solid var(--term-line);
+    }
+    .term-heading { display: flex; align-items: center; gap: 9px; font: 13px var(--mono); min-width: 0; }
+    .term-heading span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .term-heading .icon { color: #b6cdbf; }
+    .term-actions { display: flex; align-items: center; gap: 7px; }
+    .term-actions select { height: 34px; border: 1px solid #62776b; border-radius: 5px; color: #e1e9e2; background: var(--term-head); padding: 0 7px; }
+    .term-actions select:focus-visible { outline-color: #d5a787; }
+    .term-actions button { min-width: 44px; min-height: 44px; display: grid; place-items: center; color: #bfd0c4; border: 0; background: transparent; border-radius: 5px; }
+    .term-actions button:hover { color: #fff; background: #33453b; }
+    .term-actions button:focus-visible, .prompt input:focus-visible { outline-color: #d5a787; outline-offset: -2px; }
+    .term-body { font-variant-numeric: tabular-nums; padding: 19px 21px 20px; min-height: 0; max-height: max(310px,calc(100dvh - 360px)); overflow: auto; font: 14px/1.73 var(--mono); }
+    .term-body pre { font: inherit; margin: 0; white-space: pre-wrap; tab-size: 4; overflow-wrap: anywhere; }
+    .terminal-welcome { color: #a8c2b0; display: block; margin-bottom: 13px; }
+    .terminal-history .cmd { color: #c5e4d1; }
+    .prompt { display: flex; gap: 7px; align-items: baseline; flex-wrap: wrap; margin-top: 13px; color: #bfe3ca; }
+    .prompt input { flex: 1 1 130px; min-width: 0; border: 0; color: #fff; background: transparent; font: inherit; }
+    .prompt input::placeholder { color: #a9b9b0; }
+    .footer {
+      display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap;
+      padding-top: 12px; font-size: 12px; color: var(--muted);
+    }
+    .footer div { display: inline-flex; align-items: center; gap: 7px; }
+    .footer .icon { width: 15px; height: 15px; }
+    .panel {
+      color: var(--ink); flex: 1; border: 1px solid var(--line); background: var(--surface); border-radius: 9px;
+      padding: 20px; overflow: auto;
+    }
+    .panel h3 { font-size: 18px; margin: 0 0 12px; }
+    .panel-tools { justify-content: space-between; flex-wrap: wrap; margin: 0 0 8px; }
+    .panel-path { font: 13px var(--mono); overflow-wrap: anywhere; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; text-align: left; }
+    th { font-size: 12px; color: var(--muted); font-weight: 650; border-bottom: 1px solid var(--line-strong); padding: 10px 8px; white-space: nowrap; }
+    td { border-bottom: 1px solid var(--line); padding: 0 8px; white-space: nowrap; }
+    .file-button {
+      display: inline-flex; align-items: center; gap: 9px; min-height: 44px; border: 0; text-align: left; background: none;
+      color: var(--ink); padding: 0;
+    }
+    .file-button .icon { color: var(--accent); }
+    .file-button:hover { color: var(--accent); }
+    .file-preview { margin: 12px 0 0; padding: 12px; border-radius: 6px; background: var(--page); font: 13px/1.6 var(--mono); white-space: pre-wrap; }
+    .metric { padding: 16px 0 17px; border-top: 1px solid var(--line); }
+    .metric label { font-weight: 650; display: flex; justify-content: space-between; margin-bottom: 9px; }
+    .metric progress { width: 100%; height: 8px; accent-color: var(--green); }
+    .metric p { font-size: 12px; color: var(--muted); margin: 5px 0 0; }
+    .empty { padding: 10px 5px; color: var(--muted); }
+    @media (max-width: 1000px) {
+      .layout { grid-template-columns: 64px minmax(242px, 28vw) minmax(0, 1fr); }
+      .directory { padding-inline: 14px; }
+      .search kbd { display: none; }
+    }
+    @media (max-width: 760px) {
+      .titlebar { min-height: 56px; padding: 0 14px; }
+      .layout { display: block; }
+      .rail { flex-direction: row; gap: 8px; padding: 3px 10px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .rail button { grid-auto-flow: column; gap: 5px; align-items: center; align-content: center; width: auto; min-height: 44px; padding: 0 9px; }
+      .rail button .icon { width: 16px; height: 16px; }
+      .directory { border-right: 0; border-bottom: 1px solid var(--line); padding: 17px 14px 12px; }
+      .directory h1, .directory-count { margin-bottom: 12px; }
+      .directory-note { display: none; }
+      .work { padding: 20px 14px 14px; }
+      .workspace-heading h2 { font-size: 31px; }
+      .workspace-tabs { gap: 12px; }
+      .surface { min-height: 320px; }
+      .term-body { max-height: none; padding-inline: 13px; overflow: visible; }
+      .prompt { flex-direction: column; align-items: stretch; gap: 3px; }
+      .prompt input { flex: none; min-height: 44px; width: 100%; padding: 4px 9px; border: 1px solid #62776b; border-radius: 5px; background: var(--term-head); }
+      .panel { padding: 13px; }
+      th:last-child, td:last-child { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="bird" viewBox="0 0 28 24"><path d="m2 4 9 3 5 4 5-4 5 1-4 2-4 6-8 5H3l5-5L2 4Z"/><path d="m8 16 8-5"/></symbol>
+    <symbol id="server" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="6" rx="1.2"/><rect x="4.5" y="13.5" width="15" height="6" rx="1.2"/><path d="M8 7.5h.01m0 9h.01m3-9h5m-5 9h5"/></symbol>
+    <symbol id="term" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="activity" viewBox="0 0 24 24"><path d="M3 12h4l3-6 4 12 3-6h4"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="5.8"/><path d="m14.2 14.2 4.3 4.3"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="dotinfo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="clear" viewBox="0 0 24 24"><path d="M5 6h14M9 6V4h6v2m2 0-1 14H8L7 6m3 4v6m4-6v6"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9Zm0 0v6h6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m12 5-6 6m6-6 6 6m-6-6v14"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></symbol>
+  </svg>
+
+  <header class="titlebar">
+    <div class="brand"><svg class="icon" aria-hidden="true"><use href="#bird"/></svg>birdShell</div>
+    <div class="title-tools">
+      <span class="demo"><svg class="icon" aria-hidden="true"><use href="#dotinfo"/></svg>演示数据</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav class="rail" aria-label="工作区">
+      <button type="button" id="rail-directory"><svg class="icon" aria-hidden="true"><use href="#server"/></svg>连接</button>
+      <button type="button" data-rail="terminal" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#term"/></svg>终端</button>
+      <button type="button" data-rail="files" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>文件</button>
+      <button type="button" data-rail="monitor" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#activity"/></svg>监控</button>
+    </nav>
+    <aside class="directory" aria-label="连接册">
+      <div class="directory-heading"><h1>连接册</h1><span class="directory-count" id="directory-count">4 台主机</span></div>
+      <label class="search">
+        <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+        <input id="host-search" type="search" placeholder="搜索名称或地址" aria-label="搜索主机">
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="filters" role="group" aria-label="筛选主机环境">
+        <button type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-filter="prod" aria-pressed="false">生产环境</button>
+        <button type="button" data-filter="test" aria-pressed="false">测试环境</button>
+      </div>
+      <div class="hosts" id="host-list"></div>
+      <p class="directory-note">选择主机，在右侧打开它的工作区。</p>
+    </aside>
+    <section class="work" aria-label="所选主机的工作区">
+      <p class="back"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg><span id="active-group">生产环境</span></p>
+      <div class="workspace-heading">
+        <h2 id="active-host">app-01</h2>
+        <div class="detail-actions">
+          <button type="button" class="button primary" id="new-session"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>新建终端</button>
+        </div>
+      </div>
+      <div class="metadata">
+        <span class="status">演示连接</span>
+        <span class="address" id="active-address">ops@10.10.2.21:22</span>
+      </div>
+      <div class="workspace-tabs" role="tablist" aria-label="主机工具">
+        <button type="button" id="tab-terminal" data-tab="terminal" role="tab" aria-controls="panel-terminal" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#term"/></svg>终端</button>
+        <button type="button" id="tab-files" data-tab="files" role="tab" aria-controls="panel-files" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>远程文件</button>
+        <button type="button" id="tab-monitor" data-tab="monitor" role="tab" aria-controls="panel-monitor" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#activity"/></svg>服务器监控</button>
+      </div>
+      <div class="surface">
+        <div id="panel-terminal" class="terminal" role="tabpanel" aria-labelledby="tab-terminal">
+          <div class="term-header">
+            <div class="term-heading"><svg class="icon" aria-hidden="true"><use href="#term"/></svg><span id="term-name">ops@app-01 · SSH</span></div>
+            <div class="term-actions">
+              <select id="terminal-session" aria-label="选择终端会话" hidden></select>
+              <button type="button" id="clear-term" title="清除终端输出" aria-label="清除终端输出"><svg class="icon" aria-hidden="true"><use href="#clear"/></svg></button>
+            </div>
+          </div>
+          <div class="term-body" id="term-body">
+            <pre id="term-history" class="terminal-history" aria-live="polite"></pre>
+            <form class="prompt" id="command-form">
+              <label for="command" id="term-prompt">ops@app-01:/srv/app$</label>
+              <input id="command" name="command" type="text" aria-label="输入演示命令" autocomplete="off" spellcheck="false" placeholder="输入 help 查看演示命令">
+            </form>
+          </div>
+        </div>
+        <section id="panel-files" class="panel" role="tabpanel" aria-labelledby="tab-files" hidden>
+          <div class="panel-tools">
+            <h3>远程文件</h3>
+            <button type="button" class="button" id="parent-folder"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>上一级</button>
+          </div>
+          <p class="panel-path" id="file-path"></p>
+          <table>
+            <thead><tr><th scope="col">名称</th><th scope="col">大小</th><th scope="col">修改时间</th></tr></thead>
+            <tbody id="files-body"></tbody>
+          </table>
+          <pre class="file-preview" id="file-preview" hidden></pre>
+        </section>
+        <section id="panel-monitor" class="panel" role="tabpanel" aria-labelledby="tab-monitor" hidden>
+          <h3>服务器监控</h3>
+          <div class="metric"><label for="cpu"><span>CPU</span><span>23%</span></label><progress id="cpu" value="23" max="100"></progress><p>4 个逻辑核心</p></div>
+          <div class="metric"><label for="memory"><span>内存</span><span>44%</span></label><progress id="memory" value="44" max="100"></progress><p>7.0 / 16.0 GB</p></div>
+          <div class="metric"><label for="disk"><span>磁盘</span><span>39%</span></label><progress id="disk" value="39" max="100"></progress><p>39 / 100 GB</p></div>
+        </section>
+      </div>
+      <footer class="footer"><div><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>SSH · 端口 22</div><span id="workspace-status" role="status">当前目录 /srv/app</span></footer>
+    </section>
+  </main>
+  <script>
+    'use strict'
+    const hosts = [
+      { name: 'app-01', ip: '10.10.2.21', group: 'prod' },
+      { name: 'web-01', ip: '10.10.2.11', group: 'prod' },
+      { name: 'db-01', ip: '10.10.2.31', group: 'prod' },
+      { name: 'test-app', ip: '10.20.1.11', group: 'test' }
+    ]
+    const groups = { prod: '生产环境', test: '测试环境' }
+    const fileGroups = {
+      '/srv/app': [
+        ['config', '', '今天 09:12'], ['logs', '', '今天 09:40'], ['releases', '', '昨天 18:06'],
+        ['.env.example', '512 B', '昨天 18:03'], ['compose.yaml', '2.8 KB', '昨天 17:54'],
+        ['deploy.sh', '1.4 KB', '昨天 17:38'], ['README.md', '3.1 KB', '昨天 17:35']
+      ],
+      '/srv/app/config': [['app.yaml', '2.2 KB', '今天 09:12']],
+      '/srv/app/logs': [['app.log', '32 KB', '今天 09:40']],
+      '/srv/app/releases': [['current.txt', '34 B', '昨天 18:06']]
+    }
+    const $ = id => document.getElementById(id)
+    const tabs = Array.from(document.querySelectorAll('[data-tab]'))
+    let host = hosts[0]
+    let filter = 'all'
+    let path = '/srv/app'
+    let currentSession = 0
+    let currentSessions = [null]
+    const hostSessions = new Map()
+    const icon = name => '<svg class="icon" aria-hidden="true"><use href="#' + name + '"/></svg>'
+
+    function renderHosts() {
+      const query = $('host-search').value.toLowerCase().trim()
+      const matches = hosts.filter(item => (filter === 'all' || item.group === filter) && (item.name + ' ' + item.ip).includes(query))
+      $('directory-count').textContent = matches.length + ' 台主机'
+      $('host-list').replaceChildren()
+      Object.entries(groups).forEach(([key, name]) => {
+        const items = matches.filter(item => item.group === key)
+        if (!items.length) return
+        const section = document.createElement('section')
+        section.className = 'host-group'
+        const heading = document.createElement('h2')
+        heading.innerHTML = icon('folder')
+        heading.append(' ' + name)
+        section.append(heading)
+        items.forEach(item => {
+          const button = document.createElement('button')
+          button.type = 'button'
+          button.className = 'host'
+          button.setAttribute('aria-pressed', item === host)
+          button.innerHTML = '<span class="host-mark">' + icon('server') + '</span><span><span class="host-name"></span><span class="host-ip"></span></span>'
+          button.querySelector('.host-name').textContent = item.name
+          button.querySelector('.host-ip').textContent = item.ip
+          if (item === host) {
+            const dot = document.createElement('span')
+            dot.className = 'host-track'
+            dot.setAttribute('aria-hidden', 'true')
+            button.append(dot)
+          }
+          button.addEventListener('click', () => {
+            if (host === item) return
+            saveSession()
+            hostSessions.set(host.name, { path, currentSession, currentSessions })
+            host = item
+            const saved = hostSessions.get(host.name)
+            path = saved?.path || '/srv/app'
+            currentSession = saved?.currentSession || 0
+            currentSessions = saved?.currentSessions || [null]
+            applyHost()
+            const current = $('host-list').querySelector('[aria-pressed="true"]')
+            if (current) current.focus()
+          })
+          section.append(button)
+        })
+        $('host-list').append(section)
+      })
+      if (!matches.length) {
+        const empty = document.createElement('p')
+        empty.className = 'empty'
+        empty.textContent = '没有找到主机。可以缩短关键词或切换环境。'
+        $('host-list').append(empty)
+      }
+    }
+
+    function showTab(name, focusTab = false) {
+      tabs.forEach(tab => {
+        const active = tab.dataset.tab === name
+        tab.setAttribute('aria-selected', active)
+        tab.tabIndex = active ? 0 : -1
+        $(tab.getAttribute('aria-controls')).hidden = !active
+        if (active && focusTab) tab.focus()
+      })
+      document.querySelectorAll('[data-rail]').forEach(button => {
+        button.setAttribute('aria-pressed', button.dataset.rail === name)
+      })
+    }
+
+    function entry(command, output) {
+      if (command) {
+        const row = document.createElement('span')
+        row.className = 'cmd'
+        row.textContent = 'ops@' + host.name + ':' + path + '$ ' + command + '\n'
+        $('term-history').append(row)
+      }
+      if (output) $('term-history').append(output + '\n')
+    }
+
+    function resetTerminal(sample = true) {
+      const history = $('term-history')
+      history.replaceChildren()
+      const welcome = document.createElement('span')
+      welcome.className = 'terminal-welcome'
+      welcome.textContent = 'SSH 会话 · ' + host.ip + ':22 · UTF-8'
+      history.append(welcome)
+      if (!sample) return
+      entry('pwd', '/srv/app')
+      entry('ls -l', 'drwxr-xr-x  ops  config/\ndrwxr-xr-x  ops  logs/\ndrwxr-xr-x  ops  releases/\n-rw-r--r--  ops  .env.example\n-rw-r--r--  ops  compose.yaml\n-rwxr-xr-x  ops  deploy.sh\n-rw-r--r--  ops  README.md')
+      entry('df -h /', 'Filesystem      Size  Used  Avail  Use%  Mounted on\n/dev/vda1       100G   39G    61G   39%  /')
+    }
+
+    function applyPath() {
+      $('term-prompt').textContent = 'ops@' + host.name + ':' + path + '$'
+      $('file-path').textContent = path
+      $('workspace-status').textContent = '当前目录 ' + path
+      $('file-preview').hidden = true
+      $('parent-folder').disabled = path === '/srv/app'
+      $('files-body').replaceChildren()
+      const list = fileGroups[path] || []
+      list.forEach(([name, size, changed]) => {
+        const isDirectory = size === ''
+        const row = $('files-body').insertRow()
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.className = 'file-button'
+        button.innerHTML = icon(isDirectory ? 'folder' : 'file')
+        button.append(name)
+        row.insertCell().append(button)
+        row.insertCell().textContent = size || '—'
+        row.insertCell().textContent = changed
+        button.addEventListener('click', () => {
+          if (isDirectory) {
+            path += '/' + name
+            applyPath()
+            $('parent-folder').focus()
+            return
+          }
+          const preview = $('file-preview')
+          preview.hidden = false
+          preview.textContent = '预览 ' + name + '\n' + (name === 'README.md' ? 'birdShell 演示文件\n项目目录位于 /srv/app' : '这是用于交互展示的示例文件。')
+        })
+      })
+    }
+
+    function saveSession() {
+      currentSessions[currentSession] = Array.from($('term-history').childNodes, node => node.cloneNode(true))
+    }
+
+    function renderSession() {
+      const switcher = $('terminal-session')
+      switcher.replaceChildren(...currentSessions.map((_, index) => new Option('会话 ' + (index + 1), index)))
+      switcher.value = currentSession
+      switcher.hidden = currentSessions.length === 1
+      $('term-name').textContent = 'ops@' + host.name + (currentSession ? ' · 会话 ' + (currentSession + 1) : ' · SSH')
+      if (currentSessions[currentSession]) {
+        $('term-history').replaceChildren(...currentSessions[currentSession].map(node => node.cloneNode(true)))
+      } else {
+        resetTerminal(currentSession === 0)
+      }
+    }
+
+    function applyHost() {
+      $('active-host').textContent = host.name
+      $('active-group').textContent = groups[host.group]
+      $('active-address').textContent = 'ops@' + host.ip + ':22'
+      renderHosts()
+      applyPath()
+      renderSession()
+    }
+
+    $('host-search').addEventListener('input', renderHosts)
+    document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+      filter = button.dataset.filter
+      document.querySelectorAll('[data-filter]').forEach(candidate => candidate.setAttribute('aria-pressed', candidate === button))
+      renderHosts()
+    }))
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => showTab(tab.dataset.tab))
+      tab.addEventListener('keydown', event => {
+        const nextIndex = { ArrowLeft: (index - 1 + tabs.length) % tabs.length, ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key]
+        if (nextIndex === undefined) return
+        event.preventDefault()
+        showTab(tabs[nextIndex].dataset.tab, true)
+      })
+    })
+    document.querySelectorAll('[data-rail]').forEach(button => button.addEventListener('click', () => showTab(button.dataset.rail)))
+    $('rail-directory').addEventListener('click', () => $('host-search').focus())
+    document.addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        $('host-search').focus()
+      }
+    })
+    $('new-session').addEventListener('click', () => {
+      showTab('terminal')
+      saveSession()
+      currentSession = currentSessions.length
+      currentSessions.push(null)
+      renderSession()
+      $('command').focus()
+    })
+    $('terminal-session').addEventListener('change', event => {
+      saveSession()
+      currentSession = Number(event.target.value)
+      renderSession()
+    })
+    $('clear-term').addEventListener('click', () => {
+      resetTerminal(false)
+      $('command').focus()
+    })
+    $('parent-folder').addEventListener('click', () => {
+      path = '/srv/app'
+      applyPath()
+      $('files-body').querySelector('button').focus()
+    })
+    $('command-form').addEventListener('submit', event => {
+      event.preventDefault()
+      const cmd = $('command').value.trim()
+      if (!cmd) return
+      const list = fileGroups[path] || []
+      const results = {
+        help: '可用命令：help、pwd、ls、whoami、hostname、clear',
+        pwd: path, ls: list.map(([name, size]) => name + (size ? '' : '/')).join('  '),
+        whoami: 'ops', hostname: host.name
+      }
+      if (cmd === 'clear') resetTerminal(false)
+      else entry(cmd, Object.hasOwn(results, cmd) ? results[cmd] : '演示终端未运行此命令。输入 help 查看可用命令。')
+      $('command').value = ''
+      $('term-body').scrollTop = $('term-body').scrollHeight
+    })
+    applyHost()
+  </script>
+</body>
+</html>

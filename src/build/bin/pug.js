@@ -32,7 +32,7 @@ const defaultAIPreset = {
 
 const data = {
   version: pack.version,
-  siteName: pack.name,
+  siteName: pack.productName || pack.name,
   isDev: false,
   defaultAIPreset,
   // The entry bundle statically imports ~190 chunks. index.html is built here

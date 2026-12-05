@@ -6,10 +6,10 @@
 // The window's own background (backgroundColor in create-window.js). The
 // overlay colors below are the first paint, before the renderer recolors them,
 // so they match it to avoid a dark caption strip flashing on light themes.
-const windowBackground = '#333333'
+const windowBackground = '#131e3c'
 
-// must match the .tabs height in components/tabs/tabs.styl
-const titleBarOverlayHeight = 36
+// Must match birdTitleHeight in the Windows desktop shell.
+const titleBarOverlayHeight = 46
 
 /**
  * Options deciding what the window's title bar looks like.
@@ -41,7 +41,7 @@ function getTitleBarOptions (useSystemTitleBar, isWin) {
       titleBarStyle: 'hidden',
       titleBarOverlay: {
         color: windowBackground,
-        symbolColor: '#dddddd',
+        symbolColor: '#edf2fc',
         height: titleBarOverlayHeight
       }
     }

@@ -27,7 +27,7 @@ setupCrashReporter()
 registerWidgetScheme()
 
 exports.createApp = async function () {
-  app.setName(packInfo.name)
+  app.setName(packInfo.productName || packInfo.name)
   if (isWin) app.on('will-quit', waitForWindowPlacement)
   // Set desktop name so Linux taskbars (e.g. UOS/Deepin dde-dock) can match
   // the window to the .desktop file embedded in the AppImage.

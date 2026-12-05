@@ -1,5 +1,9 @@
 import { Component } from 'react'
-import { refs } from '../common/ref'
+import { BirdFilesHeader, BirdFileNavigation } from '../bird-shell/remote-files'
+import { birdText } from '../bird-shell/design'
+import { createTransferProps } from './transfer-common'
+import sanitizeFilename from '../../common/sanitize-filename'
+import { refs, filesRef } from '../common/ref'
 import generate from '../../common/uid'
 import { ftpListTimeSortKey } from '../../common/file-modify-time-sort'
 import { createDirectoryView, adjacentFile } from './directory-view'
@@ -128,6 +132,83 @@ export default class Sftp extends Component {
       port
     } = r
     this.initData(undefined, port, r)
+  }
+
+  birdPathHistory = []
+  birdHistoryIndex = -1
+  birdPendingHistory = null
+
+  birdMoveHistory = async (offset) => {
+    const index = this.birdHistoryIndex + offset
+    if (!this.birdPathHistory[index] || this.state.remoteLoading) return
+    this.birdPendingHistory = index
+    try {
+      await this.navigate(typeMap.remote, this.birdPathHistory[index])
+    } finally {
+      this.birdPendingHistory = null
+    }
+  }
+
+  birdRecordPath (path) {
+    if (path === this.birdPathHistory[this.birdHistoryIndex]) return
+    const previous = this.birdPendingHistory
+    if (previous !== null && this.birdPathHistory[previous] === path) {
+      this.birdHistoryIndex = previous
+      return
+    }
+    this.birdPathHistory = [...this.birdPathHistory.slice(0, this.birdHistoryIndex + 1), path].slice(-maxSftpHistory)
+    this.birdHistoryIndex = this.birdPathHistory.length - 1
+  }
+
+  birdCreate = (isDirectory) => {
+    this.modifier({
+      remote: [{ name: '', nameTemp: '', type: typeMap.remote, isDirectory, isEditing: true }, ...this.state.remote],
+      onEditFile: true
+    })
+  }
+
+  birdSelectedAction = (action) => {
+    const [item] = this.getSelectedFiles().filter(file => file.type === typeMap.remote)
+    if (item) filesRef.get('file-' + item.id)?.[action]()
+  }
+
+  birdQueueTransfers (files, folder, client) {
+    if (this.disposed || client !== this.sftp || !files.length) return
+    this.addTransferList(files.map(file => ({
+      id: generate(),
+      host: this.props.tab.host,
+      tabType: this.props.tab.type,
+      typeFrom: file.type,
+      typeTo: file.type === typeMap.local ? typeMap.remote : typeMap.local,
+      fromPath: resolve(file.path, file.name),
+      toPath: resolve(folder, sanitizeFilename(file.name)),
+      fromFile: file,
+      ...createTransferProps(this.props)
+    })))
+  }
+
+  birdUpload = async () => {
+    const folder = this.state.remotePath
+    const client = this.sftp
+    try {
+      const paths = await window.api.openDialog({ properties: ['openFile', 'multiSelections'] })
+      if (!paths?.length) return
+      const files = await Promise.all(paths.map(path => getLocalFileInfo(path)))
+      this.birdQueueTransfers(files, folder, client)
+    } catch (error) {
+      window.store.onError(error)
+    }
+  }
+
+  birdDownload = async () => {
+    const files = this.getSelectedFiles().filter(file => file.type === typeMap.remote)
+    const client = this.sftp
+    try {
+      const [folder] = await window.api.openDialog({ properties: ['openDirectory', 'createDirectory'] }) || []
+      if (folder) this.birdQueueTransfers(files, folder, client)
+    } catch (error) {
+      window.store.onError(error)
+    }
   }
 
   getFileItemById = (id, type) => {
@@ -406,6 +487,9 @@ export default class Sftp extends Component {
     this.port = port
     this.sessionEndpoint = session
     if (reconnect) {
+      this.birdPathHistory = []
+      this.birdHistoryIndex = -1
+      this.birdPendingHistory = null
       this.closeRemote()
       this.setState(state => ({
         remote: [],
@@ -667,6 +751,7 @@ export default class Sftp extends Component {
     const pathKey = type + 'Path'
     const current = this.state[pathKey]
     const changed = current !== path
+    if (type === typeMap.remote && this.props.birdDock) this.birdRecordPath(path)
     const history = this.histories[type].read()
     const visit = history.find(entry => entry.path === path)
     const item = requestedItem ?? visit?.item
@@ -990,27 +1075,41 @@ export default class Sftp extends Component {
         key={type}
         onMouseEnter={() => this.onMouseEnterSection(type)}
       >
-        <Spin spinning={loading}>
-          <div className='pd1 sftp-panel'>
-            {
+        <Spin spinning={!!loading}>
+          {this.props.birdDock
+            ? (
+              <div className='bird-file-list-area'>
+                <BirdFileNavigation manager={this} />
+                <div className='file-list remote relative'>
+                  <ListTable {...listProps} />
+                </div>
+                {!this.state.remotePath && !loading && (
+                  <p className='bird-file-empty'>{birdText('连接后显示远程文件', 'Remote files appear after connecting')}</p>
+                )}
+              </div>
+              )
+            : (
+              <div className='pd1 sftp-panel'>
+                {
               this.renderSftpPanelTitle(type, username, host)
             }
-            <AddressBar
-              {...addrProps}
-            />
-            <KeywordBar
-              keyword={this.state[`${type}Keyword`]}
-              type={type}
-              updateKeyword={this.updateKeyword}
-            />
-            <div
-              className={`file-list ${type} relative`}
-            >
-              <ListTable
-                {...listProps}
-              />
-            </div>
-          </div>
+                <AddressBar
+                  {...addrProps}
+                />
+                <KeywordBar
+                  keyword={this.state[`${type}Keyword`]}
+                  type={type}
+                  updateKeyword={this.updateKeyword}
+                />
+                <div
+                  className={`file-list ${type} relative`}
+                >
+                  <ListTable
+                    {...listProps}
+                  />
+                </div>
+              </div>
+              )}
         </Spin>
       </div>
     )
@@ -1028,6 +1127,16 @@ export default class Sftp extends Component {
       height, width
     } = this.props
     const shouldRenderRemote = this.shouldRenderRemote()
+    if (this.props.birdDock && shouldRenderRemote) {
+      return (
+        <section className='bird-remote-section' aria-label={birdText('远程文件', 'Remote files')}>
+          <BirdFilesHeader manager={this} mode={this.props.birdFileMode} onMode={this.props.onBirdFileMode} only={this.props.birdFilesOnly} />
+          <div className='bird-remote-content' hidden={this.props.birdFileMode === 'minimized'}>
+            {this.renderSection(typeMap.remote, {}, width)}
+          </div>
+        </section>
+      )
+    }
     if (!shouldRenderRemote) {
       return (
         this.renderSection(arr[0], {

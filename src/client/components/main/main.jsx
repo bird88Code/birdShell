@@ -1,5 +1,9 @@
 import { auto } from 'manate/react'
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { BirdTitleBar, BirdConnections } from '../bird-shell/chrome'
+import BirdMonitor from '../bird-shell/monitor'
+import { birdTitleHeight, birdTabsHeight, getBirdColumns, isBirdShell } from '../bird-shell/design'
+import '../bird-shell/bird-shell.css'
 import Layout from '../layout/layout'
 import FileInfoModal from '../sftp/file-info-modal'
 import FileCompareModal from '../sftp/file-compare-modal'
@@ -65,6 +69,7 @@ const InfoModal = lazy(() => import('../sidebar/info-modal.jsx'))
 const Opacity = lazy(() => import('../common/opacity'))
 
 export default auto(function Index (props) {
+  const [birdMonitorOpen, setBirdMonitorOpen] = useState(true)
   useEffect(() => {
     const { store } = props
     window.addEventListener('resize', store.onResize)
@@ -154,9 +159,13 @@ export default auto(function Index (props) {
     widgetInstances
   } = store
   const upgradeInfo = deepCopy(store.upgradeInfo)
-  const remoteMonitorBarVisible = isRemoteMonitorBarVisible(store)
+  const bird = isBirdShell(store)
+  const birdColumns = bird ? getBirdColumns(store.width, birdMonitorOpen && !store.rightPanelVisible) : null
+  const toggleBirdMonitor = () => setBirdMonitorOpen(open => !open)
+  const remoteMonitorBarVisible = !bird && isRemoteMonitorBarVisible(store)
   const cls = classnames({
     loaded: configLoaded,
+    'bird-shell': bird,
     'not-webapp': !window.et.isWebApp,
     // the frame is the system one (macOS traffic lights, Linux/Windows title
     // bar). Also true in Windows WCO mode, where the caption buttons are drawn
@@ -190,7 +199,8 @@ export default auto(function Index (props) {
   const ext1 = {
     className: cls,
     style: {
-      '--tabs-height': store.tabsHeight + 'px',
+      '--tabs-height': (bird ? birdTabsHeight : store.tabsHeight) + 'px',
+      '--bird-title-height': birdTitleHeight + 'px',
       '--left-side-bar-width': store.leftSideBarWidth + 'px',
       '--footer-stack-height': `${footerHeight + (remoteMonitorBarVisible ? remoteMonitorBarHeight : 0)}px`
     }
@@ -335,17 +345,20 @@ export default auto(function Index (props) {
           {...themeProps}
         />
         {store.isWindowControlsOverlay && (
-          <TitleBarOverlay {...themeProps} />
+          <TitleBarOverlay
+            themeConfig={bird ? { 'main-dark': '#131e3c', text: '#edf2fc' } : themeProps.themeConfig}
+            height={bird ? birdTitleHeight : undefined}
+          />
         )}
         <CustomCss customCss={config.customCss} configLoaded={configLoaded} />
         {store.textEditorRequested && (
           <TextEditor />
         )}
-        <UpdateCheck
+        {!bird && <UpdateCheck
           skipVersion={config.skipVersion}
           upgradeInfo={upgradeInfo}
           installSrc={installSrc}
-        />
+                  />}
         <FileInfoModal />
         <FileCompareModal />
         <SettingModal store={store} />
@@ -353,10 +366,10 @@ export default auto(function Index (props) {
         <div
           id='outside-context'
         >
-          <Sidebar {...sidebarProps} />
-          <Layout
-            store={store}
-          />
+          {bird ? <BirdTitleBar /> : <Sidebar {...sidebarProps} />}
+          {bird && !fullscreen && <BirdConnections store={store} width={birdColumns.left} onMonitor={toggleBirdMonitor} />}
+          <Layout store={store} birdColumns={birdColumns} onBirdMonitor={toggleBirdMonitor} />
+          {bird && birdColumns.right > 0 && !fullscreen && <BirdMonitor store={store} width={birdColumns.right} />}
         </div>
         <ConfirmModalStore
           transferToConfirm={transferToConfirm}

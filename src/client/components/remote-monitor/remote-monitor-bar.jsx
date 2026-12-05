@@ -67,7 +67,7 @@ function statusText (level) {
   return e('normal')
 }
 
-function compactDuration (seconds) {
+export function compactDuration (seconds) {
   const value = Math.max(0, Math.floor(seconds))
   const days = Math.floor(value / 86400)
   const hours = Math.floor((value % 86400) / 3600)

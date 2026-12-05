@@ -1,5 +1,6 @@
 {
-  "name": "electerm",
+  "name": "birdshell",
+  "productName": "birdShell",
   "version": "6.2.8",
   "description": "Open-sourced terminal/ssh/sftp/telnet/serialport/RDP/VNC/Spice/ftp client(Linux, Mac, Windows, Android, HarmonyOS, iOS).",
   "main": "app.js",
@@ -12,6 +13,7 @@
     "vite-build": "node src/build/bin/vite-build.js",
     "prepare-file": "node src/build/bin/prepare",
     "pb": "node src/build/bin/prepare-electron-build.js",
+    "dist:win": "npm run compile && npm run prepare-file && node src/build/bin/build-birdshell-portable.js",
     "prepare-test": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i -E playwright@1.64.1 --no-save && npm i -E @playwright/test@1.64.1 --no-save",
     "postinstall": "node src/build/bin/post-install",
     "lint": "./node_modules/.bin/standard --verbose",

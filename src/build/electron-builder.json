@@ -1,5 +1,5 @@
 {
-  "appId": "org.electerm.electerm",
+  "appId": "com.birdshell.desktop",
   "directories": {
     "app": "work/app",
     "output": "dist",

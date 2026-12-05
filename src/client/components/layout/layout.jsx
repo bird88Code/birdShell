@@ -1,4 +1,5 @@
 import { auto } from 'manate/react'
+import { birdTitleHeight, birdTabsHeight } from '../bird-shell/design'
 import Layouts from './layouts'
 import TabsWrap from '../tabs/index'
 import {
@@ -21,7 +22,8 @@ import { pick } from 'lodash-es'
 import './layout.styl'
 
 export default auto(function Layout (props) {
-  const { store } = props
+  const { store, birdColumns, onBirdMonitor } = props
+  const bird = !!birdColumns
   const {
     layout, config, currentTab
   } = store
@@ -49,6 +51,16 @@ export default auto(function Layout (props) {
       shortcutBarVisible,
       shortcutBarKbOffset
     } = props.store
+    if (bird && !store.fullscreen) {
+      const { left, right } = birdColumns
+      const otherPanel = rightPanelVisible && rightPanelPinned && !isMobile ? rightPanelWidth : 0
+      return {
+        height: Math.max(0, height - birdTitleHeight),
+        top: birdTitleHeight,
+        left,
+        width: Math.max(0, width - left - Math.max(right, otherPanel))
+      }
+    }
     const monitorHeight = isRemoteMonitorBarVisible(props.store) ? remoteMonitorBarHeight : 0
     // a pin left on while the panel is docked in the right side panel reserves
     // nothing: the footer box is not rendered then (quick-commands-box.jsx)
@@ -107,6 +119,7 @@ export default auto(function Layout (props) {
       const sessProps = {
         batch: i,
         layout,
+        bird,
         currentBatchTabId: store[`activeTabId${i}`],
         ...v,
         tabs: tabsBatch[i] || [],
@@ -123,7 +136,8 @@ export default auto(function Layout (props) {
           'pinned',
           'openedSideBar',
           'isMobile'
-        ])
+        ]),
+        tabsHeight: bird ? birdTabsHeight : store.tabsHeight
       }
       return (
         <TabsWrap
@@ -178,6 +192,9 @@ export default auto(function Layout (props) {
       'fullscreen'
     ]),
     tabs: store.tabs,
+    tabsHeight: bird ? birdTabsHeight : store.tabsHeight,
+    bird,
+    onBirdMonitor,
     layout
   }
   return [
@@ -193,14 +210,14 @@ export default auto(function Layout (props) {
       key='QuickCommandsFooterBox'
       {...qmProps}
     />,
-    <RemoteMonitorBar
+    !bird && <RemoteMonitorBar
       key='RemoteMonitorBar'
       store={store}
       style={{ left: layoutSize.left, width, height: remoteMonitorBarHeight }}
-    />,
-    <Footer
+             />,
+    (!bird || store.fullscreen) && <Footer
       key='Footer'
       {...footerProps}
-    />
+                                   />
   ]
 })

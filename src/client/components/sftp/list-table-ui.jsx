@@ -6,6 +6,7 @@ import { Component, createRef } from 'react'
 import { Dropdown } from 'antd'
 import FileSection from './file-item'
 import PagedList, { rowHeight } from './paged-list'
+import { birdFilesHeaderHeight } from '../bird-shell/design'
 import FileListTableHeader from './file-table-header'
 import {
   CheckOutlined
@@ -113,13 +114,14 @@ export default class FileListTable extends Component {
 
   revealItem = () => {
     const { reveal, fileList, parentItem } = this.props
+    const itemHeight = this.props.birdDock ? 29 : rowHeight
     const content = this.containerRef.current
     const index = reveal ? fileList.findIndex(file => file.id === reveal.id) : -1
     if (index < 0) {
       content.scrollTop = 0
     } else {
-      const top = (index + Number(!!parentItem)) * rowHeight
-      if (top < content.scrollTop || top + rowHeight > content.scrollTop + content.clientHeight) {
+      const top = (index + Number(!!parentItem)) * itemHeight
+      if (top < content.scrollTop || top + itemHeight > content.scrollTop + content.clientHeight) {
         content.scrollTop = top
       }
     }
@@ -139,7 +141,7 @@ export default class FileListTable extends Component {
         id: name,
         max,
         min,
-        size
+        size: this.props.birdDock && pps.join(',') === 'name,size,modifyTime' ? [45, 21, 34][i] : size
       }
     })
     return {
@@ -285,7 +287,7 @@ export default class FileListTable extends Component {
     const cls = item.isParent ? 'parent-file-item' : 'real-file-item'
     const key = item.id ?? index + 'file-item'
     const fileProps = {
-      ...this.props.getFileProps(item, type),
+      ...this.props.getFileProps(this.props.birdDock ? { ...item, birdIcon: true } : item, type),
       cls,
       properties: this.getRenderProperties(),
       setClickFileId: this.setClickFileId
@@ -309,6 +311,7 @@ export default class FileListTable extends Component {
       const refKey = 'file-' + id
       const ref = filesRef.get(refKey)
       if (ref) {
+        if (this.props.birdDock && !e.target.closest('input')) this.containerRef.current.focus({ preventScroll: true })
         ref.onClick(e)
       }
     }
@@ -359,10 +362,13 @@ export default class FileListTable extends Component {
 
   render () {
     const { fileList, height, type } = this.props
-    const containerHeight = height - 42 - 30 - 32 - 90
+    const containerHeight = this.props.birdDock
+      ? Math.max(0, height - birdFilesHeaderHeight - 45 - 31)
+      : height - 42 - 30 - 32 - 90
     const props = {
       ref: this.containerRef,
       className: 'sftp-table-content overscroll-y relative',
+      tabIndex: this.props.birdDock ? 0 : undefined,
       style: {
         height: containerHeight
       },
@@ -405,6 +411,7 @@ export default class FileListTable extends Component {
               renderItem={this.renderItem}
               scrollTop={this.state.scrollTop}
               hasParent={!!this.props.parentItem}
+              itemHeight={this.props.birdDock ? 29 : rowHeight}
               containerHeight={containerHeight}
             />
           </div>

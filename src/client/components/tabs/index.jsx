@@ -344,7 +344,7 @@ export default class Tabs extends Component {
       rightPanelPinned,
       rightPanelVisible
     } = window.store
-    if (!isWindowControlsOverlay || !this.shouldRenderWindowControl()) {
+    if (this.props.bird || !isWindowControlsOverlay || !this.shouldRenderWindowControl()) {
       return false
     }
     const pinnedRightPanel = !isMobile && rightPanelVisible && rightPanelPinned

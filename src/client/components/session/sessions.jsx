@@ -6,6 +6,7 @@ import classNames from 'classnames'
 import {
   termControlHeight
 } from '../../common/constants.js'
+import { birdControlHeight } from '../bird-shell/design'
 import pixed from '../layout/pixed'
 
 export default class Sessions extends Component {
@@ -31,7 +32,7 @@ export default class Sessions extends Component {
     } = this.props
     return height -
       tabsHeight -
-      termControlHeight
+      (this.props.bird && !this.props.fullscreen ? birdControlHeight : termControlHeight)
   }
 
   computeSessionStyle = (batch) => {
@@ -67,6 +68,8 @@ export default class Sessions extends Component {
       const sessProps = {
         activeTabId,
         layout: this.props.layout,
+        bird: this.props.bird,
+        onBirdMonitor: this.props.onBirdMonitor,
         tab,
         width,
         height,

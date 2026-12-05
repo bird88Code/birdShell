@@ -4,10 +4,12 @@
 
 import { useState } from 'react'
 import { auto } from 'manate/react'
+import { statusMap } from '../../common/constants'
 import TreeList from '../tree-list/tree-list'
 
 export default auto(function BookmarkSelect (props) {
   const { store, from, autoFocus } = props
+  const bird = from === 'bird'
   const [activeItemId, setActiveItemId] = useState('')
   const {
     listStyle,
@@ -24,7 +26,7 @@ export default auto(function BookmarkSelect (props) {
   const openBookmark = (item) => {
     // A pinned (docked) panel stays open; anything else — including mobile,
     // where pinning is not a reachable mode — dismisses on selection.
-    if (!(store.pinned && !store.isMobile)) {
+    if (!bird && !(store.pinned && !store.isMobile)) {
       store.setOpenedSideBar('')
     }
     store.openBookmarks([item.id], props.panel)
@@ -42,13 +44,15 @@ export default auto(function BookmarkSelect (props) {
   const base = {
     bookmarks: bookmarks || [],
     type: 'bookmarks',
-    activeItemId: openOnDoubleClick ? activeItemId : undefined,
+    activeItemId: openOnDoubleClick && activeItemId ? activeItemId : (bird ? store.currentTab?.srcId : undefined),
+    bird,
+    birdConnected: bird ? new Set(store.tabs.filter(tab => tab.status === statusMap.success).map(tab => tab.srcId)) : undefined,
     onClickItem: openOnDoubleClick
       ? item => setActiveItemId(item.id)
       : openBookmark,
     onDoubleClickItem: openOnDoubleClick ? openBookmark : undefined,
     panel: props.panel,
-    listStyle,
+    listStyle: bird ? { height: '100%', minHeight: 0 } : listStyle,
     staticList: true
   }
   const propsTree = {
@@ -57,7 +61,7 @@ export default auto(function BookmarkSelect (props) {
     bookmarksMap,
     bookmarkGroups: store.getBookmarkGroupsTotal(),
     expandedKeys,
-    leftSidePanelWidth,
+    leftSidePanelWidth: bird ? props.width : leftSidePanelWidth,
     bookmarkGroupTree: store.bookmarkGroupTree,
     autoFocus,
     initLoadingData

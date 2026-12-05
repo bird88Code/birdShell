@@ -21,7 +21,7 @@ function TunnelStatus ({ status }) {
   return sshTunnelStatusText(status) || null
 }
 
-export default function SshTunnelControl ({ tabId, compact, results = [] }) {
+export default function SshTunnelControl ({ tabId, compact, label, results = [] }) {
   const [open, setOpen] = useState(false)
   const [adding, setAdding] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -130,12 +130,14 @@ export default function SshTunnelControl ({ tabId, compact, results = [] }) {
     <Button
       type='text'
       size='small'
-      className='sess-icon'
+      className={label ? 'bird-tunnel-action' : 'sess-icon'}
       aria-label={title}
       aria-expanded={open}
       icon={<ApiOutlined />}
       onClick={compact ? () => onOpenChange(true) : undefined}
-    />
+    >
+      {label && <span>{label}</span>}
+    </Button>
   )
   return compact
     ? (

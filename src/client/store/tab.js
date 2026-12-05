@@ -170,7 +170,7 @@ export default Store => {
     })
   }
 
-  Store.prototype.duplicateTab = function (tabId, reuseConnection = false) {
+  Store.prototype.duplicateTab = function (tabId, reuseConnection = false, options = {}) {
     const { store } = window
     const { tabs } = store
 
@@ -186,6 +186,7 @@ export default Store => {
     const sessionState = !reuseConnection && captureSshSessionState(sourceTab, store.config)
     const duplicatedTab = {
       ...deepCopy(sourceTab),
+      ...(options.fileOnly && { enableSsh: false, enableSftp: true, pane: paneMap.fileManager }),
       id: generate(),
       tabCount: store.nextTabCount(),
       status: isNativeRdpTab(sourceTab) ? statusMap.default : statusMap.processing,

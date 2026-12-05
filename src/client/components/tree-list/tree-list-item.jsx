@@ -3,6 +3,7 @@
  */
 
 import { memo } from 'react'
+import { DesktopOutlined } from '@ant-design/icons'
 import { createTitleTag } from '../../common/create-title'
 import classnames from 'classnames'
 import highlight from '../common/highlight'
@@ -16,7 +17,9 @@ function areEqual (prevProps, nextProps) {
   const prevRowSelected = Boolean(prevProps.rowSelected)
   const nextRowSelected = Boolean(nextProps.rowSelected)
 
-  return prevProps.isGroup === nextProps.isGroup &&
+  return prevProps.bird === nextProps.bird && prevProps.connected === nextProps.connected &&
+    prevProps.item.host === nextProps.item.host && prevProps.item.bookmarkIds?.length === nextProps.item.bookmarkIds?.length &&
+    prevProps.isGroup === nextProps.isGroup &&
     prevProps.parentId === nextProps.parentId &&
     prevProps.staticList === nextProps.staticList &&
     prevProps.keyword === nextProps.keyword &&
@@ -145,8 +148,13 @@ function TreeListItem (props) {
       <div
         {...titleProps}
       >
-        {depthMark}{isGroup ? groupTag : tag}
+        {depthMark}
+        {props.bird && !isGroup
+          ? <><DesktopOutlined /><span className={'bird-bookmark-dot' + (props.connected ? ' connected' : '')} /></>
+          : (isGroup ? groupTag : tag)}
         <span className='elli'>{titleHighlight}</span>
+        {props.bird && isGroup && <small className='bird-group-count'>({item.bookmarkIds?.length || 0})</small>}
+        {props.bird && !isGroup && !window.store.config.hideIP && <span className='bird-bookmark-address'>{item.host}</span>}
       </div>
     </div>
   )

@@ -1,3 +1,13 @@
+# birdShell
+
+birdShell 是基于 electerm v6.2.8 的 Windows SSH / SFTP 桌面工具。A 版桌面采用左侧连接栏、中央终端、底部远程文件和右侧服务器监控。文件区可拖动分隔线，也可最大化、最小化和还原。
+
+在 Windows x64 上执行 `npm ci --legacy-peer-deps` 后运行 `npm run dist:win`，便携包输出在 `dist/birdshell`。解压整个 ZIP，运行 `birdShell.exe`。便携版的数据保存在与 `birdShell.exe` 同一目录下的 `birdShell-data`。
+
+[已确认的 A 版截图](design-demos/a-approved.png)记录了窗口布局和控件位置。
+
+## 上游项目 electerm
+
 <h1 align="center" style="padding-top: 60px;padding-bottom: 40px;">
     <a href="https://electerm.org">
         <img src="https://github.com/electerm/electerm-resource/raw/master/static/images/electerm.png", alt="" />

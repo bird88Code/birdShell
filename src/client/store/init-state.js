@@ -125,8 +125,8 @@ export default () => {
         direction: 'desc'
       },
       remote: {
-        prop: 'modifyTime',
-        direction: 'desc'
+        prop: 'name',
+        direction: 'asc'
       }
     }),
     layout,

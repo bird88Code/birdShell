@@ -36,16 +36,16 @@ export function getOverlayColors (themeConfig = {}) {
   }
 }
 
-export default function TitleBarOverlay ({ themeConfig }) {
+export default function TitleBarOverlay ({ themeConfig, height = 36 }) {
   const { color, symbolColor } = getOverlayColors(themeConfig)
 
   useEffect(() => {
     // setTitleBarOverlay throws if the overlay is off or the color does not
     // parse; neither can happen from here, but the rejection would otherwise
     // surface as an unhandled promise rejection
-    window.pre.runGlobalAsync('setTitleBarOverlay', { color, symbolColor })
+    window.pre.runGlobalAsync('setTitleBarOverlay', { color, symbolColor, height })
       .catch(() => {})
-  }, [color, symbolColor])
+  }, [color, symbolColor, height])
 
   return null
 }

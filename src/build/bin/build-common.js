@@ -139,7 +139,7 @@ exports.patchAppImage = function patchAppImage () {
   }
 
   if (!hasCall) {
-    const anchor = 'app.setName(packInfo.name)'
+    const anchor = 'app.setName(packInfo.productName || packInfo.name)'
     if (!code.includes(anchor)) {
       throw new Error(
         `[appimage] Cannot patch ${createAppPath}: "${anchor}" not found`

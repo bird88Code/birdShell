@@ -27,6 +27,9 @@ import {
 import { refs } from '../common/ref'
 import sanitizeFilename from '../../common/sanitize-filename.js'
 import { getRightClickBehavior } from '../../common/right-click-behavior.js'
+import BirdSessionToolbar from '../bird-shell/session-toolbar'
+import { birdText } from '../bird-shell/design'
+import { defaultFileRatio, fileDockSize } from '../bird-shell/file-dock'
 import SessionControl from './session-control'
 import NativeRdpSession from '../rdp/native-rdp-session.jsx'
 import { isNativeRdpTab } from '../rdp/native-rdp.js'
@@ -49,6 +52,8 @@ export default class SessionWrapper extends Component {
       sftpPathFollowSsh: !!props.config.sftpPathFollowSsh,
       key: Math.random(),
       splitSize: [50, 50],
+      birdFileRatio: defaultFileRatio,
+      birdFileMode: 'normal',
       sessionOptions: null,
       broadcastInput: false,
       wrapDisabled: false,
@@ -119,8 +124,8 @@ export default class SessionWrapper extends Component {
     return wider ? 'leftRight' : 'topDown'
   }
 
-  handleClick = () => {
-    window.store.activeTabId = this.props.tab.id
+  handleClick = (event) => {
+    if (this.getDom()?.contains(event.target)) window.store.activeTabId = this.props.tab.id
   }
 
   onDrop = (e) => {
@@ -323,7 +328,7 @@ export default class SessionWrapper extends Component {
       )
     }
 
-    const cls = pane === paneMap.terminal ||
+    const cls = this.hasBirdFiles() || pane === paneMap.terminal ||
       (sshSftpSplitView && this.canSplitView())
       ? 'terms-box'
       : 'terms-box hide'
@@ -381,11 +386,51 @@ export default class SessionWrapper extends Component {
       type === terminalSpiceType
   }
 
+  hasBirdFiles = () => {
+    const { bird, tab } = this.props
+    return bird && !!tab.host && !this.isNotTerminalType() && tab.enableSftp !== false
+  }
+
+  birdAvailableHeight = () => Math.max(0, this.props.computeHeight(this.props.height))
+
+  birdFileHeight = () => fileDockSize(this.birdAvailableHeight(), this.state.birdFileRatio,
+    this.isSshDisabled() ? 'maximized' : this.state.birdFileMode)
+
+  setBirdFileMode = (birdFileMode) => {
+    this.setState({ birdFileMode })
+    this.onChangePane(birdFileMode === 'maximized' ? paneMap.fileManager : paneMap.terminal)
+  }
+
+  resizeBirdFiles = (height) => {
+    const total = this.birdAvailableHeight()
+    if (total) this.setState({ birdFileRatio: fileDockSize(total, height / total, 'normal') / total })
+  }
+
+  handleBirdDragStart = (event) => {
+    if (event.button !== 0) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    this.birdDrag = { y: event.clientY, height: this.birdFileHeight() }
+  }
+
+  handleBirdDragMove = (event) => {
+    if (this.birdDrag) this.resizeBirdFiles(this.birdDrag.height + this.birdDrag.y - event.clientY)
+  }
+
+  handleBirdDragEnd = () => { this.birdDrag = null }
+
+  handleBirdDragKey = (event) => {
+    const offset = { ArrowUp: 24, ArrowDown: -24 }[event.key]
+    if (!offset) return
+    event.preventDefault()
+    this.resizeBirdFiles(this.birdFileHeight() + offset)
+  }
+
   calcSftpWidthHeight = () => {
     const {
       width,
       height
     } = this.props
+    if (this.hasBirdFiles()) return { width, height: this.birdFileHeight() }
     if (!this.canSplitView() || !this.props.tab.sshSftpSplitView) {
       return {
         width,
@@ -407,6 +452,12 @@ export default class SessionWrapper extends Component {
     const height = this.props.computeHeight(
       this.props.height
     )
+    if (this.hasBirdFiles()) {
+      if (this.props.fullscreen || this.isSshDisabled()) return { width, height }
+      const maximized = this.state.birdFileMode === 'maximized'
+      const fileHeight = maximized ? fileDockSize(height, this.state.birdFileRatio, 'normal') : this.birdFileHeight()
+      return { width, height: Math.max(0, height - fileHeight - (this.state.birdFileMode === 'minimized' ? 0 : 6)) }
+    }
     if (!this.canSplitView() || !this.props.tab.sshSftpSplitView) {
       return {
         width,
@@ -440,14 +491,19 @@ export default class SessionWrapper extends Component {
     const height = this.props.computeHeight(
       this.props.height
     )
-    const cls = pane === paneMap.fileManager ||
+    const birdDock = this.hasBirdFiles()
+    const cls = birdDock || pane === paneMap.fileManager ||
     (sshSftpSplitView && this.canSplitView())
       ? ''
       : 'hide'
     const exts = {
       ...this.props,
       sftpPathFollowSsh,
-      sshSftpSplitView,
+      sshSftpSplitView: birdDock || sshSftpSplitView,
+      birdDock,
+      birdFilesOnly: this.isSshDisabled(),
+      birdFileMode: this.state.birdFileMode,
+      onBirdFileMode: this.setBirdFileMode,
       cwd,
       pid: id,
       enableSftp,
@@ -572,7 +628,29 @@ export default class SessionWrapper extends Component {
     })
   }
 
+  renderBirdViews = () => {
+    const mode = this.isSshDisabled() ? 'maximized' : this.state.birdFileMode
+    const height = this.birdFileHeight()
+    const title = birdText('调整远程文件区高度', 'Resize remote files')
+    return (
+      <div className='bird-dock-layout' data-file-mode={mode}>
+        <div className='bird-terminal-cell'>{this.renderTerminals()}</div>
+        {mode === 'normal' && (
+          <div
+            className='bird-splitter' role='separator' tabIndex={0} aria-orientation='horizontal'
+            aria-label={title} title={title} aria-valuenow={height} aria-valuemin={0} aria-valuemax={this.birdAvailableHeight()}
+            onPointerDown={this.handleBirdDragStart} onPointerMove={this.handleBirdDragMove} onLostPointerCapture={this.handleBirdDragEnd} onKeyDown={this.handleBirdDragKey}
+          />
+        )}
+        <div className='bird-file-cell' style={{ height }}>
+          {this.renderSftp()}
+        </div>
+      </div>
+    )
+  }
+
   renderViews = () => {
+    if (this.hasBirdFiles()) return this.renderBirdViews()
     if (this.isNotTerminalType()) {
       return this.renderTerminals()
     }
@@ -648,42 +726,56 @@ export default class SessionWrapper extends Component {
       onDragLeave: this.onDragLeave,
       onDrop: this.onDrop,
       onDragEnd: this.onDragEnd,
-      onClick: this.handleClick
+      onClick: this.props.bird ? undefined : this.handleClick,
+      onClickCapture: this.props.bird ? this.handleClick : undefined
     }
     return (
       <div
         ref={this.domRef}
         {...divProps}
       >
-        <SessionControl
-          tab={this.props.tab}
-          isActive={this.props.tab.id === this.props.activeTabId}
-          isMobile={window.store.isMobile}
-          isTouchDevice={window.store.isTouchDevice}
-          isDisabled={this.isDisabled()}
-          isSshDisabled={this.isSshDisabled()}
-          isNotTerminalType={this.isNotTerminalType()}
-          canSplitView={this.canSplitView()}
-          sftpPathFollowSsh={this.state.sftpPathFollowSsh}
-          keepaliveEnabled={!!this.props.tab.keepaliveEnabled}
-          broadcastInput={this.state.broadcastInput}
-          wrapDisabled={this.state.wrapDisabled}
-          config={this.props.config}
-          terminalOverrides={this.state.terminalOverrides}
-          onTerminalSettingChange={this.handleTerminalSettingChange}
-          rightClickBehavior={getRightClickBehavior(this.props.config)}
-          onChangePane={(pane) => this.onChangePane(pane)}
-          toggleCheckSftpPathFollowSsh={this.toggleCheckSftpPathFollowSsh}
-          onSshSftpSplitView={this.handleSshSftpSplitView}
-          toggleKeepalive={this.toggleKeepalive}
-          toggleBroadcastInput={this.toggleBroadcastInput}
-          toggleWrap={this.toggleWrap}
-          onFullscreen={this.handleFullscreen}
-          onZoomFontSize={this.handleZoomFontSize}
-          onOpenSearch={this.handleOpenSearch}
-          onOpenContextMenu={this.handleOpenContextMenu}
-          onExitGracefully={this.handleExitGracefully}
-        />
+        {this.hasBirdFiles()
+          ? (
+            <BirdSessionToolbar
+              tab={this.props.tab} onMonitor={this.props.onBirdMonitor}
+              onFullscreen={() => {
+                this.setBirdFileMode('normal')
+                this.handleFullscreen()
+              }}
+              onSearch={this.handleOpenSearch}
+              onClear={() => refs.get('term-' + this.props.tab.id)?.term?.clear()}
+              onFiles={() => this.setBirdFileMode(this.state.birdFileMode === 'maximized' ? 'normal' : 'maximized')}
+            />
+            )
+          : <SessionControl
+              tab={this.props.tab}
+              isActive={this.props.tab.id === this.props.activeTabId}
+              isMobile={window.store.isMobile}
+              isTouchDevice={window.store.isTouchDevice}
+              isDisabled={this.isDisabled()}
+              isSshDisabled={this.isSshDisabled()}
+              isNotTerminalType={this.isNotTerminalType()}
+              canSplitView={this.canSplitView()}
+              sftpPathFollowSsh={this.state.sftpPathFollowSsh}
+              keepaliveEnabled={!!this.props.tab.keepaliveEnabled}
+              broadcastInput={this.state.broadcastInput}
+              wrapDisabled={this.state.wrapDisabled}
+              config={this.props.config}
+              terminalOverrides={this.state.terminalOverrides}
+              onTerminalSettingChange={this.handleTerminalSettingChange}
+              rightClickBehavior={getRightClickBehavior(this.props.config)}
+              onChangePane={(pane) => this.onChangePane(pane)}
+              toggleCheckSftpPathFollowSsh={this.toggleCheckSftpPathFollowSsh}
+              onSshSftpSplitView={this.handleSshSftpSplitView}
+              toggleKeepalive={this.toggleKeepalive}
+              toggleBroadcastInput={this.toggleBroadcastInput}
+              toggleWrap={this.toggleWrap}
+              onFullscreen={this.handleFullscreen}
+              onZoomFontSize={this.handleZoomFontSize}
+              onOpenSearch={this.handleOpenSearch}
+              onOpenContextMenu={this.handleOpenContextMenu}
+              onExitGracefully={this.handleExitGracefully}
+            />}
         <Suspense fallback={null}>
           {this.renderViews()}
         </Suspense>

@@ -19,8 +19,8 @@ describe('title bar window options', () => {
       titleBarStyle: 'hidden',
       titleBarOverlay: {
         color: windowBackground,
-        symbolColor: '#dddddd',
-        height: 36
+        symbolColor: '#edf2fc',
+        height: 46
       }
     }
     for (const useSystemTitleBar of modes) {

@@ -54,9 +54,11 @@ function TreeListRow (props) {
     : ''
   const itemProps = {
     item,
+    bird: props.bird,
+    connected: props.connected,
     isGroup,
     parentId,
-    itemLabel: isGroup ? (item?.title || '') : createName(item),
+    itemLabel: isGroup ? (item?.title || '') : (props.bird && item.title ? item.title : createName(item)),
     itemColor: item?.color,
     itemIcon: item?.icon,
     itemDescription: item?.description,

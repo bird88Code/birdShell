@@ -18,6 +18,7 @@ import { isDropAfterHalf, setDropIndicator, clearDropIndicator } from '../../com
 import copy from 'json-deep-copy'
 import NewButtonsGroup from './bookmark-toolbar'
 import findBookmarkGroupId from '../../common/find-bookmark-group-id'
+import { birdText } from '../bird-shell/design'
 import getInitItem from '../../common/init-setting-item'
 import uid from '../../common/uid'
 import { action } from 'manate'
@@ -218,8 +219,9 @@ export default class ItemListTree extends Component {
     if (rowIndex < 0) {
       return
     }
-    const rowTop = rowIndex * treeRowHeight
-    const rowBottom = rowTop + treeRowHeight
+    const rowHeight = this.getRowHeight()
+    const rowTop = rowIndex * rowHeight
+    const rowBottom = rowTop + rowHeight
     const viewportTop = listWrap.scrollTop
     const viewportBottom = viewportTop + listWrap.clientHeight
 
@@ -525,6 +527,7 @@ export default class ItemListTree extends Component {
       <div className='pd1y'>
         <TreeSearch
           onSearch={this.handleChange}
+          birdPlaceholder={this.props.bird ? birdText('搜索主机（名称 / 地址 / 标签）', 'Search hosts (name / address / tags)') : undefined}
           keyword={this.state.keyword}
           autoFocus={this.props.autoFocus}
           onKeyDown={this.handleKeyDown}
@@ -849,6 +852,8 @@ export default class ItemListTree extends Component {
     return (
       <TreeListRow
         row={row}
+        bird={this.props.bird}
+        connected={this.props.birdConnected?.has(row.item.id)}
         keyword={keyword}
         expanded={Boolean(keyword) || expandedKeys.includes(row.item.id)}
         activeItemId={this.props.activeItemId}
@@ -899,7 +904,7 @@ export default class ItemListTree extends Component {
       }
       const row = rows[rowIndex]
       return {
-        top: rowIndex * treeRowHeight,
+        top: rowIndex * this.getRowHeight(),
         // same capped offset as the row it edits (tree-list-layout.js)
         left: treeGroupPaddingPx(row.depth),
         title: categoryTitle,
@@ -944,7 +949,7 @@ export default class ItemListTree extends Component {
     }
     const parentRow = rows[parentIndex]
     return {
-      top: (parentIndex + 1) * treeRowHeight,
+      top: (parentIndex + 1) * this.getRowHeight(),
       left: treeIndentPx(parentRow.depth),
       title: bookmarkGroupTitle,
       color: bookmarkGroupColor,
@@ -961,11 +966,13 @@ export default class ItemListTree extends Component {
     }
   }
 
+  getRowHeight = () => this.props.bird ? 34 : treeRowHeight
+
   renderVirtualTreeContent = (rows, editor) => {
     return (
       <VirtualTreeList
         items={rows}
-        rowHeight={treeRowHeight}
+        rowHeight={this.getRowHeight()}
         containerRef={this.listRef}
         insertionGap={editor?.insertionGap}
         renderItem={row => this.renderVirtualRow(row, editor)}

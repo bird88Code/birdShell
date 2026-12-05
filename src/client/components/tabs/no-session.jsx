@@ -1,5 +1,7 @@
 import { Button } from 'antd'
 import { RobotOutlined } from '@ant-design/icons'
+import birdLogo from '../bird-shell/bird-shell.svg'
+import { isBirdShell } from '../bird-shell/design'
 import LogoElem from '../common/logo-elem.jsx'
 import HistoryPanel from '../sidebar/history'
 import QuickConnect from './quick-connect'
@@ -52,7 +54,7 @@ export default function NoSessionPanel ({ height, onNewTab, onNewSsh, batch }) {
         <QuickConnect batch={batch} />
       </div>
       <div className='no-session-logo'>
-        <LogoElem />
+        {isBirdShell(window.store) ? <img src={birdLogo} width='106' height='80' alt='birdShell' /> : <LogoElem />}
       </div>
       <div className='no-session-history' onClick={handleClick}>
         <HistoryPanel sort />

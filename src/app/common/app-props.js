@@ -2,28 +2,29 @@
  * app path
  */
 const { app } = require('electron')
-const { resolve } = require('path')
+const { dirname, resolve } = require('path')
 const constants = require('./runtime-constants')
 const installSrc = require('../lib/install-src')
 
 function getDataPath () {
   const defaultValue = {
-    appPath: app.getPath('appData'),
+    appPath: resolve(app.getPath('appData'), 'birdShell'),
     isPortable: false
   }
   if (!constants.isWin) {
     return defaultValue
   }
-  const exePath = app.getPath('exe').replace('\\electerm.exe', '')
-  const p = exePath + '\\' + 'electerm'
+  const exePath = dirname(app.getPath('exe'))
+  const p = resolve(exePath, 'birdShell-data')
   if (
     installSrc === 'win-x64-portable.tar.gz' ||
+    installSrc === 'birdshell-win-x64-portable.zip' ||
     require('fs').existsSync(
       p
     )
   ) {
     return {
-      appPath: exePath,
+      appPath: p,
       exePath,
       isPortable: true
     }

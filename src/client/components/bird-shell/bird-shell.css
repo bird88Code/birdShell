@@ -1,0 +1,352 @@
+.bird-shell {
+  --bird-title: #131e3c;
+  --bird-sidebar: #101928;
+  --bird-surface: #111b2c;
+  --bird-raised: #1a2740;
+  --bird-line: #344760;
+  --bird-line-muted: #25364f;
+  --bird-terminal: #0b111e;
+  --bird-text: #edf2fc;
+  --bird-muted: #b7c5db;
+  --bird-active: #2d4178;
+  --bird-accent: #7d94fa;
+  --bird-command-bar: #14203b;
+  --main: var(--bird-sidebar);
+  --main-dark: var(--bird-terminal);
+  --main-darker: var(--bird-line-muted);
+  --main-lighter: var(--bird-raised);
+  --text: var(--bird-text);
+  --text-light: #fff;
+  --text-dark: var(--bird-muted);
+  --primary: var(--bird-accent);
+  --success: #82e86f;
+  color: var(--bird-text);
+  background: var(--bird-sidebar);
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+}
+.bird-shell button { font-family: inherit; }
+.bird-shell button:focus-visible, .bird-splitter:focus-visible {
+  outline: 2px solid var(--bird-accent);
+  outline-offset: -2px;
+}
+.bird-title-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 14;
+  height: var(--bird-title-height);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: var(--bird-title);
+  border-bottom: 1px solid var(--bird-line);
+  color: white;
+  font-size: 22px;
+  font-weight: 650;
+  -webkit-app-region: drag;
+}
+.bird-shell.fullscreen .bird-title-bar { display: none; }
+.bird-connections, .bird-monitor {
+  position: absolute;
+  top: var(--bird-title-height);
+  bottom: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bird-sidebar);
+  z-index: 10;
+}
+.bird-connections { left: 0; border-right: 1px solid var(--bird-line); }
+.bird-monitor { right: 0; border-left: 1px solid var(--bird-line); }
+.bird-connections-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px 5px;
+}
+.bird-connections-heading h2 { margin: 0; margin-right: auto; color: var(--bird-text); font-size: 18px; font-weight: 650; }
+.bird-connections-heading button,
+.bird-session-actions button,
+.bird-file-actions button,
+.bird-file-navigation button,
+.bird-dock-restorer button,
+.bird-monitor-tabs button {
+  border: 1px solid transparent;
+  color: var(--bird-text);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+.bird-connections-heading button:hover, .bird-session-actions button:hover, .bird-file-actions button:hover, .bird-file-navigation button:hover, .bird-dock-restorer button:hover {
+  background: var(--bird-raised);
+  border-color: var(--bird-line);
+}
+.bird-connections-heading .bird-connection-add { border-color: var(--bird-line); width: 32px; height: 32px; }
+.bird-connections-menu { display: none; }
+.bird-connections-heading:hover .bird-connections-menu,
+.bird-connections-heading:focus-within .bird-connections-menu { display: inline-block; width: 27px; height: 30px; }
+.bird-connections .tree-list { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.bird-connections .tree-list-header { padding: 0 10px 6px; }
+.bird-connections .tree-list-header input { font-size: 14px; }
+.bird-connections .tree-list-header .ant-input-affix-wrapper { background: #0e1727; border: 1px solid #526788; border-radius: 5px; }
+.bird-connections .item-list-wrap { flex: 1; min-height: 0; }
+.bird-connections .tree-item.selected, .bird-connections .tree-item.kb-selected { background: var(--bird-active); border-radius: 4px; }
+.bird-connections .tree-item-title { display: flex; align-items: center; gap: 7px; font-size: 14px; }
+.bird-connections .is-category .tree-item-title { font-size: 15px; font-weight: 650; }
+.bird-connections .bird-bookmark-address { margin-left: auto; color: var(--bird-muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; max-width: 42%; }
+.bird-connections .bird-bookmark-dot { flex: 0 0 7px; height: 7px; border-radius: 50%; background: #70839d; }
+.bird-connections .bird-bookmark-dot.connected { background: var(--success); }
+.bird-connections .bird-group-count { color: var(--bird-muted); font-size: 13px; font-weight: 400; }
+.bird-connections-empty { position: absolute; top: 124px; left: 12px; right: 12px; color: var(--bird-muted); }
+.bird-shell:not(.fullscreen) .layout-item.v1 { margin-left: 0; }
+.bird-shell:not(.fullscreen) .layout-item .no-sessions { left: 0; }
+.bird-shell:not(.fullscreen) .layout-item, .bird-shell:not(.fullscreen) .session-wrap { background: var(--bird-terminal); box-shadow: none; }
+.bird-shell:not(.fullscreen) .session-wrap { padding-top: var(--tabs-height); }
+.bird-shell .tabs { background: var(--bird-sidebar); border-bottom: 1px solid var(--bird-line); }
+.bird-shell .tabs-row { padding: 5px 6px 0; }
+.bird-shell .tab {
+  background: var(--bird-sidebar); border: 1px solid var(--bird-line-muted);
+  padding: 0 28px 0 12px; margin-right: 7px;
+  border-radius: 6px 6px 0 0; min-width: 124px; max-width: 226px;
+  text-align: left; line-height: 34px; font-size: 14px;
+}
+.bird-shell .tabs-row .tab.active { background: #26395e; border-color: var(--bird-accent); }
+.bird-shell .tabs-row .tab.active::before { display: none; }
+.bird-shell .tab-close { display: block; background: transparent; }
+.bird-shell .tab-status { display: none; }
+.bird-shell:not(.fullscreen) .session-wrap > .term-sftp-box { background: var(--bird-terminal); }
+.bird-monitor-tabs {
+  display: flex;
+  height: 48px;
+  flex-shrink: 0;
+  padding: 0 12px;
+  gap: 13px;
+  border-bottom: 1px solid var(--bird-line);
+}
+.bird-monitor-tabs button { position: relative; padding: 0 6px; color: var(--bird-muted); border-radius: 0; font-size: 14px; }
+.bird-monitor-tabs button[aria-pressed=true] { color: var(--bird-text); font-weight: 650; border-bottom: 4px solid var(--bird-accent); }
+.bird-monitor-content { padding: 0 15px 14px; overflow: auto; }
+.bird-monitor-identity { padding: 14px 0 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 6px; align-items: center; border-bottom: 1px solid var(--bird-line); }
+.bird-monitor-identity strong { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bird-monitor-identity small { color: var(--bird-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bird-monitor-identity > span, .bird-monitor-identity small:last-child:not(:nth-child(3)) { text-align: right; }
+.bird-monitor-identity .connected { color: var(--success); }
+.bird-metric { padding: 15px 0 16px; border-bottom: 1px solid var(--bird-line); color: var(--bird-text); }
+.bird-metric h3 { margin: 0 0 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.bird-metric h3 > span:last-child:not(.anticon) { margin-left: auto; font-size: 13px; }
+.bird-metric h3 .anticon { font-size: 18px; }
+.bird-metric p, .bird-disk { margin: 7px 0 0; color: var(--bird-muted); }
+.bird-meter { height: 12px; border-radius: 5px; overflow: hidden; background: #2e3e59; }
+.bird-meter > span { height: 100%; display: block; border-radius: 5px; background: #758ef3; }
+.bird-disk > div:first-child { display: flex; justify-content: space-between; gap: 8px; }
+.bird-disk strong { overflow: hidden; text-overflow: ellipsis; }
+.bird-disk .bird-meter { margin-left: 27%; }
+.bird-session-info { display: grid; grid-template-columns: max-content 1fr; gap: 9px; padding-top: 12px; }
+.bird-session-info dt { color: var(--bird-muted); }
+.bird-session-info dd { margin: 0; overflow-wrap: anywhere; }
+
+.bird-session-actions {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 8px;
+  gap: 3px;
+  background: var(--bird-sidebar);
+  border-bottom: 1px solid var(--bird-line);
+}
+.bird-session-actions button, .bird-file-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 7px;
+  min-width: 30px;
+  min-height: 31px;
+  padding: 0 6px;
+  line-height: 1.15;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.bird-session-actions button:disabled, .bird-file-actions button:disabled, .bird-file-navigation button:disabled {
+  color: #91a1ba;
+  cursor: default;
+  background: transparent;
+  border-color: transparent;
+}
+.bird-toolbar-spacer { flex: 1; }
+.bird-session-actions .anticon, .bird-file-actions .anticon { font-size: 16px; }
+.bird-toolbar-caret.anticon { font-size: 10px; }
+.bird-session-actions .bird-tunnel-action { display: inline-flex; height: 31px; }
+.bird-dock-layout { display: flex; flex-direction: column; min-height: 0; height: calc(100% - 44px); }
+.bird-terminal-cell { flex: 1; position: relative; height: 0; min-height: 0; overflow: hidden; background: var(--bird-terminal); }
+.bird-terminal-cell .terms-box { position: relative; }
+.bird-terminal-cell .term-wrap { position: relative; }
+.bird-dock-layout[data-file-mode=maximized] .bird-terminal-cell { visibility: hidden; flex: 0; }
+.bird-shell.fullscreen .bird-session-actions, .bird-shell.fullscreen .bird-dock-layout > .bird-file-cell, .bird-shell.fullscreen .bird-splitter { display: none; }
+.bird-shell.fullscreen .bird-dock-layout { height: 100%; }
+.bird-splitter {
+  flex: 0 0 6px;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  border-top: 1px solid var(--bird-line-muted);
+  background: #293958;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.bird-splitter::after { content: ""; width: 27px; height: 2px; border-radius: 2px; background: #9fb0d6; }
+.bird-splitter:hover { background: #415687; }
+.bird-file-cell { flex: 0 0 auto; min-width: 0; overflow: hidden; background: var(--bird-terminal); }
+.bird-remote-section { display: flex; flex-direction: column; width: 100%; min-width: 0; }
+.bird-files-header {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 44px;
+  padding: 0 9px 0 14px;
+  gap: 6px;
+  background: var(--bird-command-bar);
+  border-bottom: 1px solid var(--bird-line);
+}
+.bird-files-header h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 auto 0 0;
+  white-space: nowrap;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+.bird-files-header h2 .anticon { font-size: 19px; }
+.bird-file-actions { display: flex; align-items: center; gap: 1px; }
+.bird-dock-buttons { display: flex; align-items: center; margin-left: 4px; padding-left: 4px; border-left: 1px solid var(--bird-line); }
+.bird-dock-buttons button { min-width: 29px; }
+.bird-file-navigation {
+  height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border-bottom: 1px solid var(--bird-line);
+  background: var(--bird-sidebar);
+}
+.bird-file-navigation > button { flex: 0 0 28px; height: 30px; padding: 0; font-size: 16px; }
+.bird-file-path, .bird-file-filter {
+  height: 31px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  border: 1px solid #526987;
+  border-radius: 6px;
+  background: #0e1728;
+}
+.bird-file-path { flex: 1; padding-left: 9px; }
+.bird-file-filter { flex: 0 1 190px; gap: 8px; padding: 0 8px; }
+.bird-file-path input, .bird-file-filter input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--bird-text);
+  font: 14px "Segoe UI", "Microsoft YaHei UI", sans-serif;
+}
+.bird-file-path input { font-family: "Cascadia Mono", Consolas, monospace; }
+.bird-file-filter input::placeholder { color: var(--bird-muted); opacity: 1; }
+.bird-file-path:focus-within, .bird-file-filter:focus-within { border-color: var(--bird-accent); }
+.bird-file-path button { min-width: 29px; height: 27px; }
+.bird-remote-content .sftp-section { min-width: 0; }
+.bird-remote-content .sftp-table, .bird-remote-content .sftp-table-content { background: var(--bird-sidebar); }
+.bird-remote-content .sftp-file-table-header {
+  height: 31px;
+  background: var(--bird-raised);
+  border-bottom: 1px solid var(--bird-line);
+}
+.bird-remote-content .sftp-file-table-header .sftp-header-item { height: 30px; line-height: 30px; padding-left: 14px; background: var(--bird-raised); color: var(--bird-text); font-weight: 650; }
+.bird-remote-content .sftp-item:not(.virtual-file-unit) { height: 29px; margin: 0; border-bottom: 1px solid var(--bird-line-muted); }
+.bird-remote-content .sftp-item .sftp-file-prop { height: 28px; line-height: 28px; padding: 0 14px; background: var(--bird-sidebar); color: var(--bird-text); font-size: 14px; }
+.bird-remote-content .sftp-item:hover .sftp-file-prop { background: var(--bird-raised); }
+.bird-remote-content .sftp-item.selected .sftp-file-prop { background: var(--bird-active); }
+.bird-remote-content .sftp-item img { vertical-align: middle; }
+.bird-file-empty { position: absolute; top: 96px; left: 14px; margin: 0; color: var(--bird-muted); pointer-events: none; }
+.bird-shell .layout-item .tabs-extra .layout-dd-icon { display: none; }
+@media (max-width: 1350px) {
+  .bird-file-actions .bird-file-action-text { display: none; }
+}
+@media (max-width: 1100px) {
+  .bird-session-actions button .bird-toolbar-caret, .bird-session-actions .bird-action-scripts { display: none; }
+  .bird-session-actions button span:not(.anticon) { display: none; }
+}
+@media (max-width: 750px) {
+  .bird-files-header h2 { font-size: 13px; }
+  .bird-files-header { padding-left: 8px; }
+  .bird-file-actions button { padding: 0 3px; min-width: 25px; }
+  .bird-file-navigation { gap: 3px; padding: 0 4px; }
+  .bird-file-navigation > button { flex-basis: 24px; }
+}
+
+.bird-connection-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  color: var(--bird-muted);
+  border-radius: 5px;
+  border: 1px solid #536a8d;
+  background: #0f192a;
+}
+.bird-connection-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  color: var(--bird-text);
+  border: none;
+  background: transparent;
+  outline: none;
+}
+.bird-connection-search:focus-within { border-color: var(--bird-accent); }
+.bird-connection-search input::placeholder { color: var(--bird-muted); opacity: 1; }
+.bird-connections .tree-list-row { padding-right: 14px; }
+.bird-connections .tree-item-title { min-height: 34px; line-height: 34px; }
+.bird-connections .tree-item:not(.is-category) .tree-item-title { padding-left: 14px; }
+.bird-connections .tree-list-row-group .tree-expander { line-height: 34px; }
+.bird-connections .tree-item:not(.is-category) .tree-item-title .elli { flex: 1; }
+.bird-shell .tab:has(.bird-tab-glyph) { width: 197px; max-width: 197px; font-weight: 400; }
+.bird-tab-glyph { margin-right: 9px; font-size: 16px; }
+.bird-shell:not(.fullscreen) .layout-item .no-sessions { top: var(--tabs-height); background-image: none; }
+.bird-session-actions { gap: 8px; padding: 0 14px; }
+.bird-session-actions button { padding-inline: 8px; }
+.bird-monitor-identity { padding-top: 17px; }
+.bird-metric { padding-top: 17px; padding-bottom: 19px; }
+.bird-disk + .bird-disk { padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--bird-line-muted); }
+.bird-file-navigation > button { flex-basis: 34px; }
+.bird-file-folder, .bird-file-generic { margin-right: 5px; font-size: 17px; }
+.bird-file-folder { color: #f3cd71; }
+.bird-remote-content .sftp-item.selected .sftp-file-prop, .bird-remote-content .sftp-item.selected .sftp-file-prop *:not(.bird-file-folder) { color: var(--bird-text) !important; }
+.bird-shell .bird-terminal-cell .term-wrap { background-color: var(--bird-terminal); }
+@media (min-width: 1101px) and (max-width: 1250px) {
+  .bird-session-actions { gap: 3px; padding-inline: 7px; }
+  .bird-session-actions button { padding-inline: 4px; }
+}
+@media (max-width: 750px) {
+  .bird-session-actions { gap: 2px; padding-inline: 4px; }
+  .bird-session-actions button { padding-inline: 3px; }
+  .bird-file-navigation > button { flex-basis: 24px; }
+}
+
+.bird-remote-content .sftp-item.selected .sftp-file-prop .bird-file-folder { color: #f3cd71 !important; }
+.bird-splitter:focus-visible { background: #415687; }
+
+.bird-remote-section { container-type: inline-size; }
+.bird-file-operations { display: flex; align-items: center; gap: 1px; }
+.bird-file-actions .bird-file-compact { display: none; }
+@container (max-width: 880px) {
+  .bird-file-actions .bird-file-action-text { display: none; }
+}
+@container (max-width: 510px) {
+  .bird-file-operations { display: none; }
+  .bird-file-actions .bird-file-compact { display: inline-flex; }
+  .bird-files-header h2 { overflow: hidden; }
+}

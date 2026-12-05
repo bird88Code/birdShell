@@ -14,22 +14,8 @@ const isArm = arch.includes('arm')
 
 const { NODE_ENV, NODE_TEST } = process.env
 const isDev = NODE_ENV === 'development'
-const iconPath = resolve(
-  __dirname,
-  (
-    isDev
-      ? '../../../node_modules/@electerm/electerm-resource/res/imgs/electerm-round-128x128.png'
-      : '../assets/images/electerm-round-128x128.png'
-  )
-)
-const trayIconPath = resolve(
-  __dirname,
-  (
-    isDev
-      ? '../../../node_modules/@electerm/electerm-resource/tray-icons/electerm-tray.png'
-      : '../assets/images/electerm-tray.png'
-  )
-)
+const iconPath = resolve(__dirname, '../assets/bird-shell.png')
+const trayIconPath = iconPath
 const extIconPath = isDev
   ? '/node_modules/electerm-icons/icons/'
   : 'icons/'

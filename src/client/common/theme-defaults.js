@@ -17,18 +17,18 @@ function parsor (themeTxt) {
 
 const defaultThemeDark = () => {
   return parsor(`
-main-dark=#000
-main-light=#2E3338
-text=#ddd
+main-dark=#0b111e
+main-light=#1a2740
+text=#edf2fc
 text-light=#fff
-text-dark=#888
-text-disabled=#777
-primary=#08c
+text-dark=#b7c5db
+text-disabled=#91a1ba
+primary=#7d94fa
 info=#FFD166
-success=#06D6A0
+success=#82e86f
 error=#EF476F
 warn=#E55934
-main=#121214
+main=#101928
   `)
 }
 const defaultThemeLightFunc = () => {
@@ -77,14 +77,14 @@ brightWhite=#d2c7a9
 
 const defaultThemeDarkTerminal = () => {
   return {
-    foreground: '#bbbbbb',
-    background: '#20111b',
-    cursor: '#b5bd68',
-    cursorAccent: '#1d1f21',
-    selectionBackground: 'rgba(200, 200, 200, 0.6)',
+    foreground: '#edf2fc',
+    background: '#0b111e',
+    cursor: '#edf2fc',
+    cursorAccent: '#0b111e',
+    selectionBackground: '#34487e',
     black: '#575757',
     red: '#FF2C6D',
-    green: '#19f9d8',
+    green: '#82e86f',
     yellow: '#FFB86C',
     blue: '#45A9F9',
     magenta: '#FF75B5',

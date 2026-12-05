@@ -79,8 +79,10 @@ class ShortcutControl extends React.PureComponent {
       return
     }
 
+    if (activeSftp.props.birdDock && !e.target.closest?.('.bird-remote-content .sftp-table-content')) return
+
     const lastClickedFile = activeSftp.state.lastClickedFile || {
-      type: typeMap.local
+      type: activeSftp.props.birdDock ? typeMap.remote : typeMap.local
     }
     const { type } = lastClickedFile
 

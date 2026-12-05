@@ -1,7 +1,7 @@
 import React, { useState, memo, useCallback, useEffect, useRef } from 'react'
 import { debounce } from 'lodash-es'
 import { Space, Button } from 'antd'
-import { SortAscendingOutlined, CaretUpOutlined, CaretDownOutlined } from '@ant-design/icons'
+import { SearchOutlined, SortAscendingOutlined, CaretUpOutlined, CaretDownOutlined } from '@ant-design/icons'
 import Search from '../common/search'
 import runIdle from '../../common/run-idle'
 
@@ -19,6 +19,7 @@ function cycleSort (currentField, currentDir, clickedField) {
 
 export default memo(function TreeSearchComponent ({
   onSearch,
+  birdPlaceholder,
   keyword,
   autoFocus,
   onKeyDown,
@@ -72,6 +73,18 @@ export default memo(function TreeSearchComponent ({
     document.addEventListener('mousedown', onMouseDown)
     return () => document.removeEventListener('mousedown', onMouseDown)
   }, [open])
+
+  if (birdPlaceholder) {
+    return (
+      <label className='bird-connection-search'>
+        <SearchOutlined />
+        <input
+          type='search' value={searchTerm} onChange={handleChange} onKeyDown={handleKeyDown}
+          placeholder={birdPlaceholder} aria-label={birdPlaceholder}
+        />
+      </label>
+    )
+  }
 
   return (
     <div className={`tree-sort-wrap iblock${open ? ' open' : ''}`} ref={wrapRef}>

@@ -7,6 +7,8 @@ import { Component } from 'manate/react/class-components'
 import { refs, refsTabs } from '../common/ref'
 import {
   CloseOutlined,
+  CodeOutlined,
+  FolderOutlined,
   Loading3QuartersOutlined,
   BorderlessTableOutlined,
   LockOutlined,
@@ -525,7 +527,8 @@ class Tab extends Component {
       },
       status
     )
-    const title = createName(tab)
+    const isBirdSsh = this.props.bird && tab.host && (!tab.type || tab.type === 'ssh')
+    const title = isBirdSsh ? (tab.title || tab.host) + (tab.enableSsh === false ? ' (SFTP)' : ' (SSH)') : createName(tab)
     let tooltipTitle = title
     if (status === statusMap.success && sshTunnelResults?.length) {
       tooltipTitle = this.renderTitle(sshTunnelResults, title)
@@ -586,13 +589,14 @@ class Tab extends Component {
                 )
               }
               <span className='tab-title'>
-                {!(config && config.disableTabIndex)
+                {isBirdSsh && (tab.enableSsh === false ? <FolderOutlined className='bird-tab-glyph' /> : <CodeOutlined className='bird-tab-glyph' />)}
+                {!isBirdSsh && !(config && config.disableTabIndex)
                   ? (
                     <span className='iblock mg1r tab-count' style={styleTag}>{tabCount}</span>
                     )
                   : null}
                 {tab.isPinned && <PushpinFilled className='tab-pin' />}
-                {tab.icon && createTitleTag(tab)}
+                {!isBirdSsh && tab.icon && createTitleTag(tab)}
                 {
                   runningQm && (
                     <LoadingOutlined

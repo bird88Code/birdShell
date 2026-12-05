@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>birdShell · 界面设计对比</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif; background: #101620; color: #eaf0fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+    header { min-height: 65px; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; border-bottom: 1px solid #33415a; }
+    h1 { margin: 0; font-size: 17px; font-weight: 650; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav a, #standalone { min-height: 40px; display: inline-flex; align-items: center; padding: 0 11px; border: 1px solid transparent; border-radius: 6px; text-decoration: none; color: #c3cde1; font-size: 14px; }
+    nav a:hover, #standalone:hover { background: #202d44; color: #fff; }
+    nav a[aria-current="true"] { background: #263756; border-color: #526898; color: #f3f6ff; }
+    nav a b { color: #a9bdff; margin-right: 7px; font-family: "Cascadia Mono", Consolas, monospace; }
+    #standalone { margin-inline-start: auto; text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid #b0c3ff; outline-offset: 2px; }
+    iframe { height: 100%; min-height: 640px; width: 100%; border: 0; background: #101620; }
+    @media (max-width: 620px) { header { padding: 10px 12px; gap: 3px 10px; } h1 { width: 100%; } nav a { padding: 0 6px; } #standalone { margin-inline-start: 0; padding: 0 6px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>birdShell 界面设计</h1>
+    <nav aria-label="切换设计方向">
+      <a href="a-dock.html" target="prototype" aria-current="true"><b>A</b>深蓝工作台</a>
+      <a href="b-library.html" target="prototype"><b>B</b>浅色连接册</a>
+      <a href="c-split.html" target="prototype"><b>C</b>双窗操作台</a>
+    </nav>
+    <a id="standalone" href="a-dock.html" target="_blank" rel="noopener">独立打开当前方案</a>
+  </header>
+  <iframe name="prototype" title="A 深蓝工作台" src="a-dock.html"></iframe>
+  <script>
+    const options = document.querySelectorAll('nav a');
+    const standalone = document.querySelector('#standalone');
+    const frame = document.querySelector('iframe');
+    for (const option of options) {
+      option.addEventListener('click', () => {
+        for (const item of options) item.removeAttribute('aria-current');
+        option.setAttribute('aria-current', 'true');
+        standalone.href = option.href;
+        frame.title = option.textContent.trim();
+      });
+    }
+  </script>
+</body>
+</html>
