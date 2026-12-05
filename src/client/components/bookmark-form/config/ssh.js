@@ -3,9 +3,8 @@ import { formItemLayout } from '../../../common/form-layout.js'
 import { connectionMap, authTypeMap, defaultEnvLang } from '../../../common/constants.js'
 import defaultSetting from '../../../common/default-setting.js'
 import { createBaseInitValues, getTerminalDefaults, getSshDefaults, getTerminalBackgroundDefaults, getAuthTypeDefault } from '../common/init-values.js'
-import { sshAuthFields, sshSettings, quickCommandsTab, triggersTab, watchersTab, sshTunnelTab, connectionHoppingTab } from './common-fields.js'
-
-const e = window.translate
+import { sshConnectFields, sshAdvancedFields, quickCommandsTab, triggersTab, watchersTab, sshTunnelTab, connectionHoppingTab } from './common-fields.js'
+import { birdText } from '../../bird-shell/design.js'
 
 const sshConfig = {
   key: connectionMap.ssh,
@@ -38,14 +37,14 @@ const sshConfig = {
   layout: formItemLayout,
   tabs: () => [
     {
-      key: 'auth',
-      label: e('auth'),
-      fields: sshAuthFields
+      key: 'connect',
+      label: birdText('基础', 'Basic'),
+      fields: sshConnectFields
     },
     {
       key: 'settings',
-      label: e('advanced'),
-      fields: sshSettings
+      label: birdText('高级', 'Advanced'),
+      fields: sshAdvancedFields
     },
     quickCommandsTab(),
     triggersTab(),

@@ -315,7 +315,7 @@ export default function FormRenderer ({ config, props, onForm }) {
       ? (tabs[0].fields || [])
       : (config.fields || [])
     content = (
-      <div className='pd1x'>
+      <div className='bookmark-form-fields'>
         {fields.map((f, index) => renderFormItem(f, config.layout, form, ctxProps, index))}
       </div>
     )
@@ -325,12 +325,12 @@ export default function FormRenderer ({ config, props, onForm }) {
       label: tab.label,
       forceRender: true,
       children: (
-        <div className='pd1x'>
+        <div className='bookmark-form-fields'>
           {(tab.fields || []).map((f, index) => renderFormItem(f, config.layout, form, ctxProps, index))}
         </div>
       )
     }))
-    content = <Tabs items={items} />
+    content = <Tabs className='bookmark-form-tabs' items={items} />
   }
   const formName = `${config.key}-form`
   return (

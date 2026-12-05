@@ -90,6 +90,7 @@ export default memo(function TreeSearchComponent ({
     <div className={`tree-sort-wrap iblock${open ? ' open' : ''}`} ref={wrapRef}>
       <Space.Compact className='width-100'>
         <Search
+          placeholder={window.translate('search')}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           value={searchTerm}

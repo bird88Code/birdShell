@@ -17,13 +17,14 @@ import {
   terminalSpiceType
 } from '../../common/constants'
 import { createTitleWithTag } from '../../common/create-title'
-import { LoadingOutlined, BookOutlined, RobotOutlined } from '@ant-design/icons'
+import { LoadingOutlined, LinkOutlined, RobotOutlined } from '@ant-design/icons'
 import sessionConfig from './config/session-config'
 import renderForm from './render-form'
 import AIBookmarkForm from './ai-bookmark-form'
 import CopyBookmark from './copy-bookmark'
 import { sshFormValues } from '../../common/ssh-auth-fields.js'
 import { isAIDisabled } from '../../common/ai-feature'
+import { birdText } from '../bird-shell/design'
 import './bookmark-form.styl'
 
 const e = window.translate
@@ -117,26 +118,16 @@ export default class BookmarkIndex2 extends PureComponent {
     return (
       <Radio.Group
         buttonStyle='solid'
-        size='small'
-        className='mg1l'
+        className='bookmark-form-type-group'
         value={bookmarkType}
         disabled={!isNew}
         onChange={this.handleChange}
       >
         {filtered.map(v => {
-          const txt = v === 'ssh' ? 'Ssh/Sftp' : e(v)
+          const txt = v === 'ssh' ? 'SSH / SFTP' : e(v)
           return (<Radio.Button key={v} value={v}>{txt}</Radio.Button>)
         })}
       </Radio.Group>
-    )
-  }
-
-  renderTitle (formData, isNew) {
-    if (isNew) return null
-    return (
-      <b className='mg1x'>
-        {createTitleWithTag(formData)}
-      </b>
     )
   }
 
@@ -146,12 +137,11 @@ export default class BookmarkIndex2 extends PureComponent {
     }
     return (
       <Button
-        size='small'
-        className='mg1l create-ai-btn'
+        className='bookmark-form-ai-btn'
         icon={<RobotOutlined />}
         onClick={this.handleToggleAIMode}
       >
-        {e('createBookmarkByAI')}
+        {birdText('AI 帮我填', 'Fill with AI')}
       </Button>
     )
   }
@@ -165,7 +155,7 @@ export default class BookmarkIndex2 extends PureComponent {
   }
 
   renderCopy () {
-    return <CopyBookmark getValues={this.getFormValues} className='pointer fright' />
+    return <CopyBookmark getValues={this.getFormValues} className='pointer bookmark-form-copy' />
   }
 
   renderForm () {
@@ -174,6 +164,32 @@ export default class BookmarkIndex2 extends PureComponent {
       return this.renderAiForm()
     }
     return renderForm(bookmarkType, this.props, this.handleFormReady)
+  }
+
+  renderHead (formData, isNew) {
+    return (
+      <header className='bookmark-form-head'>
+        <span className='bookmark-form-badge' aria-hidden='true'>
+          <LinkOutlined />
+        </span>
+        <div className='bookmark-form-head-text'>
+          <h2>
+            {isNew
+              ? birdText('新建连接', 'New connection')
+              : (createTitleWithTag(formData) || birdText('编辑连接', 'Edit connection'))}
+          </h2>
+          <p>
+            {isNew
+              ? birdText('填好服务器地址和登录方式，就可以连接了', 'Enter the server address and how to sign in')
+              : birdText('修改后点击下方「保存」生效', 'Changes take effect after you save')}
+          </p>
+        </div>
+        <div className='bookmark-form-head-actions'>
+          {this.renderAIButton(isNew)}
+          {this.renderCopy()}
+        </div>
+      </header>
+    )
   }
 
   render () {
@@ -192,19 +208,14 @@ export default class BookmarkIndex2 extends PureComponent {
     const isNew = id.startsWith(newBookmarkIdPrefix)
     const keys = Object.keys(sessionConfig)
     return (
-      <div className='form-wrap pd1x mg2b'>
-        <div className='form-title pd1t pd1x pd2b bold'>
-          <p>
-            <BookOutlined className='mg1r' />
-            <span>
-              {((!isNew ? e('edit') : e('new')) + ' ' + e(settingMap.bookmarks))}
-            </span>
-            {this.renderTitle(formData, isNew)}
-            {this.renderAIButton(isNew)}
-            {this.renderCopy()}
-          </p>
-          {this.renderTypes(bookmarkType, isNew, keys)}
-        </div>
+      <div className='form-wrap bookmark-form'>
+        {this.renderHead(formData, isNew)}
+        {!this.state.aiMode && isNew && (
+          <div className='bookmark-form-types'>
+            <span className='bookmark-form-types-label'>{birdText('连接类型', 'Type')}</span>
+            {this.renderTypes(bookmarkType, isNew, keys)}
+          </div>
+        )}
         {this.renderForm()}
       </div>
     )

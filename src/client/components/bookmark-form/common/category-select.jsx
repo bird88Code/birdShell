@@ -7,9 +7,9 @@ import { TreeSelect, Form } from 'antd'
 import formatBookmarkGroups from './bookmark-group-tree-format'
 import { formItemLayout as defaultFormItemLayout } from '../../../common/form-layout'
 import { newBookmarkIdPrefix } from '../../../common/constants'
+import { birdText } from '../../bird-shell/design'
 
 const FormItem = Form.Item
-const e = window.translate
 
 export default function BookmarkCategorySelect ({
   bookmarkGroups = [],
@@ -70,7 +70,7 @@ export default function BookmarkCategorySelect ({
   return (
     <FormItem
       {...formItemLayout}
-      label={e('bookmarkCategory')}
+      label={birdText('分组', 'Group')}
       name={name}
     >
       <TreeSelect

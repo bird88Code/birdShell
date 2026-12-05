@@ -58,13 +58,32 @@
 }
 .bird-connections { left: 0; border-right: 1px solid var(--bird-line); }
 .bird-monitor { right: 0; border-left: 1px solid var(--bird-line); }
+/* narrow windows: the same panel floats over the workspace instead of taking
+   a column that no longer fits */
+.bird-monitor-overlay {
+  position: absolute;
+  top: var(--bird-title-height);
+  right: 0;
+  bottom: 0;
+  z-index: 13;
+  display: flex;
+  box-shadow: -18px 0 36px rgba(4, 10, 22, 0.45);
+}
+.bird-monitor-overlay .bird-monitor {
+  position: relative;
+  top: 0;
+  height: 100%;
+  box-shadow: none;
+}
 .bird-connections-heading {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 11px 12px 5px;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 12px 10px 8px 14px;
 }
 .bird-connections-heading h2 { margin: 0; margin-right: auto; color: var(--bird-text); font-size: 18px; font-weight: 650; }
+.bird-connections-heading-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .bird-connections-heading button,
 .bird-session-actions button,
 .bird-file-actions button,
@@ -73,7 +92,7 @@
 .bird-monitor-tabs button {
   border: 1px solid transparent;
   color: var(--bird-text);
-  border-radius: 4px;
+  border-radius: 8px;
   background: transparent;
   cursor: pointer;
 }
@@ -81,10 +100,30 @@
   background: var(--bird-raised);
   border-color: var(--bird-line);
 }
-.bird-connections-heading .bird-connection-add { border-color: var(--bird-line); width: 32px; height: 32px; }
-.bird-connections-menu { display: none; }
-.bird-connections-heading:hover .bird-connections-menu,
-.bird-connections-heading:focus-within .bird-connections-menu { display: inline-block; width: 27px; height: 30px; }
+/* Both heading actions are always mounted and always the same size, so nothing
+   moves when the pointer enters the header. */
+.bird-connections-heading .bird-connections-menu,
+.bird-connections-heading .bird-connection-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 15px;
+  color: var(--bird-muted);
+}
+.bird-connections-heading .bird-connections-menu:hover { color: var(--bird-text); }
+.bird-connections-heading .bird-connection-add {
+  color: #cdd8ff;
+  background: rgba(125, 148, 250, 0.16);
+  border-color: rgba(125, 148, 250, 0.38);
+}
+.bird-connections-heading .bird-connection-add:hover {
+  color: #fff;
+  background: rgba(125, 148, 250, 0.3);
+  border-color: rgba(125, 148, 250, 0.7);
+}
 .bird-connections .tree-list { display: flex; flex: 1; flex-direction: column; min-height: 0; }
 .bird-connections .tree-list-header { padding: 0 10px 6px; }
 .bird-connections .tree-list-header input { font-size: 14px; }
@@ -97,7 +136,57 @@
 .bird-connections .bird-bookmark-dot { flex: 0 0 7px; height: 7px; border-radius: 50%; background: #70839d; }
 .bird-connections .bird-bookmark-dot.connected { background: var(--success); }
 .bird-connections .bird-group-count { color: var(--bird-muted); font-size: 13px; font-weight: 400; }
-.bird-connections-empty { position: absolute; top: 124px; left: 12px; right: 12px; color: var(--bird-muted); }
+.bird-tree-empty {
+  margin: 26px 12px 0;
+  color: #8fa1bb;
+  font-size: 12.5px;
+  line-height: 1.6;
+  text-align: center;
+}
+/* Bottom action bar of the connection column: always visible, never moves. */
+.bird-tree-footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--bird-line-muted);
+  background: linear-gradient(180deg, rgba(26, 39, 64, 0), rgba(26, 39, 64, 0.45));
+}
+.bird-tree-footer-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--bird-line);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--bird-muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+.bird-tree-footer-btn .anticon { font-size: 14px; }
+.bird-tree-footer-btn:hover {
+  color: var(--bird-text);
+  background: var(--bird-raised);
+  border-color: #455c80;
+}
+.bird-tree-footer-btn.primary {
+  color: #d5deff;
+  background: rgba(125, 148, 250, 0.16);
+  border-color: rgba(125, 148, 250, 0.4);
+}
+.bird-tree-footer-btn.primary:hover {
+  color: #fff;
+  background: rgba(125, 148, 250, 0.3);
+  border-color: rgba(125, 148, 250, 0.72);
+}
 .bird-shell:not(.fullscreen) .layout-item.v1 { margin-left: 0; }
 .bird-shell:not(.fullscreen) .layout-item .no-sessions { left: 0; }
 .bird-shell:not(.fullscreen) .layout-item, .bird-shell:not(.fullscreen) .session-wrap { background: var(--bird-terminal); box-shadow: none; }
@@ -125,6 +214,8 @@
 }
 .bird-monitor-tabs button { position: relative; padding: 0 6px; color: var(--bird-muted); border-radius: 0; font-size: 14px; }
 .bird-monitor-tabs button[aria-pressed=true] { color: var(--bird-text); font-weight: 650; border-bottom: 4px solid var(--bird-accent); }
+.bird-monitor-tabs .bird-monitor-close { margin-left: auto; align-self: center; width: 30px; height: 30px; padding: 0; color: var(--bird-muted); border-radius: 4px; }
+.bird-monitor-tabs .bird-monitor-close:hover { color: var(--bird-text); background: var(--bird-raised); }
 .bird-monitor-content { padding: 0 15px 14px; overflow: auto; }
 .bird-monitor-identity { padding: 14px 0 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 6px; align-items: center; border-bottom: 1px solid var(--bird-line); }
 .bird-monitor-identity strong { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -350,3 +441,157 @@
   .bird-file-actions .bird-file-compact { display: inline-flex; }
   .bird-files-header h2 { overflow: hidden; }
 }
+
+/* ---------------------------------------------------------------------------
+   Settings panel: same cold-blue surface as the workbench. The panel is
+   rendered inside .bird-shell, so every rule here stays out of the web build.
+--------------------------------------------------------------------------- */
+.bird-shell .setting-wrap .custom-drawer-content-wrapper { background: var(--bird-sidebar); color: var(--bird-text); }
+/* birdShell has no 43px icon rail: the panel covers the whole window instead of
+   leaving a sliver of the connection list showing on the left. */
+.bird-shell .setting-wrap.custom-drawer { left: 0; }
+.bird-shell .setting-wrap .custom-drawer-content-wrapper { width: 100% !important; }
+.bird-shell .setting-wrap .setting-tabs { background: var(--bird-title); border-bottom-color: var(--bird-line); }
+.bird-shell .setting-wrap .setting-tabs .ant-tabs-tab { color: var(--bird-muted); }
+.bird-shell .setting-wrap .setting-tabs .ant-tabs-tab:hover { color: var(--bird-text); background: rgba(255, 255, 255, 0.06); }
+.bird-shell .setting-wrap .setting-tabs .ant-tabs-tab.ant-tabs-tab-active { background: rgba(125, 148, 250, 0.18); }
+.bird-shell .setting-wrap .setting-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn { color: #e4eaff; }
+.bird-shell .setting-wrap .setting-tabs .ant-tabs-nav-more { color: var(--bird-muted); border-radius: 8px; }
+.bird-shell .setting-wrap .close-setting-wrap { color: var(--bird-muted); }
+.bird-shell .setting-wrap .close-setting-wrap:hover { color: var(--bird-text); }
+
+/* left column (setting menus and the connection tree) */
+.bird-shell .setting-wrap .setting-row-left { padding: 14px 10px 14px 14px; }
+.bird-shell .setting-wrap .item-list-unit {
+  margin-bottom: 2px;
+  border-radius: 8px;
+  color: var(--bird-muted);
+}
+.bird-shell .setting-wrap .item-list-unit:hover,
+.bird-shell .setting-wrap .item-list-unit.active {
+  color: var(--bird-text);
+  background: rgba(125, 148, 250, 0.16);
+}
+.bird-shell .setting-wrap .item-list-unit.active { box-shadow: inset 2px 0 var(--bird-accent); color: #e4eaff; }
+.bird-shell .setting-wrap .tree-item { border-radius: 6px; color: var(--bird-text); }
+.bird-shell .setting-wrap .tree-item:hover,
+.bird-shell .setting-wrap .tree-item.item-dragover { background: rgba(255, 255, 255, 0.06); color: var(--bird-text); }
+.bird-shell .setting-wrap .tree-item.selected,
+.bird-shell .setting-wrap .tree-item.kb-selected { background: rgba(125, 148, 250, 0.22); color: #fff; }
+.bird-shell .setting-wrap .tree-item.is-category .tree-item-title { font-weight: 600; font-size: 13.5px; }
+.bird-shell .setting-wrap .tree-list-header { padding: 0 0 8px; }
+.bird-shell .setting-wrap .tree-list-header .ant-btn {
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 7px !important;
+  border-color: var(--bird-line) !important;
+  background: transparent;
+  color: var(--bird-muted) !important;
+}
+.bird-shell .setting-wrap .tree-list-header .ant-btn:hover {
+  color: var(--bird-text) !important;
+  background: var(--bird-raised);
+  border-color: #455c80 !important;
+}
+.bird-shell .setting-wrap .tree-list-header .ant-input-affix-wrapper,
+.bird-shell .setting-wrap .tree-list-header .ant-input {
+  border-radius: 8px;
+  border-color: #2b3d58;
+  background: #0c1726;
+}
+.bird-shell .setting-wrap .tree-list-header .tree-sort-trigger {
+  border-radius: 0 8px 8px 0 !important;
+  border-left: 0 !important;
+  background: #0c1726 !important;
+  width: 30px;
+}
+.bird-shell .setting-wrap .with-plus::after { display: none; }
+.bird-shell .setting-wrap .tree-list-header .ant-input::placeholder,
+.bird-shell .setting-wrap .tree-list-header input::placeholder { color: #71829c; }
+.bird-shell .setting-wrap .tree-list-header .ant-space-compact .ant-btn:nth-child(1),
+.bird-shell .setting-wrap .tree-list-header .ant-space-compact .ant-btn:nth-child(2) {
+  color: #cdd8ff !important;
+  background: rgba(125, 148, 250, 0.1);
+}
+.bird-shell .setting-wrap .tree-list-header .ant-space-compact .ant-btn:nth-child(3) {
+  margin-left: 8px;
+}
+
+/* right column */
+.bird-shell .setting-wrap .setting-tabs-bookmarks .setting-row-left { width: 296px; padding-right: 0; }
+.bird-shell .setting-wrap .setting-tabs-bookmarks .setting-row-right { left: 316px; padding: 16px 20px 0; }
+.bird-shell .setting-wrap .setting-col-content { padding-bottom: 0; }
+.bird-shell .setting-wrap .model-bookmark-tree-wrap { padding-right: 10px; }
+
+/* every control inside the settings drawer uses the same dark field surface,
+   including the older pages (quick commands, AI, triggers, widgets) */
+.bird-shell .setting-wrap .ant-input,
+.bird-shell .setting-wrap .ant-input-outlined,
+.bird-shell .setting-wrap .ant-input-affix-wrapper,
+.bird-shell .setting-wrap .ant-select-outlined,
+.bird-shell .setting-wrap .ant-select-selector,
+.bird-shell .setting-wrap .ant-input-number-outlined,
+.bird-shell .setting-wrap .ant-picker-outlined {
+  border-radius: 8px;
+  border: 1px solid #2b3d58 !important;
+  background: #0c1726 !important;
+}
+.bird-shell .setting-wrap .ant-input-affix-wrapper > input.ant-input {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* prefix chips (colour swatch, icons) need air inside the field */
+.bird-shell .setting-wrap .ant-input-affix-wrapper { padding-inline: 10px; }
+.bird-shell .setting-wrap .ant-input-prefix { margin-inline-end: 8px; }
+.bird-shell .setting-wrap .ant-input::placeholder,
+.bird-shell .setting-wrap .ant-select-outlined .ant-select-placeholder {
+  color: #71829c;
+}
+
+/* the generic settings page keeps the same input surface as the forms */
+.bird-shell .setting-wrap .preferences .ant-input,
+.bird-shell .setting-wrap .preferences .ant-input-outlined,
+.bird-shell .setting-wrap .preferences .ant-input-affix-wrapper,
+.bird-shell .setting-wrap .preferences .ant-select-outlined,
+.bird-shell .setting-wrap .preferences .ant-input-number-outlined,
+.bird-shell .setting-wrap .preferences .ant-select-selector {
+  border-radius: 8px;
+  border: 1px solid #2b3d58 !important;
+  background: #0c1726 !important;
+}
+.bird-shell .setting-wrap .preferences .ant-input-outlined:hover,
+.bird-shell .setting-wrap .preferences .ant-select-outlined:hover,
+.bird-shell .setting-wrap .preferences .ant-input-number-outlined:hover {
+  border-color: #3d5478 !important;
+}
+.bird-shell .setting-wrap .preferences .ant-input-affix-wrapper > input.ant-input {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.bird-shell .setting-wrap .preferences-nav .item-list-unit[aria-current='page'] {
+  background: rgba(125, 148, 250, 0.16);
+  box-shadow: inset 2px 0 var(--bird-accent);
+  color: #e4eaff;
+}
+.bird-shell .setting-wrap .preferences-nav .item-list-unit:hover {
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--bird-text);
+}
+.bird-shell .setting-wrap .preferences .ant-select-outlined.ant-select-focused,
+.bird-shell .setting-wrap .preferences .ant-input-outlined:focus,
+.bird-shell .setting-wrap .preferences .ant-input-number-outlined.ant-input-number-focused {
+  border-color: var(--bird-accent) !important;
+  box-shadow: 0 0 0 3px rgba(125, 148, 250, 0.16);
+}
+.bird-shell .setting-wrap .preferences .preferences-card {
+  border-color: #22324a;
+  background: rgba(255, 255, 255, 0.015);
+}
+.bird-shell .setting-wrap .preferences .preferences-row { padding: 11px 16px; border-color: #1e2d44; }
+.bird-shell .setting-wrap .preferences .preferences-row:hover { background: rgba(255, 255, 255, 0.02); }
+.bird-shell .setting-wrap .preferences .preferences-label label { color: var(--bird-text); font-size: 13px; }
+.bird-shell .setting-wrap .preferences .preferences-heading h2 { font-size: 21px; }
+.bird-shell .setting-wrap .preferences .preferences-header { background: transparent; }
+.bird-shell .setting-wrap .preferences .ant-empty-description { color: var(--bird-muted); }

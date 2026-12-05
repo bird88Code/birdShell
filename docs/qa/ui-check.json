@@ -1,0 +1,400 @@
+{
+  "steps": [
+    {
+      "name": "A-version shell rendered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new connection form opened",
+      "ok": true,
+      "detail": "[{\"id\":\"\",\"name\":\"\",\"ph\":\"\",\"type\":\"search\"},{\"id\":\"\",\"name\":\"_r_1f_\",\"ph\":\"\",\"type\":\"radio\"},{\"id\":\"\",\"name\":\"_r_1f_\",\"ph\":\"\",\"type\":\"radio\"},{\"id\":\"\",\"name\":\"_r_1f_\",\"ph\":\"\",\"type\":\"radio\"},{\"id\":\"\",\"name\":\"_r_1f_\",\"ph\":\"\",\"type\":\"radio\"},{\"id\":\"\",\"name\":\"_r_1f_\",\"ph\":\"\",\"type\":\"radio\"},{\"id\":\"\",\"name\":\"_r_1f_\",\"ph\":\"\",\"type\":\"radio\"},{\"id\":\"\",\"name\":\"_r_1f_\",\"ph\":\"\",\"type\":\"radio\"},{\"id\":\"\",\"name\":\"_r_1f_\",\"ph\":\"\",\"type\":\"radio\"},{\"id\":\"\",\"name\":\"_r_1f_\",\"ph\":\"\",\"type\":\"radio\"},{\"id\":\"ssh-form_category\",\"name\":\"\",\"ph\":\"\",\"type\":\"text\"},{\"id\":\"ssh-form_color\",\"name\":\"\",\"ph\":\"\",\"type\":\"text\"},{\"id\":\"ssh-form_icon\",\"name\":\"\",\"ph\":\"\",\"type\":\"text\"},{\"id\":\"ssh-form_title\",\"name\":\"\",\"ph\":\"\",\"type\":\"text\"},{\"id\":\"ssh-form_host\",\"name\":\"host\",\"ph\":\"\",\"type\":\"text\"},{\"id\":\"ssh-form_username\",\"name\":\"\",\"ph\":\"\",\"type\":\"text\"},{\"id\":\"\",\"name\":\"authType\",\"ph\":\"\",\"type\":\"radio\"},{\"id\":\"\",\"name\":\"authType\",\"ph\":\"\",\"type\":\"radio\"},{\"id\":\"\",\"name\":\"authType\",\"ph\":\"\",\"type\":\"radio\"},{\"id\":\"ssh-form_password\",\"name\":\"\",\"ph\":\"密码\",\"type\":\"password\"}]"
+    },
+    {
+      "name": "SSH session connected",
+      "ok": true,
+      "detail": "{\"tabs\":2,\"tab\":{\"id\":\"vQ5XYWV_2026-12-05-21-49-45\",\"status\":\"success\",\"enableSsh\":true,\"enableSftp\":true,\"srcId\":\"bDu2ZiT\"},\"bookmarks\":5,\"actions\":[\"断开\",\"新终端\",\"分屏\",\"文件传输\",\"SSH隧道\",\"执行脚本\",\"设置\",\"终端全屏\",\"更多操作\"]}"
+    },
+    {
+      "name": "transfer popover opened",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "transfer popover closed by its ×",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "terminal menu has find/clear",
+      "ok": true,
+      "detail": "[\"服务器监控\",\"搜索终端\",\"远程文件\",\"在新标签页打开 SFTP\",\"清屏\",\"设置\"]"
+    },
+    {
+      "name": "file-only SFTP tab opened",
+      "ok": true,
+      "detail": "{\"id\":\"njvJUiF_2026-12-05-21-49-56\",\"status\":\"success\"}"
+    },
+    {
+      "name": "file-only menu hides terminal actions",
+      "ok": true,
+      "detail": "[\"设置\"]"
+    },
+    {
+      "name": "width 1440",
+      "ok": true,
+      "detail": "{\"inner\":1440,\"storeWidth\":1440,\"storeInner\":1440,\"dock\":true,\"overlay\":false,\"viewport\":\"1440\",\"debugMenu\":\"monitor,search,files,file-tab,clear,settings\",\"scriptsVisible\":true,\"scriptsInMenu\":false,\"close\":false,\"focusInTerm\":true}"
+    },
+    {
+      "name": "wide width docks monitor",
+      "ok": true,
+      "detail": "{\"inner\":1440,\"storeWidth\":1440,\"storeInner\":1440,\"dock\":true,\"overlay\":false,\"viewport\":\"1440\",\"debugMenu\":\"monitor,search,files,file-tab,clear,settings\",\"scriptsVisible\":true,\"scriptsInMenu\":false,\"close\":false,\"focusInTerm\":true}"
+    },
+    {
+      "name": "width 1101",
+      "ok": true,
+      "detail": "{\"inner\":1101,\"storeWidth\":1101,\"storeInner\":1101,\"dock\":true,\"overlay\":false,\"viewport\":\"1101\",\"debugMenu\":\"monitor,search,files,file-tab,clear,settings\",\"scriptsVisible\":true,\"scriptsInMenu\":false,\"close\":false,\"focusInTerm\":true}"
+    },
+    {
+      "name": "wide width docks monitor",
+      "ok": true,
+      "detail": "{\"inner\":1101,\"storeWidth\":1101,\"storeInner\":1101,\"dock\":true,\"overlay\":false,\"viewport\":\"1101\",\"debugMenu\":\"monitor,search,files,file-tab,clear,settings\",\"scriptsVisible\":true,\"scriptsInMenu\":false,\"close\":false,\"focusInTerm\":true}"
+    },
+    {
+      "name": "scripts button visible at 1101",
+      "ok": true,
+      "detail": "{\"inner\":1101,\"storeWidth\":1101,\"storeInner\":1101,\"dock\":true,\"overlay\":false,\"viewport\":\"1101\",\"debugMenu\":\"monitor,search,files,file-tab,clear,settings\",\"scriptsVisible\":true,\"scriptsInMenu\":false,\"close\":false,\"focusInTerm\":true}"
+    },
+    {
+      "name": "width 1100",
+      "ok": true,
+      "detail": "{\"inner\":1100,\"storeWidth\":1100,\"storeInner\":1100,\"dock\":true,\"overlay\":false,\"viewport\":\"1100\",\"debugMenu\":\"monitor,search,files,file-tab,clear,settings,scripts\",\"scriptsVisible\":false,\"scriptsInMenu\":true,\"menu\":[\"服务器监控\",\"搜索终端\",\"远程文件\",\"在新标签页打开 SFTP\",\"清屏\",\"设置\",\"执行脚本\"],\"close\":false,\"focusInTerm\":true}"
+    },
+    {
+      "name": "wide width docks monitor",
+      "ok": true,
+      "detail": "{\"inner\":1100,\"storeWidth\":1100,\"storeInner\":1100,\"dock\":true,\"overlay\":false,\"viewport\":\"1100\",\"debugMenu\":\"monitor,search,files,file-tab,clear,settings,scripts\",\"scriptsVisible\":false,\"scriptsInMenu\":true,\"menu\":[\"服务器监控\",\"搜索终端\",\"远程文件\",\"在新标签页打开 SFTP\",\"清屏\",\"设置\",\"执行脚本\"],\"close\":false,\"focusInTerm\":true}"
+    },
+    {
+      "name": "scripts button hidden at 1100",
+      "ok": true,
+      "detail": "{\"inner\":1100,\"storeWidth\":1100,\"storeInner\":1100,\"dock\":true,\"overlay\":false,\"viewport\":\"1100\",\"debugMenu\":\"monitor,search,files,file-tab,clear,settings,scripts\",\"scriptsVisible\":false,\"scriptsInMenu\":true,\"menu\":[\"服务器监控\",\"搜索终端\",\"远程文件\",\"在新标签页打开 SFTP\",\"清屏\",\"设置\",\"执行脚本\"],\"close\":false,\"focusInTerm\":true}"
+    },
+    {
+      "name": "scripts available in menu at 1100",
+      "ok": true,
+      "detail": "{\"inner\":1100,\"storeWidth\":1100,\"storeInner\":1100,\"dock\":true,\"overlay\":false,\"viewport\":\"1100\",\"debugMenu\":\"monitor,search,files,file-tab,clear,settings,scripts\",\"scriptsVisible\":false,\"scriptsInMenu\":true,\"menu\":[\"服务器监控\",\"搜索终端\",\"远程文件\",\"在新标签页打开 SFTP\",\"清屏\",\"设置\",\"执行脚本\"],\"close\":false,\"focusInTerm\":true}"
+    },
+    {
+      "name": "width 1024",
+      "ok": true,
+      "detail": "{\"inner\":1024,\"storeWidth\":1024,\"storeInner\":1024,\"dock\":true,\"overlay\":false,\"viewport\":\"1024\",\"debugMenu\":\"monitor,search,files,file-tab,clear,settings,scripts\",\"scriptsVisible\":false,\"scriptsInMenu\":true,\"menu\":[\"服务器监控\",\"搜索终端\",\"远程文件\",\"在新标签页打开 SFTP\",\"清屏\",\"设置\",\"执行脚本\"],\"close\":false,\"focusInTerm\":true}"
+    },
+    {
+      "name": "wide width docks monitor",
+      "ok": true,
+      "detail": "{\"inner\":1024,\"storeWidth\":1024,\"storeInner\":1024,\"dock\":true,\"overlay\":false,\"viewport\":\"1024\",\"debugMenu\":\"monitor,search,files,file-tab,clear,settings,scripts\",\"scriptsVisible\":false,\"scriptsInMenu\":true,\"menu\":[\"服务器监控\",\"搜索终端\",\"远程文件\",\"在新标签页打开 SFTP\",\"清屏\",\"设置\",\"执行脚本\"],\"close\":false,\"focusInTerm\":true}"
+    },
+    {
+      "name": "width 1000",
+      "ok": true,
+      "detail": "{\"inner\":1000,\"storeWidth\":1000,\"storeInner\":1000,\"dock\":false,\"overlay\":true,\"viewport\":\"1000\",\"debugMenu\":\"monitor,search,files,file-tab,clear,settings,scripts\",\"scriptsVisible\":false,\"scriptsInMenu\":true,\"menu\":[\"服务器监控\",\"搜索终端\",\"远程文件\",\"在新标签页打开 SFTP\",\"清屏\",\"设置\",\"执行脚本\"],\"close\":true,\"focusInTerm\":true}"
+    },
+    {
+      "name": "narrow width uses overlay",
+      "ok": true,
+      "detail": "{\"inner\":1000,\"storeWidth\":1000,\"storeInner\":1000,\"dock\":false,\"overlay\":true,\"viewport\":\"1000\",\"debugMenu\":\"monitor,search,files,file-tab,clear,settings,scripts\",\"scriptsVisible\":false,\"scriptsInMenu\":true,\"menu\":[\"服务器监控\",\"搜索终端\",\"远程文件\",\"在新标签页打开 SFTP\",\"清屏\",\"设置\",\"执行脚本\"],\"close\":true,\"focusInTerm\":true}"
+    },
+    {
+      "name": "overlay has close control",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overlay closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "focus returns to terminal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "settings hides 启动时检查更新",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "settings hides 底部监控栏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "settings hides 左侧栏图标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "settings hides SSH/SFTP 同屏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "settings hides 使用系统标题栏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "terminal settings hides 底部监控栏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "terminal settings hides SSH/SFTP 同屏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "settings JSON hides checkUpdateOnStart",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "settings JSON hides remoteMonitorBarEnabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "settings JSON hides leftSideBarIcons",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "settings JSON hides sshSftpSplitView",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "settings JSON hides useSystemTitleBar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manage connections opens bookmark tree",
+      "ok": true,
+      "detail": "{\"page\":true,\"rows\":[\"default\",\"●mcpit@127.0.0.1:22022\",\"●[local]cmd.exe\",\"●[local]Windows PowerShell\",\"●[local]WSL\",\"●[local]Git Bash\"],\"empty\":false,\"selected\":\"●mcpit@127.0.0.1:22022\"}"
+    },
+    {
+      "name": "manage connections locates the active connection",
+      "ok": true,
+      "detail": "{\"page\":true,\"rows\":[\"default\",\"●mcpit@127.0.0.1:22022\",\"●[local]cmd.exe\",\"●[local]Windows PowerShell\",\"●[local]WSL\",\"●[local]Git Bash\"],\"empty\":false,\"selected\":\"●mcpit@127.0.0.1:22022\"}"
+    },
+    {
+      "name": "+ starts a blank connection form",
+      "ok": true,
+      "detail": "\"\""
+    }
+  ],
+  "shots": [
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\01-start.png",
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\02-connected.png",
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\03-transfer-popover.png",
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\04-ssh-menu.png",
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\05-file-tab-menu.png",
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\width-1440.png",
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\width-1101.png",
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\width-1100.png",
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\width-1024.png",
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\width-1000.png",
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\06-settings-common.png",
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\07-settings-terminal.png",
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\07b-settings-json.png",
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\08-manage-connections.png",
+    "D:\\codex\\coding\\birdShell\\docs\\qa\\09-new-connection.png"
+  ],
+  "dataPath": "C:\\Users\\dcd\\AppData\\Local\\Temp\\birdshell-qa-e5Vh0N",
+  "sftpRoot": "C:\\Users\\dcd\\AppData\\Local\\Temp\\birdshell-sftp-MYolJF",
+  "inputs": [
+    {
+      "id": "",
+      "name": "",
+      "ph": "",
+      "type": "search"
+    },
+    {
+      "id": "",
+      "name": "_r_1f_",
+      "ph": "",
+      "type": "radio"
+    },
+    {
+      "id": "",
+      "name": "_r_1f_",
+      "ph": "",
+      "type": "radio"
+    },
+    {
+      "id": "",
+      "name": "_r_1f_",
+      "ph": "",
+      "type": "radio"
+    },
+    {
+      "id": "",
+      "name": "_r_1f_",
+      "ph": "",
+      "type": "radio"
+    },
+    {
+      "id": "",
+      "name": "_r_1f_",
+      "ph": "",
+      "type": "radio"
+    },
+    {
+      "id": "",
+      "name": "_r_1f_",
+      "ph": "",
+      "type": "radio"
+    },
+    {
+      "id": "",
+      "name": "_r_1f_",
+      "ph": "",
+      "type": "radio"
+    },
+    {
+      "id": "",
+      "name": "_r_1f_",
+      "ph": "",
+      "type": "radio"
+    },
+    {
+      "id": "",
+      "name": "_r_1f_",
+      "ph": "",
+      "type": "radio"
+    },
+    {
+      "id": "ssh-form_category",
+      "name": "",
+      "ph": "",
+      "type": "text"
+    },
+    {
+      "id": "ssh-form_color",
+      "name": "",
+      "ph": "",
+      "type": "text"
+    },
+    {
+      "id": "ssh-form_icon",
+      "name": "",
+      "ph": "",
+      "type": "text"
+    },
+    {
+      "id": "ssh-form_title",
+      "name": "",
+      "ph": "",
+      "type": "text"
+    },
+    {
+      "id": "ssh-form_host",
+      "name": "host",
+      "ph": "",
+      "type": "text"
+    },
+    {
+      "id": "ssh-form_username",
+      "name": "",
+      "ph": "",
+      "type": "text"
+    },
+    {
+      "id": "",
+      "name": "authType",
+      "ph": "",
+      "type": "radio"
+    },
+    {
+      "id": "",
+      "name": "authType",
+      "ph": "",
+      "type": "radio"
+    },
+    {
+      "id": "",
+      "name": "authType",
+      "ph": "",
+      "type": "radio"
+    },
+    {
+      "id": "ssh-form_password",
+      "name": "",
+      "ph": "密码",
+      "type": "password"
+    }
+  ],
+  "connected": {
+    "tabs": 2,
+    "tab": {
+      "id": "vQ5XYWV_2026-12-05-21-49-45",
+      "status": "success",
+      "enableSsh": true,
+      "enableSftp": true,
+      "srcId": "bDu2ZiT"
+    },
+    "bookmarks": 5,
+    "actions": [
+      "断开",
+      "新终端",
+      "分屏",
+      "文件传输",
+      "SSH隧道",
+      "执行脚本",
+      "设置",
+      "终端全屏",
+      "更多操作"
+    ]
+  },
+  "sshMenu": [
+    "服务器监控",
+    "搜索终端",
+    "远程文件",
+    "在新标签页打开 SFTP",
+    "清屏",
+    "设置"
+  ],
+  "fileMenu": [
+    "设置"
+  ],
+  "settingTabs": [
+    "书签",
+    "设置",
+    "UI主题",
+    "快速命令",
+    "触发器 Beta",
+    "配置文件",
+    "小组件 Beta",
+    "AI 设置",
+    "书签",
+    "工作区",
+    "传输历史记录"
+  ],
+  "manager": {
+    "page": true,
+    "rows": [
+      "default",
+      "●mcpit@127.0.0.1:22022",
+      "●[local]cmd.exe",
+      "●[local]Windows PowerShell",
+      "●[local]WSL",
+      "●[local]Git Bash"
+    ],
+    "empty": false,
+    "selected": "●mcpit@127.0.0.1:22022"
+  },
+  "ok": true
+}

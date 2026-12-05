@@ -7,6 +7,7 @@ import KeywordForm from './keywords-form'
 import KeywordsTransport from './keywords-transport'
 import TerminalBackgroundConfig from './terminal-bg-config'
 import LogDirectory from './log-directory'
+import { isBirdSettingHidden } from '../bird-shell/design'
 
 const e = window.translate
 const backgroundKeys = Object.keys(defaultSettings).filter(key =>
@@ -83,8 +84,18 @@ export default function terminalGroups ({ config, store, save }) {
           render: props => <AutoComplete {...props} options={terminalTypes.map(value => ({ value }))} />
         },
         { key: 'startDirectoryLocal', label: `${e('startDirectory')} (${e('local')})` },
-        'showCmdSuggestions', 'sftpPathFollowSsh', 'sshSftpSplitView', 'autoReconnectTerminal',
-        'restoreTerminalSessionOnReload', { key: 'remoteMonitorBarEnabled', label: e('monitorBar') },
+        'showCmdSuggestions', 'sftpPathFollowSsh',
+        {
+          key: 'sshSftpSplitView',
+          hidden: isBirdSettingHidden(store, 'sshSftpSplitView')
+        },
+        'autoReconnectTerminal',
+        'restoreTerminalSessionOnReload',
+        {
+          key: 'remoteMonitorBarEnabled',
+          label: e('monitorBar'),
+          hidden: isBirdSettingHidden(store, 'remoteMonitorBarEnabled')
+        },
         { key: 'scrollback', label: e('scrollBackDesc'), step: 200 },
         'scrollOnEraseInDisplay', 'rendererType'
       ]

@@ -7,6 +7,7 @@ import {
 } from 'antd'
 import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons'
 import { formItemLayout } from '../../../common/form-layout'
+import { birdText } from '../../bird-shell/design'
 
 const FormItem = Form.Item
 const FormList = Form.List
@@ -29,7 +30,7 @@ export default function renderRunScripts () {
           <InputNumber
             min={1}
             step={1}
-            prefix={e('loginScriptDelay')}
+            prefix={birdText('延迟', 'Delay')}
             suffix='ms'
             max={65535}
             className='number-input'
@@ -45,7 +46,7 @@ export default function renderRunScripts () {
           >
             <Input.TextArea
               autoSize={{ minRows: 1 }}
-              placeholder={e('loginScript')}
+              placeholder={birdText('连接后自动执行，如 cd /var/www', 'Runs after sign-in, e.g. cd /var/www')}
             />
           </FormItem>
           <Button
@@ -80,7 +81,7 @@ export default function renderRunScripts () {
                     block
                     icon={<PlusOutlined />}
                   >
-                    {e('loginScript')}
+                    {birdText('添加一条运行脚本', 'Add a script')}
                   </Button>
                 </FormItem>
               </>

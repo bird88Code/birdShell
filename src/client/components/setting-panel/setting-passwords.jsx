@@ -8,6 +8,7 @@ import { copy as copyToClipboard } from '../../common/clipboard'
 import { settingMap } from '../../common/constants'
 import { SettingsHeader, SettingsSection } from './settings-layout'
 import { useSettingsLocale } from './settings-antd-locale'
+import { birdText } from '../bird-shell/design'
 
 const e = window.translate
 
@@ -28,7 +29,7 @@ function sameMembers (entries, ids) {
 }
 
 function warnGroupChanged () {
-  message.warning(e('bookmarks') + ' · ' + e('updated'))
+  message.warning(birdText('连接', 'Connections') + ' · ' + e('updated'))
 }
 
 export default auto(function SettingPasswords ({ bookmarks, editItem }) {
@@ -79,7 +80,7 @@ export default auto(function SettingPasswords ({ bookmarks, editItem }) {
   return (
     <div className='preferences'>
       <SettingsHeader
-        title={e('password')} searchLabel={e('search') + ' · ' + e('bookmarks')}
+        title={e('password')} searchLabel={e('search') + ' · ' + birdText('连接', 'Connections')}
         query={query} onSearch={value => {
           setQuery(value)
           setPage(1)
@@ -87,7 +88,7 @@ export default auto(function SettingPasswords ({ bookmarks, editItem }) {
       />
       {visible.length
         ? (
-          <SettingsSection title={e('bookmarks')}>
+          <SettingsSection title={birdText('连接', 'Connections')}>
             {visible.map(({ password, entries, matches }) => (
               <div className='preferences-row' key={entries[0].id}>
                 <div className='preferences-label'>
@@ -96,7 +97,7 @@ export default auto(function SettingPasswords ({ bookmarks, editItem }) {
                   </Tooltip>
                   <div className='password-summary'>
                     <KeyOutlined /> <span>••••••••</span>
-                    <span>{e('bookmarks')} · {entries.length}</span>
+                    <span>{birdText('连接', 'Connections')} · {entries.length}</span>
                   </div>
                 </div>
                 <Space size={4}>
@@ -132,7 +133,7 @@ export default auto(function SettingPasswords ({ bookmarks, editItem }) {
         okText={e('save')} cancelText={e('cancel')} okButtonProps={{ disabled: !draft || draft === editing?.password }}
       >
         <Input.Password aria-label={e('password')} value={draft} onChange={event => setDraft(event.target.value)} />
-        <h3 className='pd2t'>{e('bookmarks')}</h3>
+        <h3 className='pd2t'>{birdText('连接', 'Connections')}</h3>
         <ul>{editing?.entries.map(({ id, title }) => <li key={id}>{title}</li>)}</ul>
       </Modal>
     </div>

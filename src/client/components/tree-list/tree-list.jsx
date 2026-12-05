@@ -4,7 +4,7 @@
 
 import React from 'react'
 import { Component } from 'manate/react/class-components'
-import { LoadingOutlined } from '@ant-design/icons'
+import { LoadingOutlined, PlusOutlined, FolderAddOutlined } from '@ant-design/icons'
 import { uniq, filter, pick } from 'lodash-es'
 import {
   maxBookmarkGroupTitleLength,
@@ -1005,6 +1005,37 @@ export default class ItemListTree extends Component {
     )
   }
 
+  // The bird shell connection column has no toolbar above the list, so the two
+  // things a new user needs first — a connection and a folder — live in a
+  // footer that never moves or hides on hover.
+  handleNewConnection = () => {
+    window.store.onNewSsh()
+  }
+
+  renderBirdFooter = () => {
+    return (
+      <div className='bird-tree-footer'>
+        <button
+          type='button'
+          className='bird-tree-footer-btn primary'
+          onClick={this.handleNewConnection}
+        >
+          <PlusOutlined />
+          <span>{birdText('新建连接', 'New connection')}</span>
+        </button>
+        <button
+          type='button'
+          className='bird-tree-footer-btn'
+          onClick={this.handleNewBookmarkGroup}
+          title={birdText('新建分组', 'New group')}
+        >
+          <FolderAddOutlined />
+          <span>{birdText('新建分组', 'New group')}</span>
+        </button>
+      </div>
+    )
+  }
+
   render () {
     const { ready } = this.state
     if (!ready || this.props.initLoadingData) {
@@ -1043,7 +1074,13 @@ export default class ItemListTree extends Component {
         >
           {this.renderVirtualTreeContent(rows, editor)}
           {this.renderEditorOverlay(editor)}
+          {this.props.bird && !rows.length && !this.state.keyword && (
+            <p className='bird-tree-empty'>
+              {birdText('还没有连接，点击下方「新建连接」添加', 'No connections yet — use “New connection” below')}
+            </p>
+          )}
         </div>
+        {this.props.bird ? this.renderBirdFooter() : null}
       </div>
     )
   }

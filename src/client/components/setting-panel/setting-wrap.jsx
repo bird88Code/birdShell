@@ -4,15 +4,26 @@
 
 import { Component } from 'react'
 import Drawer from '../common/drawer'
-import { CloseCircleOutlined } from '@ant-design/icons'
+import { CloseOutlined, ArrowLeftOutlined } from '@ant-design/icons'
 import AppDrag from '../tabs/app-drag'
 import './setting-wrap.styl'
 
 export default class SettingWrap extends Component {
   renderRightClose () {
     return (
-      <CloseCircleOutlined
-        className='close-setting-wrap-icon close-setting-wrap'
+      <CloseOutlined
+        className='close-setting-wrap close-setting-wrap-icon'
+        title={window.translate('close')}
+        onClick={this.props.onCancel}
+      />
+    )
+  }
+
+  renderLeftBack () {
+    return (
+      <ArrowLeftOutlined
+        className='close-setting-wrap alt-close-setting-wrap'
+        title={window.translate('back')}
         onClick={this.props.onCancel}
       />
     )
@@ -32,10 +43,7 @@ export default class SettingWrap extends Component {
         {...pops}
       >
         {this.renderRightClose()}
-        <CloseCircleOutlined
-          className='close-setting-wrap alt-close-setting-wrap'
-          onClick={this.props.onCancel}
-        />
+        {this.renderLeftBack()}
         {
           this.props.hasNativeTitleStrip ? null : <AppDrag />
         }

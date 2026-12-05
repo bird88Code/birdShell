@@ -1,6 +1,7 @@
 import { Radio, Form } from 'antd'
 import { authTypeMap } from '../../../common/constants'
-import { tailFormItemLayout } from '../../../common/form-layout'
+import { formItemLayout } from '../../../common/form-layout.js'
+import { birdText } from '../../bird-shell/design'
 
 const authTypes = Object.keys(authTypeMap).map(k => {
   return k
@@ -19,8 +20,9 @@ export default function SshAuthTypeSelector ({ handleChangeAuthType, filterAuthT
   const authTypesFiltered = authTypes.filter(filterAuthType)
   return (
     <FormItem
-      {...tailFormItemLayout}
-      className='mg1b'
+      {...formItemLayout}
+      className='bookmark-auth-type'
+      label={birdText('登录方式', 'Method')}
       name='authType'
     >
       <RadioGroup

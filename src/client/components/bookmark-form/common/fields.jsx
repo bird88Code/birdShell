@@ -56,6 +56,17 @@ const commonRenderTypes = new Set([
 export function renderFormItem (item, formItemLayout, form, ctxProps, index) {
   const { type, name, label, rules, valuePropName, hidden, normalize } = item
 
+  // A section heading splits a long tab into readable groups. It carries no
+  // value, so it never touches the form store.
+  if (type === 'section') {
+    return (
+      <div key={name || index} className='form-section'>
+        <h4>{label}</h4>
+        {item.hint ? <p>{item.hint}</p> : null}
+      </div>
+    )
+  }
+
   // Render simple AntD controls directly inside Form.Item
   if (commonRenderTypes.has(type)) {
     const cls = hidden ? 'hide' : undefined
@@ -91,7 +102,7 @@ export function renderFormItem (item, formItemLayout, form, ctxProps, index) {
         )
         break
       case 'colorTitle':
-        control = <InputAutoFocus prefix={<ColorPickerItem />} {...item.props} />
+        control = <InputAutoFocus suffix={<ColorPickerItem />} {...item.props} />
         break
       case 'password':
         control = <Password {...item.props} />

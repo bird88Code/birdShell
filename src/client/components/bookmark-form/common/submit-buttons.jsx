@@ -4,39 +4,39 @@
  */
 import React from 'react'
 import { Button, Form } from 'antd'
-import { tailFormItemLayout } from '../../../common/form-layout'
+import { LinkOutlined, SaveOutlined, ExperimentOutlined } from '@ant-design/icons'
 
-const FormItem = Form.Item
 const e = window.translate
 
 export default function SubmitButtons ({
   onSave,
   onSaveAndCreateNew,
   onConnect,
-  onTestConnection,
-  onSaveAndConnect
+  onTestConnection
 }) {
   return (
-    <FormItem {...tailFormItemLayout}>
-      <p>
-        <Button type='primary' htmlType='submit' className='mg1r mg1b'>
-          {e('saveAndConnect')}
-        </Button>
-        <Button type='primary' className='mg1r mg1b' onClick={onSaveAndCreateNew}>
-          {e('saveAndCreateNew')}
-        </Button>
-        <Button type='dashed' className='mg1r mg1b' onClick={onSave}>
-          {e('save')}
-        </Button>
-      </p>
-      <p>
-        <Button type='dashed' onClick={onConnect} className='mg1r mg1b'>
-          {e('connect')}
-        </Button>
-        <Button type='dashed' onClick={onTestConnection} className='mg1r mg1b'>
-          {e('testConnection')}
-        </Button>
-      </p>
-    </FormItem>
+    <Form.Item className='bookmark-form-actions'>
+      <div className='bookmark-form-actions-inner'>
+        <div className='bookmark-form-actions-main'>
+          <Button type='primary' htmlType='submit' icon={<LinkOutlined />} className='bookmark-form-connect'>
+            {e('saveAndConnect')}
+          </Button>
+          <Button onClick={onSave} icon={<SaveOutlined />}>
+            {e('save')}
+          </Button>
+          <Button type='text' onClick={onTestConnection} icon={<ExperimentOutlined />} className='bookmark-form-test'>
+            {e('testConnection')}
+          </Button>
+        </div>
+        <div className='bookmark-form-actions-extra'>
+          <Button type='text' onClick={onSaveAndCreateNew}>
+            {e('saveAndCreateNew')}
+          </Button>
+          <Button type='text' onClick={onConnect}>
+            {e('connect')}
+          </Button>
+        </div>
+      </div>
+    </Form.Item>
   )
 }

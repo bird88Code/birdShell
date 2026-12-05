@@ -65,7 +65,17 @@ export default class TermSearch extends PureComponent {
 
   componentDidUpdate (prevProps) {
     const { activeTabId, termSearchOpen } = this.props
-    if (termSearchOpen && prevProps.activeTabId !== activeTabId && refs.get('term-' + activeTabId)?.isViewPaused()) {
+    if (!termSearchOpen || prevProps.activeTabId === activeTabId) {
+      return
+    }
+    // A file-only SFTP tab has no terminal to search: close instead of
+    // leaving the search box armed for the next tab that happens to have one.
+    const tab = window.store.tabs.find(tab => tab.id === activeTabId)
+    if (
+      !tab ||
+      tab.enableSsh === false ||
+      refs.get('term-' + activeTabId)?.isViewPaused()
+    ) {
       this.close()
     }
   }

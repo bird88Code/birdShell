@@ -115,6 +115,11 @@ export default Store => {
   })
 
   Store.prototype.toggleTerminalSearch = function () {
+    const tab = window.store.tabs.find(tab => tab.id === window.store.activeTabId)
+    // File-only SFTP tabs have no terminal buffer to search.
+    if (!tab || tab.enableSsh === false) {
+      return
+    }
     if (!window.store.termSearchOpen && refs.get('term-' + window.store.activeTabId)?.isViewPaused()) return
     const now = Date.now()
     if (window.lastToggleTerminalSearch && now - window.lastToggleTerminalSearch < 300) {

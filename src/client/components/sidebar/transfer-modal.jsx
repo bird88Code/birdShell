@@ -4,6 +4,7 @@ import {
 import { CloseOutlined } from '@ant-design/icons'
 import Transports from './transfer-list-control'
 import { memo, lazy, Suspense } from 'react'
+import './transfer.styl'
 
 // the history tab is an antd Table (~137 kB minified) that nobody needs before
 // they actually open it: keep it out of the startup bundle. Only rendered when
@@ -75,13 +76,15 @@ export default memo(function TransferModal (props) {
         items={items}
         tabBarExtraContent={{
           right: (
-            <span
+            <button
+              type='button'
               className='pointer transfer-modal-close'
               title={e('close')}
+              aria-label={e('close')}
               onClick={onClose}
             >
               <CloseOutlined />
-            </span>
+            </button>
           )
         }}
       />

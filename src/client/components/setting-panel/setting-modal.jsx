@@ -6,10 +6,21 @@ import { auto } from 'manate/react'
 import { pick } from 'lodash-es'
 import { Spin } from 'antd'
 import { lazy, Suspense } from 'react'
+import {
+  LinkOutlined,
+  SettingOutlined,
+  BgColorsOutlined,
+  ThunderboltOutlined,
+  ControlOutlined,
+  ProfileOutlined,
+  AppstoreOutlined,
+  RobotOutlined
+} from '@ant-design/icons'
 import SettingModal from './setting-wrap'
 import LazyBoundary from '../common/lazy-boundary'
 import ResponsiveTabs from '../common/responsive-tabs'
 import { getAIConfigsLabel, isAIDisabled } from '../../common/ai-feature'
+import { birdText } from '../bird-shell/design'
 import {
   settingMap,
   modals,
@@ -95,42 +106,45 @@ export default auto(function SettingModalWrap (props) {
     const items = [
       {
         key: settingMap.bookmarks,
-        label: e(settingMap.bookmarks),
+        label: <span className='setting-tab-label'><LinkOutlined />{birdText('连接', 'Connections')}</span>,
         children: null
       },
       {
         key: settingMap.setting,
-        label: e(settingMap.setting),
+        label: <span className='setting-tab-label'><SettingOutlined />{e(settingMap.setting)}</span>,
         children: null
       },
       {
         key: settingMap.terminalThemes,
-        label: e('uiThemes'),
+        label: <span className='setting-tab-label'><BgColorsOutlined />{e('uiThemes')}</span>,
         children: null
       },
       {
         key: settingMap.quickCommands,
-        label: e(settingMap.quickCommands),
+        label: <span className='setting-tab-label'><ThunderboltOutlined />{e(settingMap.quickCommands)}</span>,
         children: null
       },
       {
         key: settingMap.triggers,
-        label: <span>{e('triggers')} <sup>Beta</sup></span>,
+        label: <span className='setting-tab-label'><ControlOutlined />{e('triggers')} <sup>Beta</sup></span>,
         children: null
       },
       {
         key: settingMap.profiles,
-        label: e(settingMap.profiles),
+        label: <span className='setting-tab-label'><ProfileOutlined />{e(settingMap.profiles)}</span>,
         children: null
       },
       {
         key: settingMap.widgets,
-        label: <>{e(settingMap.widgets)} <sup>Beta</sup></>,
+        label: <span className='setting-tab-label'><AppstoreOutlined />{e(settingMap.widgets)} <sup>Beta</sup></span>,
         children: null
       }
     ]
     if (!isAIDisabled()) {
-      items.push({ key: settingMap.aiConfigs, label: getAIConfigsLabel() })
+      items.push({
+        key: settingMap.aiConfigs,
+        label: <span className='setting-tab-label'><RobotOutlined />{getAIConfigsLabel()}</span>
+      })
     }
     const tabsProps = {
       activeKey: settingTab,

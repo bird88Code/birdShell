@@ -13,6 +13,7 @@
 import { auto } from 'manate/react'
 import Placeholder from '../common/placeholder'
 import SettingMobileBreadcrumb from './setting-mobile-breadcrumb'
+import { birdText } from '../bird-shell/design'
 
 const e = window.translate
 
@@ -26,11 +27,14 @@ function SettingCol (props) {
   const viewCls = store.settingMobileView === 'content'
     ? 'setting-view-content'
     : 'setting-view-menu'
+  const parentLabel = store.settingTab === 'bookmarks'
+    ? birdText('连接', 'Connections')
+    : e(store.settingTab)
   return (
     <div className={`setting-col ${viewCls}`}>
       <SettingMobileBreadcrumb
         onBack={() => store.backToSettingMenu()}
-        parentLabel={props.parentLabel || e(store.settingTab)}
+        parentLabel={props.parentLabel || parentLabel}
         currentLabel={props.currentLabel || label}
       />
       <div className='setting-row setting-row-left'>

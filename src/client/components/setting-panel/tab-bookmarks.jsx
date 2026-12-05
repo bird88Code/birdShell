@@ -1,6 +1,8 @@
+import { Button } from 'antd'
 import SettingCol from './col'
 import BookmarkForm from '../bookmark-form'
 import TreeList from './bookmark-tree-list'
+import { birdText as t } from '../bird-shell/design'
 import {
   settingMap
 } from '../../common/constants'
@@ -17,6 +19,9 @@ export default function TabBookmarks (props) {
     treeProps,
     formProps
   } = props
+  const { bookmarks = [], store } = formProps
+  const handleCreate = store.onNewSsh
+  const empty = !store.initLoadingData && !bookmarks.length
   return (
     <div
       className='setting-tabs-bookmarks'
@@ -27,10 +32,21 @@ export default function TabBookmarks (props) {
             {...treeProps}
           />
         </div>
-        <BookmarkForm
-          key={settingItem.id}
-          {...formProps}
-        />
+        {empty
+          ? (
+            <div className='bookmark-manager-empty'>
+              <p>{t('还没有连接', 'No connections yet')}</p>
+              <Button type='primary' onClick={handleCreate}>
+                {t('新建连接', 'New connection')}
+              </Button>
+            </div>
+            )
+          : (
+            <BookmarkForm
+              key={settingItem.id}
+              {...formProps}
+            />
+            )}
       </SettingCol>
     </div>
   )

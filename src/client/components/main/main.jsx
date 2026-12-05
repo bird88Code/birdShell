@@ -2,7 +2,9 @@ import { auto } from 'manate/react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { BirdTitleBar, BirdConnections } from '../bird-shell/chrome'
 import BirdMonitor from '../bird-shell/monitor'
-import { birdTitleHeight, birdTabsHeight, getBirdColumns, isBirdShell } from '../bird-shell/design'
+import { birdTitleHeight, birdTabsHeight, getBirdColumns, isBirdShell, birdText } from '../bird-shell/design'
+import { birdCanDockMonitor, birdMonitorOverlayWidth } from '../bird-shell/menu'
+import { refs } from '../common/ref'
 import '../bird-shell/bird-shell.css'
 import Layout from '../layout/layout'
 import FileInfoModal from '../sftp/file-info-modal'
@@ -70,6 +72,19 @@ const Opacity = lazy(() => import('../common/opacity'))
 
 export default auto(function Index (props) {
   const [birdMonitorOpen, setBirdMonitorOpen] = useState(true)
+  // The store's width is debounced; responsive bird chrome must follow the
+  // viewport immediately or the dock and the overlay can both be wrong while
+  // the user is resizing.
+  const [birdViewportWidth, setBirdViewportWidth] = useState(window.innerWidth)
+  useEffect(() => {
+    const onResize = () => setBirdViewportWidth(window.innerWidth)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+  // Below 1024px the docked monitor column does not fit: the same panel is
+  // shown as a closable overlay, opened from the connection menu or the
+  // terminal "More actions" menu.
+  const [birdMonitorOverlay, setBirdMonitorOverlay] = useState(false)
   useEffect(() => {
     const { store } = props
     window.addEventListener('resize', store.onResize)
@@ -111,6 +126,24 @@ export default auto(function Index (props) {
     store.checkPendingDeepLink()
     store.checkPendingVvFile()
   }, [])
+
+  // A wide window docks the monitor again; never keep both homes open.
+  useEffect(() => {
+    if (birdCanDockMonitor(birdViewportWidth)) setBirdMonitorOverlay(false)
+  }, [birdViewportWidth])
+
+  // Esc closes the overlay and hands focus back to the terminal workspace.
+  useEffect(() => {
+    if (!birdMonitorOverlay) return undefined
+    const { store } = props
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape') return
+      setBirdMonitorOverlay(false)
+      setTimeout(() => refs.get('term-' + store.activeTabId)?.term?.focus(), 0)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [birdMonitorOverlay, props.store.activeTabId])
 
   // Track the actual input modality rather than a static capability probe:
   // a touch-capable laptop is a mouse machine until a real touch happens,
@@ -160,8 +193,27 @@ export default auto(function Index (props) {
   } = store
   const upgradeInfo = deepCopy(store.upgradeInfo)
   const bird = isBirdShell(store)
-  const birdColumns = bird ? getBirdColumns(store.width, birdMonitorOpen && !store.rightPanelVisible) : null
-  const toggleBirdMonitor = () => setBirdMonitorOpen(open => !open)
+  const birdColumns = bird ? getBirdColumns(birdViewportWidth, birdMonitorOpen && !store.rightPanelVisible) : null
+  const canDockBirdMonitor = birdCanDockMonitor(birdViewportWidth)
+  const focusBirdWorkspace = () => refs.get('term-' + store.activeTabId)?.term?.focus()
+  const toggleBirdMonitor = () => {
+    if (canDockBirdMonitor) {
+      const next = !birdMonitorOpen
+      if (next && store.rightPanelVisible) store.rightPanelVisible = false
+      setBirdMonitorOpen(next)
+      return
+    }
+    const next = !birdMonitorOverlay
+    if (next) {
+      store.rightPanelVisible = false
+      setBirdMonitorOpen(true)
+    }
+    setBirdMonitorOverlay(next)
+  }
+  const closeBirdMonitorOverlay = () => {
+    setBirdMonitorOverlay(false)
+    setTimeout(focusBirdWorkspace, 0)
+  }
   const remoteMonitorBarVisible = !bird && isRemoteMonitorBarVisible(store)
   const cls = classnames({
     loaded: configLoaded,
@@ -370,6 +422,15 @@ export default auto(function Index (props) {
           {bird && !fullscreen && <BirdConnections store={store} width={birdColumns.left} onMonitor={toggleBirdMonitor} />}
           <Layout store={store} birdColumns={birdColumns} onBirdMonitor={toggleBirdMonitor} />
           {bird && birdColumns.right > 0 && !fullscreen && <BirdMonitor store={store} width={birdColumns.right} />}
+          {bird && !fullscreen && birdMonitorOverlay && !canDockBirdMonitor && (
+            <div className='bird-monitor-overlay' role='dialog' aria-label={birdText('服务器监控', 'Server monitor')}>
+              <BirdMonitor
+                store={store}
+                width={birdMonitorOverlayWidth(birdViewportWidth)}
+                onClose={closeBirdMonitorOverlay}
+              />
+            </div>
+          )}
         </div>
         <ConfirmModalStore
           transferToConfirm={transferToConfirm}

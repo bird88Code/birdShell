@@ -13,6 +13,7 @@ import time from '../../common/time'
 import download from '../../common/download'
 import Upload, { openFileSelect } from '../common/upload'
 import { beforeBookmarkUpload, bookmarkUpload } from './bookmark-upload'
+import { birdText } from '../bird-shell/design'
 
 const e = window.translate
 
@@ -38,8 +39,8 @@ export default function BookmarkToolbar (props) {
   const handleToggleEdit = () => {
     window.store.bookmarkSelectMode = true
   }
-  const titleNew = `${e('new')} ${e('bookmarks')}`
-  const titleEdit = `${e('new')} ${e('bookmarkCategory')}`
+  const titleNew = birdText('新建连接', 'New connection')
+  const titleEdit = birdText('新建分组', 'New group')
   const items = [
     {
       label: titleNew,
@@ -98,10 +99,10 @@ export default function BookmarkToolbar (props) {
       <Flex justify='space-between' align='center'>
         <div>
           <Space.Compact>
-            <Button onClick={onNewBookmark}>
+            <Button onClick={onNewBookmark} title={titleNew} aria-label={titleNew}>
               <BookOutlined className='with-plus' />
             </Button>
-            <Button onClick={onNewBookmarkGroup}>
+            <Button onClick={onNewBookmarkGroup} title={titleEdit} aria-label={titleEdit}>
               <FolderOutlined className='with-plus' />
             </Button>
             <Button

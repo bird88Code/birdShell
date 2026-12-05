@@ -4,13 +4,11 @@
   margin 5px 5px 0 0
 .font-sel
   min-width 200px
+// The drawer header (see .setting-tabs in setting-wrap.styl) is the drag
+// region now. A fixed strip on top of it covered the tabs and swallowed the
+// clicks, which made menu items look unresponsive.
 .setting-wrap .app-drag
-  position fixed
-  top 0
-  left var(--left-side-bar-width, 43px)
-  height 60px
-  right 0
-  z-index 888
+  display none
 .deep-link-btns
   display flex
   flex-wrap wrap

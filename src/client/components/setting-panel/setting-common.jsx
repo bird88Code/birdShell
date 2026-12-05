@@ -10,6 +10,7 @@ import InstallCommand from './install-command'
 import HotkeySetting from './hotkey'
 import LoginPassword from './login-password'
 import StartSession from './start-session-select'
+import { isBirdSettingHidden, birdText } from '../bird-shell/design'
 
 const e = window.translate
 
@@ -64,9 +65,17 @@ export default function commonGroups ({ config, store, save }) {
             </Space>
           )
         },
-        { key: 'leftSideBarIcons', wide: true },
+        {
+          key: 'leftSideBarIcons',
+          wide: true,
+          hidden: isBirdSettingHidden(store, 'leftSideBarIcons')
+        },
         { key: 'opacity', step: 0.05 },
-        'useSystemTitleBar', 'screenReaderMode'
+        {
+          key: 'useSystemTitleBar',
+          hidden: isBirdSettingHidden(store, 'useSystemTitleBar')
+        },
+        'screenReaderMode'
       ]
     },
     {
@@ -75,7 +84,7 @@ export default function commonGroups ({ config, store, save }) {
         'restoreSessionOnStart',
         {
           key: 'onStartSessions',
-          label: e('onStartBookmarks'),
+          label: birdText('启动时打开连接', 'Open connections on start'),
           hidden: config.restoreSessionOnStart,
           wide: true,
           render: props => (
@@ -91,7 +100,11 @@ export default function commonGroups ({ config, store, save }) {
           )
         },
         { key: 'initDefaultTabOnStart', hidden: config.restoreSessionOnStart },
-        'checkUpdateOnStart', 'allowMultiInstance', 'confirmBeforeExit'
+        {
+          key: 'checkUpdateOnStart',
+          hidden: isBirdSettingHidden(store, 'checkUpdateOnStart')
+        },
+        'allowMultiInstance', 'confirmBeforeExit'
       ]
     },
     {

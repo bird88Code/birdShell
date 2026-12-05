@@ -16,6 +16,8 @@ import getInitItem from '../common/init-setting-item'
 import newTerm from '../common/new-terminal'
 import settingList from '../common/setting-list'
 import { requireTermOfUse } from '../common/term-of-use'
+import { pickBookmarkForTab } from '../common/bookmark-target'
+import findBookmarkGroupId from '../common/find-bookmark-group-id'
 
 const e = window.translate
 
@@ -42,6 +44,28 @@ export default Store => {
     store.setSettingItem(item)
     store.openSettingModal()
     store.settingMobileView = 'content'
+  }
+
+  // "Manage connections": open the bookmark manager on the current
+  // connection (or the list) instead of starting a blank new-connection form.
+  Store.prototype.openBookmarkManager = function () {
+    const { store } = window
+    const tab = store.tabs.find(tab => tab.id === store.activeTabId)
+    const target = pickBookmarkForTab(store.bookmarks, tab)
+    store.storeAssign({
+      settingTab: settingMap.bookmarks
+    })
+    store.setSettingItem(target || { id: '', title: '' })
+    if (target) {
+      const groupId = findBookmarkGroupId(store.bookmarkGroups, target.id)
+      if (groupId) {
+        store.currentBookmarkGroupId = groupId
+        if (!store.expandedKeys.includes(groupId)) {
+          store.expandedKeys.push(groupId)
+        }
+      }
+    }
+    store.openSettingModal()
   }
 
   Store.prototype.handleOpenQuickCommandsSetting = function () {

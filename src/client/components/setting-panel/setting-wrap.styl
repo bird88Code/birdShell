@@ -1,23 +1,35 @@
 
 
+// Panel chrome: a back arrow on the left, a close button on the right, both on
+// the same 64px bar as the section tabs (see .setting-tabs below).
 .close-setting-wrap
   position absolute
-  top 70px
-  font-size 16px
+  top 14px
+  display flex
+  align-items center
+  justify-content center
+  width 34px
+  height 34px
+  border-radius 8px
+  font-size 17px
+  color var(--text-dark)
   cursor pointer
   z-index 889
-  right 20px
+  right 14px
+  -webkit-app-region no-drag
+  transition background .12s ease, color .12s ease
   &:hover
-    color var(--success)
+    color var(--text)
+    background rgba(255, 255, 255, .07)
 .alt-close-setting-wrap
-  left 20px
+  left 8px
   right auto
 .batch-op-wrap .close-setting-wrap
   top 40px
   right 30px
 .setting-row
   position absolute
-  top 127px
+  top 65px
   overflow-y scroll
 .setting-row-left
   left 0
@@ -36,7 +48,7 @@
   left 340px
   right 0
   bottom 0
-  top 129px
+  top 65px
   padding 20px
   display flex
   flex-direction column
@@ -57,20 +69,104 @@
     width 440px
   .setting-row-right
     left 483px
+  // "Manage connections" with no saved connection: the right column points
+  // at the create form instead of showing an empty bookmark form
+  .bookmark-manager-empty
+    display flex
+    flex-direction column
+    align-items center
+    gap 12px
+    padding 40px 20px
+    color var(--text-dark)
+    p
+      margin 0
+// Top bar of the settings panel: back / close on the ends, the section tabs in
+// the middle. One 64px row instead of 127px of empty space, and the tab bar is
+// explicitly clickable (the window drag strip must not sit on top of it).
 .setting-tabs
   position absolute
-  z-index 4
+  z-index 12
   left 0
   top 0
   right 0
-  padding 55px 20px 0 50px
+  height 64px
+  box-sizing border-box
+  padding 18px 58px 0 48px
+  background var(--main)
+  border-bottom 1px solid var(--main-light)
+  // The bar itself moves the window; every control on it opts out below, so a
+  // click on a tab is never eaten by the drag region (the old fixed AppDrag
+  // strip on top of this row was why some tabs felt dead).
+  -webkit-app-region drag
+  .ant-tabs-nav
+    flex 1
+    min-width 0
+    margin 0
+    &::before
+      display none
+  .ant-tabs-nav-wrap
+    overflow hidden
+  .ant-tabs-nav-list
+    gap 4px
+    align-items center
+    -webkit-app-region no-drag
+  .ant-tabs-nav-operations
+    -webkit-app-region no-drag
+  .ant-tabs-tab
+    margin 0
+    padding 7px 12px
+    border-radius 8px
+    color var(--text-dark)
+    font-size 13px
+    line-height 1
+    transition background .12s ease, color .12s ease
+    &:hover
+      color var(--text)
+      background rgba(255, 255, 255, .06)
+    &.ant-tabs-tab-active
+      background rgba(125, 148, 250, .16)
+      .ant-tabs-tab-btn
+        color var(--text)
+        font-weight 600
+  .ant-tabs-tab-btn
+    display inline-flex
+    align-items center
+    outline none
+    &:focus-visible
+      outline 2px solid var(--primary)
+      outline-offset 3px
+      border-radius 6px
+  .ant-tabs-ink-bar
+    display none
+  .ant-tabs-nav-operations
+    align-self center
+  // every tab renders its own panel outside this Tabs instance
+  .ant-tabs-content-holder
+    display none
+  .setting-tab-label
+    display inline-flex
+    align-items center
+    gap 7px
+    white-space nowrap
+    .anticon
+      font-size 14px
+    sup
+      font-size 9px
+      opacity .65
+      transform translateY(-2px)
 .setting-col
   ::-webkit-scrollbar
     width 0
 @media (max-width: 800px)
+  // the bar collapses to a single dropdown button, so it sizes to its content
+  // and the close button sits on the same row
+  .setting-tabs
+    height auto
+    display block
+    padding 12px 50px 12px 12px
   .setting-col
     position fixed
-    top 128px
+    top 62px
     bottom 0
     left var(--left-side-bar-width, 43px)
     right 0
@@ -80,8 +176,8 @@
   .setting-row
     position static
     top auto
-  // right close button is redundant with the left one on mobile
-  .close-setting-wrap:not(.alt-close-setting-wrap)
+  // the phone panel has no window to go back to: one close button is enough
+  .alt-close-setting-wrap
     display none
   // menu view by default: the left col list fills the panel
   .setting-row-left

@@ -1,6 +1,6 @@
 import { auto } from 'manate/react'
 import {
-  PlusOutlined, MenuOutlined, SettingOutlined, BarChartOutlined
+  PlusOutlined, SettingOutlined, BarChartOutlined, MoreOutlined
 } from '@ant-design/icons'
 import { Dropdown } from 'antd'
 import BookmarkSelect from '../sidebar/bookmark-select'
@@ -18,15 +18,18 @@ export function BirdTitleBar () {
 
 export const BirdConnections = auto(function BirdConnections ({ store, width, onMonitor }) {
   const handleNewConnection = store.onNewSsh
+  const handleManageConnections = store.openBookmarkManager
   const menu = {
     items: [
-      { key: 'settings', label: t('设置', 'Settings'), icon: <SettingOutlined /> },
+      { key: 'new', label: t('新建连接', 'New connection'), icon: <PlusOutlined /> },
+      { key: 'bookmarks', label: t('管理连接', 'Manage connections') },
       { key: 'monitor', label: t('服务器监控', 'Server monitor'), icon: <BarChartOutlined /> },
-      { key: 'bookmarks', label: t('管理连接', 'Manage connections') }
+      { key: 'settings', label: t('设置', 'Settings'), icon: <SettingOutlined /> }
     ],
     onClick: ({ key }) => {
       if (key === 'monitor') onMonitor()
-      else if (key === 'bookmarks') store.onNewSsh()
+      else if (key === 'bookmarks') handleManageConnections()
+      else if (key === 'new') handleNewConnection()
       else store.openSetting()
     }
   }
@@ -36,19 +39,29 @@ export const BirdConnections = auto(function BirdConnections ({ store, width, on
         <Dropdown menu={menu} trigger={['contextMenu']}>
           <h2>{t('连接', 'Connections')}</h2>
         </Dropdown>
-        <button type='button' className='bird-connection-add' aria-label={t('新建连接', 'New connection')} title={t('新建连接', 'New connection')} onClick={handleNewConnection}>
-          <PlusOutlined />
-        </button>
-        <Dropdown menu={menu} trigger={['click']}>
-          <button type='button' className='bird-connections-menu' aria-label={t('连接菜单', 'Connections menu')} title={t('连接菜单', 'Connections menu')}>
-            <MenuOutlined />
+        <div className='bird-connections-heading-actions'>
+          <Dropdown menu={menu} trigger={['click']} placement='bottomRight'>
+            <button
+              type='button'
+              className='bird-connections-menu'
+              aria-label={t('连接菜单', 'Connections menu')}
+              title={t('更多', 'More')}
+            >
+              <MoreOutlined />
+            </button>
+          </Dropdown>
+          <button
+            type='button'
+            className='bird-connection-add'
+            aria-label={t('新建连接', 'New connection')}
+            title={t('新建连接', 'New connection')}
+            onClick={handleNewConnection}
+          >
+            <PlusOutlined />
           </button>
-        </Dropdown>
+        </div>
       </div>
       <BookmarkSelect store={store} from='bird' width={width} />
-      {!store.initLoadingData && !store.bookmarks.length && (
-        <div className='bird-connections-empty'>{t('通过右上角 + 新建连接', 'Use + to add a connection')}</div>
-      )}
     </aside>
   )
 })

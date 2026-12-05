@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { auto } from 'manate/react'
-import { DashboardOutlined, HddOutlined, DatabaseOutlined } from '@ant-design/icons'
+import { DashboardOutlined, HddOutlined, DatabaseOutlined, CloseOutlined } from '@ant-design/icons'
 import { statusMap } from '../../common/constants'
 import { useMonitorDetails } from '../remote-monitor/use-monitor-details'
 import { formatBytes, groupOf, sortDisks } from '../remote-monitor/monitor-model'
@@ -33,7 +33,7 @@ function Metric ({ icon, label, value, detail }) {
   )
 }
 
-export default auto(function BirdMonitor ({ store, width }) {
+export default auto(function BirdMonitor ({ store, width, onClose }) {
   const [mode, setMode] = useState('monitor')
   const tab = store.tabs.find(tab => tab.id === store.activeTabId)
   const ssh = !!tab?.host && (!tab.type || tab.type === 'ssh')
@@ -54,6 +54,15 @@ export default auto(function BirdMonitor ({ store, width }) {
       <div className='bird-monitor-tabs' role='group' aria-label={t('监控视图', 'Monitor view')}>
         <button type='button' aria-pressed={mode === 'monitor'} onClick={() => setMode('monitor')}>{t('服务器监控', 'Server monitor')}</button>
         <button type='button' aria-pressed={mode === 'info'} onClick={() => setMode('info')}>{t('会话信息', 'Session info')}</button>
+        {onClose && (
+          <button
+            type='button' className='bird-monitor-close'
+            aria-label={t('关闭监控', 'Close monitor')} title={t('关闭监控', 'Close monitor')}
+            onClick={onClose}
+          >
+            <CloseOutlined />
+          </button>
+        )}
       </div>
       <div className='bird-monitor-content'>
         <div className='bird-monitor-identity'>

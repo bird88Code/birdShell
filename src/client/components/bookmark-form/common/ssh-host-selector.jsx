@@ -1,6 +1,7 @@
 import { Form } from 'antd'
 import InputAutoFocus from '../../common/input-auto-focus.jsx'
 import { formItemLayout } from '../../../common/form-layout.js'
+import { birdText } from '../../bird-shell/design'
 
 const FormItem = Form.Item
 const e = window.translate
@@ -41,15 +42,12 @@ export default function SshHostSelector ({ ips = [], useIp, form, onBlur, onPast
       {
         ips.length
           ? renderIps()
-          : (
-            <div className='dns-section'>
-              hostname or ip
-            </div>
-            )
+          : null
       }
       <FormItem noStyle name='host'>
         <InputAutoFocus
           name='host'
+          placeholder={birdText('例如 192.168.1.10 或 example.com', 'e.g. 192.168.1.10 or example.com')}
           onBlur={props.onBlur}
           onPaste={e => onPaste(e, form)}
         />

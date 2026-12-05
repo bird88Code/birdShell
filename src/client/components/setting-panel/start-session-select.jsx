@@ -9,6 +9,7 @@ import {
 import HelpIcon from '../common/help-icon'
 import buildMap from '../../common/build-map.js'
 import { mapBookmarkGroupTree } from '../../common/bookmark-group-tree.js'
+import { birdText } from '../bird-shell/design'
 
 const e = window.translate
 const { SHOW_CHILD } = TreeSelect
@@ -140,7 +141,7 @@ export default function StartSessionSelect (props) {
       key: 'bookmarks',
       label: (
         <span>
-          <BookOutlined /> {e('bookmarks')}
+          <BookOutlined /> {birdText('连接', 'Connections')}
         </span>
       )
     },

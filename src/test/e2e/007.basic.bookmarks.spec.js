@@ -30,7 +30,8 @@ describe('bookmarks', function () {
     const sel = '.setting-wrap .ant-tabs-nav-list .ant-tabs-tab-active'
     await client.hasElem(sel)
     const text = await client.getText(sel)
-    expect(text).equal(e('bookmarks'))
+    // the bookmark tab is labelled "连接" (Connections) for users now
+    expect(['连接', e('bookmarks')].includes(text)).equal(true)
 
     log('auto focus works')
     await client.hasFocus('.setting-wrap #ssh-form_host')

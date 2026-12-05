@@ -11,6 +11,7 @@ import defaultSettings from '../../../common/default-setting'
 import encodes from '../common/encodes'
 import { isEmpty } from 'lodash-es'
 import { hasCredentialProvider } from '../../../common/credential-provider.jsx'
+import { birdText } from '../../bird-shell/design.js'
 
 const e = window.translate
 
@@ -53,13 +54,13 @@ export const commonFields = {
   colorTitle: {
     type: 'colorTitle',
     name: 'title',
-    label: () => e('title')
+    label: () => birdText('名称', 'Name')
   },
 
   title: {
     type: 'input',
     name: 'title',
-    label: () => e('title')
+    label: () => birdText('名称', 'Name')
   },
 
   username: {
@@ -104,7 +105,7 @@ export const commonFields = {
   category: {
     type: 'categorySelect',
     name: 'category',
-    label: () => e('category')
+    label: () => birdText('分组', 'Group')
   },
 
   type: {
@@ -324,7 +325,74 @@ export const lineEndingFields = [
   }
 ]
 
-export const sshSettings = [
+// The SSH form is split into two readable groups: everything a beginner needs
+// on the first tab, and the rest — terminal, network, automation — on the
+// second. Section markers keep each tab short without hiding anything.
+export const sshConnectFields = [
+  {
+    type: 'section',
+    name: 'section-connect',
+    label: birdText('连接信息', 'Connection')
+  },
+  commonFields.category,
+  commonFields.colorTitle,
+  { ...commonFields.host, type: 'sshHostSelector' },
+  commonFields.port,
+  commonFields.username,
+  {
+    type: 'section',
+    name: 'section-auth',
+    label: birdText('登录认证', 'Sign in')
+  },
+  { type: 'sshAuthTypeSelector', name: 'authType', label: '' },
+  { type: 'sshAuthSelector', name: '__auth__', label: '', formItemName: 'password' },
+  {
+    type: 'sshAgent',
+    name: 'useSshAgent'
+  },
+  { type: 'switch', name: 'isMFA', label: () => e('MFA/OTP'), valuePropName: 'checked' },
+  commonFields.usePasswordManager,
+  commonFields.type
+]
+
+export const sshAdvancedFields = [
+  {
+    type: 'section',
+    name: 'section-session',
+    label: birdText('登录后', 'After sign-in'),
+    hint: birdText('自动执行的脚本、进入的目录和环境变量', 'Scripts, start folders and environment variables')
+  },
+  commonFields.runScripts,
+  commonFields.startDirectoryLocal,
+  commonFields.startDirectory,
+  commonFields.setEnv,
+  commonFields.envLang,
+  commonFields.encode,
+  commonFields.description,
+  {
+    type: 'section',
+    name: 'section-terminal',
+    label: birdText('终端显示', 'Terminal'),
+    hint: birdText('只对这台连接生效，留空则跟随全局设置', 'Applies to this connection only')
+  },
+  ...getTerminalSettings(commonFields.proxyCommand),
+  commonFields.enableTerminalImage,
+  commonFields.terminalBackground,
+  {
+    type: 'section',
+    name: 'section-network',
+    label: birdText('网络与安全', 'Network'),
+    hint: birdText('代理、心跳和加密算法一般保持默认即可', 'Proxy, keepalive and ciphers — defaults are usually fine')
+  },
+  commonFields.interactiveValues,
+  commonFields.x11,
+  { type: 'sshAlgorithms', name: '__sshAlgorithms__' },
+  {
+    type: 'section',
+    name: 'section-switch',
+    label: birdText('功能开关', 'Features'),
+    hint: birdText('关掉不需要的能力，标签栏会更简洁', 'Turn off what you do not use')
+  },
   {
     type: 'switch',
     name: 'enableSsh',
@@ -348,13 +416,7 @@ export const sshSettings = [
     name: 'ignoreKeyboardInteractive',
     label: () => e('ignoreKeyboardInteractive'),
     valuePropName: 'checked'
-  },
-  commonFields.interactiveValues,
-  commonFields.enableTerminalImage,
-  ...getTerminalSettings(commonFields.proxyCommand),
-  { type: 'sshAlgorithms', name: '__sshAlgorithms__' },
-  commonFields.x11,
-  commonFields.terminalBackground
+  }
 ]
 
 // Common auth fields
@@ -366,30 +428,6 @@ export const basicAuthFields = [
   commonFields.category,
   commonFields.title,
   commonFields.description,
-  commonFields.type
-]
-
-export const sshAuthFields = [
-  commonFields.category,
-  commonFields.colorTitle,
-  { ...commonFields.host, type: 'sshHostSelector' },
-  commonFields.username,
-  { type: 'sshAuthTypeSelector', name: 'authType', label: '' },
-  { type: 'sshAuthSelector', name: '__auth__', label: '', formItemName: 'password' },
-  commonFields.port,
-  {
-    type: 'sshAgent',
-    name: 'useSshAgent'
-  },
-  { type: 'switch', name: 'isMFA', label: () => e('MFA/OTP'), valuePropName: 'checked' },
-  commonFields.usePasswordManager,
-  commonFields.runScripts,
-  commonFields.description,
-  commonFields.setEnv,
-  commonFields.startDirectoryLocal,
-  commonFields.startDirectory,
-  commonFields.envLang,
-  commonFields.encode,
   commonFields.type
 ]
 

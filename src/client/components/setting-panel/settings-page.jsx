@@ -9,6 +9,7 @@ import { useSettingsLocale } from './settings-antd-locale'
 import SettingsJson from './settings-json'
 import commonGroups from './setting-common'
 import terminalGroups from './setting-terminal'
+import { isBirdSettingHidden } from '../bird-shell/design'
 import equal from 'fast-deep-equal'
 import defaultSettings from '../../common/default-setting'
 import { resetAgentPermissions } from '../ai/agent-permission-preferences'
@@ -94,14 +95,17 @@ function SettingsEditor ({ terminal, config, store, validationMessages }) {
       if (!item) continue
       const row = typeof item === 'string' ? { key: item } : item
       if (!isSettingAvailable(row.key)) continue
+      const birdHidden = isBirdSettingHidden(store, row.key)
       const keys = [row.key, ...(row.extraKeys || [])]
-      for (const key of keys) {
-        if (!otherPage && Object.hasOwn(catalog, key)) {
-          fields[key] = catalog[key]
-          values[key] = settingValue(config, key, fields[key])
+      if (!birdHidden) {
+        for (const key of keys) {
+          if (!otherPage && Object.hasOwn(catalog, key)) {
+            fields[key] = catalog[key]
+            values[key] = settingValue(config, key, fields[key])
+          }
         }
       }
-      if (row.hidden) continue
+      if (row.hidden || birdHidden) continue
       const label = row.label || e(row.key)
       const search = [pageTitle, groupTitle, label, ...keys, ...(row.aliases || [])].join(' ').toLowerCase()
       if (terms.every(term => search.includes(term))) matches.push({ ...row, label })
