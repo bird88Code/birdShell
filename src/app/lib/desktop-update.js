@@ -13,7 +13,15 @@ const { launch, locale } = require('@electerm/updater')
 let active
 
 async function startDesktopUpdate ({ tag: requestedTag, mirror, proxy, language }) {
-  const messages = locale(language)
+  const localized = locale(language)
+  // The updater locale ships the upstream product name in a few sentences.
+  // Keep the messages but present birdShell to the user.
+  const messages = Object.fromEntries(
+    Object.entries(localized).map(([key, value]) => [
+      key,
+      typeof value === 'string' ? value.replace(/electerm/gi, 'birdShell') : value
+    ])
+  )
   if (active) throw new Error(messages.busy)
   const testing = !!process.env.NODE_TEST
   const downloadOnly = !app.isPackaged || testing
@@ -22,7 +30,7 @@ async function startDesktopUpdate ({ tag: requestedTag, mirror, proxy, language 
   if (!downloadOnly && compareVersions(tag, app.getVersion()) <= 0) {
     throw new Error(messages.newer)
   }
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'electerm-update-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'birdshell-update-'))
   const job = {}
   active = job
   let handedOff = false
@@ -111,7 +119,7 @@ async function startDesktopUpdate ({ tag: requestedTag, mirror, proxy, language 
         display(messages.verified, 100)
         await dialog.showMessageBox(win, {
           type: 'info',
-          message: messages.verified + ' — Electerm ' + tag,
+          message: messages.verified + ' — birdShell ' + tag,
           detail: messages.dev
         })
       }
@@ -123,7 +131,7 @@ async function startDesktopUpdate ({ tag: requestedTag, mirror, proxy, language 
       buttons: [messages.install, messages.cancel],
       cancelId: 1,
       defaultId: 1,
-      message: messages.ready + ' — Electerm ' + tag,
+      message: messages.ready + ' — birdShell ' + tag,
       detail: messages.confirm.replace('{tag}', tag)
     })
     if (response !== 0 || job.cancelled) return false

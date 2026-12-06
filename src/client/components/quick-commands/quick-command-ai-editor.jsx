@@ -40,7 +40,7 @@ const wiki = 'https://github.com/electerm/electerm/wiki/Create-quick-command-by-
 export function buildPrompt (description) {
   const lang = window.store.activeAIConfig?.languageAI || window.store.getLangName()
   const templateList = templates.map(t => `{{${t}}}`).join(', ')
-  return `You are an electerm quick command generator. Based on the user's natural language description, generate ONE quick command definition in JSON format.
+  return `You are a birdShell quick command generator. Based on the user's natural language description, generate ONE quick command definition in JSON format.
 
 The quick command JSON shape:
 {
@@ -175,7 +175,7 @@ export default function QuickCommandAiEditor (props) {
         'AIchat',
         buildPrompt(description),
         config.modelAI,
-        appendMandatoryGuardrails('You are a helpful assistant that generates electerm quick commands.'),
+        appendMandatoryGuardrails('You are a helpful assistant that generates birdShell quick commands.'),
         config.baseURLAI,
         config.apiPathAI,
         config.apiKeyAI,

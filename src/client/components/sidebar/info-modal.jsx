@@ -1,14 +1,10 @@
 import {
   GithubOutlined,
-  GlobalOutlined,
   HighlightOutlined,
   HomeOutlined,
-  UserOutlined,
   InfoCircleOutlined,
   AlignLeftOutlined,
-  BugOutlined,
-  HeartOutlined,
-  CloudOutlined
+  BugOutlined
 } from '@ant-design/icons'
 import { Tabs, Button } from 'antd'
 import Modal from '../common/modal'
@@ -65,37 +61,24 @@ function OSInfo () {
 export default auto(function InfoModal ({ installSrc, upgradeInfo, infoModalTab, commandLineHelp }) {
   const {
     name,
+    productName,
     version,
     devDependencies,
     dependencies,
-    languageRepo,
-    privacyNoticeLink,
-    author: {
-      name: authorName,
-      email,
-      url: authorUrl
-    },
     homepage,
     bugs: {
       url: bugReportLink
     },
     releases: releaseLink,
-    sponsorLink,
     knownIssuesLink
   } = packInfo
-  const electermOnline = 'https://cloud.electerm.org'
-  const link = releaseLink.replace('/releases', '')
+  const link = homepage
   const aboutRows = [
     { icon: <HomeOutlined />, title: e('homepage'), to: homepage },
     { icon: <GithubOutlined />, title: 'GitHub', to: link },
     { icon: <HighlightOutlined />, title: e('changeLog'), to: releaseLink },
     { icon: <AlignLeftOutlined />, title: e('knownIssues'), to: knownIssuesLink },
-    { icon: <BugOutlined />, title: e('bugReport'), to: bugReportLink },
-    { icon: <GlobalOutlined />, title: `${e('language')} repo`, to: languageRepo },
-    { icon: <CloudOutlined />, title: 'electerm Online', to: electermOnline },
-    { icon: <HeartOutlined />, title: e('sponsorElecterm'), to: sponsorLink },
-    { icon: <UserOutlined />, title: authorName, sub: email, to: authorUrl },
-    { icon: <InfoCircleOutlined />, title: e('privacyNotice'), to: privacyNoticeLink }
+    { icon: <BugOutlined />, title: e('bugReport'), to: bugReportLink }
   ]
   const { checkingRemoteVersion, upgrading, noUpdateMessage, noUpdateMessageExpires } = upgradeInfo
   const items = [
@@ -107,7 +90,7 @@ export default auto(function InfoModal ({ installSrc, upgradeInfo, infoModalTab,
           <header className='info-hero'>
             <div className='info-brand'>
               <span className='info-logo'>
-                <span role='img' aria-label={name} style={{ maskImage: `url("${logoPath2}")` }} />
+                <span role='img' aria-label={productName || name} style={{ maskImage: `url("${logoPath2}")` }} />
               </span>
               <small>{version}</small>
             </div>
@@ -177,7 +160,7 @@ export default auto(function InfoModal ({ installSrc, upgradeInfo, infoModalTab,
   return (
     <Modal
       open
-      title={`${e('about')} ${name}`}
+      title={`${e('about')} ${productName || name}`}
       width={720}
       wrapClassName='info-modal'
       onCancel={() => { window.store.showInfoModal = false }}

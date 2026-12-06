@@ -59,7 +59,7 @@ exports.createApp = async function () {
 
     if (!isPrimaryInstance) {
       if (opts?.mcp) {
-        console.error('--mcp requires a fresh launch. Quit the running Electerm instance first.')
+        console.error('--mcp requires a fresh launch. Quit the running birdShell instance first.')
         app.exit(1)
         return app
       }

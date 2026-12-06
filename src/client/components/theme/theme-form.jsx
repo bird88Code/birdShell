@@ -244,7 +244,7 @@ export default function ThemeForm (props) {
     >
       <div className='mg1b alignright'>
         <Link to='https://theme.electerm.org'>
-          <SkinOutlined className='mg1r' />https://theme.electerm.org
+          <SkinOutlined className='mg1r' />{e('themes')}
         </Link>
       </div>
       {renderFuncs(id)}

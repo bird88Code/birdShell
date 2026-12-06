@@ -36,5 +36,6 @@ final result: passed
 - 其他窗口：更新进度窗口恢复调整大小、最小化、最大化；网页面板弹出的 OAuth 窗口使用原生边框并显式声明三项控制；创建/编辑表单是应用内浮层，不需要窗口按钮。
 - 验证：窗口最大化/还原/最小化、新建连接保存、新建分组、设置抽屉关闭在源码构建和打包 ZIP 中实机通过；相关单元测试 104 项通过（窗口尺寸、标题栏、书签分组、SSH 表单）。
 - 打包脚本先清空输出目录，并在打包后清理 prepare 留下的空 `dist/latest`、`dist/v<version>` 与 `builder-debug.yml`；输出目录只保留 `win-unpacked` 和便携 ZIP。重建时会把 `win-unpacked/birdShell-data` 暂存并在打包后恢复，birdShell 正在运行时构建会直接中止，避免清掉用户连接或留下半删除目录。
+- 应用内可见品牌统一为 birdShell：窗口标题、加载画面与关于页标识、登录/错误/更新窗口、设置与同步文案、AI 提示、导出文件名、仓库链接和作者信息。内部依赖包名、`electerm-widget://`/`electerm://` 协议、数据子目录 `birdShell-data/electerm` 与上游帮助/同步服务 URL 保持不变，避免破坏现有数据、同步和 MCP 工具调用。
 
-本轮修复包 SHA-256 为 `0DE54F719182648EE378862A6CA72D35D2300A0F1B523322FDD444B128D4D844`。
+本轮修复包 SHA-256 为 `438602FCB4BCA1241B919FF878C6B68D78794AC8AA13EBAD54316D0010E6741B`。

@@ -66,10 +66,11 @@ export default function DeepLinkControl () {
 
   const renderTooltipContent = () => {
     const protocols = ['ssh', 'telnet', 'rdp', 'vnc', 'serial', 'spice', 'electerm', 'ftp']
+    const protocolLabel = protocol => protocol === 'electerm' ? 'birdShell' : protocol
 
     return (
       <div>
-        <div className='pd1b'>{e('registerDeepLink')} · electerm</div>
+        <div className='pd1b'>{e('registerDeepLink')} · birdShell</div>
         <Space size='small' wrap>
           {protocols.map(protocol => {
             const registered = registrationStatus?.[protocol]
@@ -79,7 +80,7 @@ export default function DeepLinkControl () {
                 icon={registered === undefined ? undefined : (registered ? <CheckCircleOutlined /> : <CloseCircleOutlined />)}
                 color={registered ? 'success' : 'default'}
               >
-                {protocol}://
+                {protocolLabel(protocol)}://
               </Tag>
             )
           })}

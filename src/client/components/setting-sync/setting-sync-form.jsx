@@ -213,7 +213,7 @@ export default function SyncForm (props) {
       return (
         <p>
           <Link to='https://sync.electerm.org'>
-            https://sync.electerm.org[Beta]
+            birdShell Cloud [Beta]
           </Link>
         </p>
       )

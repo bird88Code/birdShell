@@ -69,7 +69,7 @@ function sanitizeTabArgs (args) {
 
 const widgetInfo = {
   name: 'MCP Server',
-  description: 'Expose electerm APIs via Model Context Protocol (MCP) for AI assistants and external tools.',
+  description: 'Expose birdShell APIs via Model Context Protocol (MCP) for AI assistants and external tools.',
   version: '1.0.0',
   author: 'ZHAO Xudong',
   type: 'instance',

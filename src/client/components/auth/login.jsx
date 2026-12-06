@@ -84,9 +84,9 @@ export default function Login () {
           <LogoElem />
           {recoveryFile && (
             <div role='alert' className='pd2'>
-              Electerm could not read the app password file <code>{recoveryFile}</code>.
-              {' '}Restore the file from a backup and reload, or quit all Electerm instances
-              and launch Electerm with <code>--reset-app-password</code> to clear the local app password.
+              birdShell could not read the app password file <code>{recoveryFile}</code>.
+              {' '}Restore the file from a backup and reload, or quit all birdShell instances
+              and launch birdShell with <code>--reset-app-password</code> to clear the local app password.
             </div>
           )}
           <div className='pd3 aligncenter'>

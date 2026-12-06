@@ -48,9 +48,9 @@ export default function InstallCommand () {
   }
 
   const handleInstall = () =>
-    run('installElectermCommand', `electerm · ${t('installed')}`)
+    run('installElectermCommand', `${t('command')} · ${t('installed')}`)
   const handleUninstall = () =>
-    run('uninstallElectermCommand', `${t('uninstall')} electerm · ${t('finished')}`)
+    run('uninstallElectermCommand', `${t('uninstall')} · ${t('finished')}`)
 
   if (!status) {
     return null
@@ -69,7 +69,7 @@ export default function InstallCommand () {
     <div className='pd2b'>
       <div className='pd1b'>
         <Space size='small' wrap>
-          <span className='inline-title'>{t('command')} · electerm (PATH)</span>
+          <span className='inline-title'>{t('command')} (PATH)</span>
           <HelpIcon link={installCommandHelpLink} />
           <Tag
             variant='solid'

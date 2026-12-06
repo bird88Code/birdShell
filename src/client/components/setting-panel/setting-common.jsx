@@ -152,7 +152,7 @@ export default function commonGroups ({ config, store, save }) {
         },
         desktop && {
           key: 'installCommand',
-          label: `${e('command')} · electerm (PATH)`,
+          label: `${e('command')} (PATH)`,
           aliases: [e('install'), e('uninstall')],
           wide: true,
           selfLabeled: true,

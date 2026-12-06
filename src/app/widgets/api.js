@@ -84,7 +84,7 @@ function electronBackend () {
     },
     notify ({ title, message }) {
       new Notification({
-        title: title || 'electerm',
+        title: title || 'birdShell',
         body: message || ''
       }).show()
     },

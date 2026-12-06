@@ -192,9 +192,9 @@ export default function OnlineWidgets ({ installed, onInstalled }) {
           />
         : null}
       <Paragraph type='secondary'>
-        Community widgets are indexed at{' '}
+        Community widgets are indexed in the{' '}
         <Link onClick={() => window.pre.openExternal(REGISTRY_SITE)}>
-          widgets.electerm.org
+          widget gallery
         </Link>. Nothing is installed until you confirm.
       </Paragraph>
       <Spin spinning={loading}>

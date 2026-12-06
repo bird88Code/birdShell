@@ -8,7 +8,7 @@ export const addThemeTool = {
   function: {
     name: 'add_theme',
     strict: false,
-    description: 'Save a new custom electerm theme. To apply it when requested, use the returned ID with update_setting.',
+    description: 'Save a new custom birdShell theme. To apply it when requested, use the returned ID with update_setting.',
     parameters: {
       type: 'object',
       properties: {

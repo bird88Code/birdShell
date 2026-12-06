@@ -7,7 +7,7 @@ const maxReplayBytes = 1024 * 1024
 const maxReplayFrames = 1024
 const detachGraceMs = 120000
 const truncationNotice = new TextEncoder().encode(
-  '\x18\r\n[Electerm: earlier output was lost while the terminal was detached]\r\n'
+  '\x18\r\n[birdShell: earlier output was lost while the terminal was detached]\r\n'
 ).buffer
 
 class TerminalPortSocket extends EventEmitter {

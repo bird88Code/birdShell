@@ -6,7 +6,7 @@ function generateErrorHtml (port) {
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Connection Error</title>
+      <title>birdShell connection error</title>
       <style>
         body {
           font-family: Arial, sans-serif;
@@ -28,39 +28,31 @@ function generateErrorHtml (port) {
         .chinese {
           font-family: 'Noto Sans SC', sans-serif;
         }
-        img {
-          max-width: 200px;
-        }
       </style>
     </head>
     <body>
       <div class="section">
-        <h1>Connection Issue Detected</h1>
-        <p>Unable to connect to the local server at http://127.0.0.1:${port}. This is often caused by applications (such as proxy software, VPNs, or network tools) intercepting or blocking localhost (127.0.0.1) traffic.</p>
+        <h1>birdShell could not reach its local service</h1>
+        <p>Unable to connect to http://127.0.0.1:${port}. This is often caused by proxy software, VPNs, or security tools intercepting localhost (127.0.0.1) traffic.</p>
         <p><strong>Suggested fixes:</strong></p>
         <ul>
-          <li>Check if proxy software (e.g., Proxifier) is running. Ensure it excludes localhost (127.0.0.1) or this app's executable from proxying.</li>
-          <li>Verify that VPNs or other network tools are not redirecting localhost traffic.</li>
-          <li>Check firewall rules or antivirus software that might block local ports.</li>
+          <li>Check proxy software (such as Proxifier) and exclude localhost (127.0.0.1) or birdShell from proxying.</li>
+          <li>Check VPN or network tools that may redirect localhost traffic.</li>
+          <li>Check firewall or antivirus rules that may block local ports.</li>
         </ul>
-        <p>Restart the app after making changes. If the problem persists, contact author: zxdong@gmail.com.</p>
+        <p>Restart birdShell after making changes. If the problem persists, report it at <a href="https://github.com/bird88Code/birdShell/issues">github.com/bird88Code/birdShell/issues</a>.</p>
       </div>
 
       <div class="section chinese">
-        <h1>检测到连接问题</h1>
-        <p>无法连接到本地服务器 http://127.0.0.1:${port}。这通常是由于应用程序（如代理软件、VPN 或网络工具）拦截或阻止了本地 (127.0.0.1) 流量。</p>
-        <p><strong>建议的解决方法：</strong></p>
+        <h1>birdShell 无法连接本地服务</h1>
+        <p>无法连接 http://127.0.0.1:${port}。这通常是因为代理软件、VPN 或安全工具拦截了本地（127.0.0.1）流量。</p>
+        <p><strong>建议排查：</strong></p>
         <ul>
-          <li>检查是否正在运行代理软件（如 Proxifier）。确保其设置排除本地连接 (127.0.0.1) 或此应用程序的可执行文件。</li>
-          <li>确认 VPN 或其他网络工具未重定向本地流量。</li>
-          <li>检查防火墙规则或防病毒软件是否阻止了本地端口。</li>
+          <li>检查代理软件（如 Proxifier），将本地连接（127.0.0.1）或 birdShell 排除在代理之外。</li>
+          <li>确认 VPN 或其他网络工具没有重定向本地流量。</li>
+          <li>检查防火墙和杀毒软件是否拦截了本地端口。</li>
         </ul>
-        <p>更改设置后重启应用程序。如果问题仍然存在，请联系作者：zxdong@gmail.com。</p>
-        <p>
-          <img
-            src='https://electerm.org/electerm-wechat-group-qr.jpg'
-          />
-        </p>
+        <p>修改后请重启 birdShell。如果问题仍然存在，请到 <a href="https://github.com/bird88Code/birdShell/issues">github.com/bird88Code/birdShell/issues</a> 反馈。</p>
       </div>
     </body>
     </html>

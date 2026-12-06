@@ -3,9 +3,6 @@
  */
 import { isMacJs } from './platform.js'
 import { defaultThemeId, defaultThemeLightId } from './theme-defaults.js'
-import logoPath1Ref from '@electerm/electerm-resource/res/imgs/electerm-round-128x128.png'
-import logoPath2Ref from '@electerm/electerm-resource/res/imgs/electerm.png'
-import logoPath3Ref from '@electerm/electerm-resource/res/imgs/electerm-watermark.png'
 export const packInfo = typeof window.et.packInfo === 'undefined' ? window.pre.packInfo : window.et.packInfo
 const buildConst = (props) => {
   return props.reduce((prev, key) => {
@@ -16,9 +13,11 @@ const buildConst = (props) => {
   }, {})
 }
 
-export const logoPath1 = logoPath1Ref.replace(/^\//, '') + '?ver=' + packInfo.version
-export const logoPath2 = logoPath2Ref.replace(/^\//, '') + '?ver=' + packInfo.version
-export const logoPath3 = logoPath3Ref.replace(/^\//, '') + '?ver=' + packInfo.version
+// Static files served from assets/images, so mask-image and <img> get a stable
+// URL (a Vite-inlined data URL plus a cache-busting query is not a valid URL).
+export const logoPath1 = 'images/bird-shell.svg'
+export const logoPath2 = 'images/bird-shell-logo.svg'
+export const logoPath3 = 'images/bird-shell-watermark.svg'
 export const maxEditFileSize = 1024 * 3000
 export const defaultBookmarkGroupId = 'default'
 export const rootBookmarkGroupId = '__birdshell_root_bookmarks__'

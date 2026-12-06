@@ -85,7 +85,7 @@ function createDesktopSessionHost (backend, env, { app, utilityProcess, MessageC
         cwd: process.cwd(),
         execArgv: [],
         env: { ...workerEnv, type: sessionType, electermSessionId: pid },
-        serviceName: `Electerm ${sessionType} session`
+        serviceName: `birdShell ${sessionType} session`
       })
       const onMessage = data => {
         if (session.stopTimer) return

@@ -41,7 +41,7 @@ exports.initPassword = async credentials => {
 
 function recoveryRequired (reason) {
   log.warn('Could not read the desktop password verifier at', verifierFile, reason,
-    'Restore the file and reload, or quit all instances and launch Electerm with --reset-app-password.')
+    'Restore the file and reload, or quit all instances and launch birdShell with --reset-app-password.')
   return null
 }
 

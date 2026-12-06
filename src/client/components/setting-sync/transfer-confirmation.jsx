@@ -9,7 +9,7 @@ function destinationName (type) {
   const names = {
     github: 'GitHub Gist',
     gitee: 'Gitee',
-    cloud: 'Electerm Cloud',
+    cloud: 'birdShell Cloud',
     webdav: 'WebDAV',
     custom: 'API'
   }

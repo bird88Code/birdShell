@@ -23,7 +23,7 @@ import {
   RedoOutlined,
   CloseOutlined
 } from '@ant-design/icons'
-import logoSvg from '@electerm/electerm-resource/res/imgs/electerm.svg?raw'
+import logoSvg from '../bird-shell/bird-shell.svg?raw'
 import { shortcutDescExtend } from '../shortcuts/shortcut-handler.js'
 import MenuRender from './sys-menu.jsx'
 

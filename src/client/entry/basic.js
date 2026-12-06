@@ -62,7 +62,7 @@ async function load () {
   window.translate = txt => {
     const lang = window.getLang()
     const str = (lang && lang[txt]) || txt
-    return window.capitalizeFirstLetter(str)
+    return window.capitalizeFirstLetter(str).replace(/electerm/gi, 'birdShell')
   }
   // Hosts using network sockets still need their worker initialized before
   // the app bundle runs. Desktop handles both control and data through IPC.

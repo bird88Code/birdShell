@@ -9,6 +9,8 @@ const {
 const { packInfo } = require('../common/runtime-constants')
 const globalState = require('./glob-state')
 
+const repoUrl = 'https://github.com/bird88Code/birdShell'
+
 function buildMenu () {
   const e = globalState.get('translate')
 
@@ -158,14 +160,14 @@ function buildMenu () {
           label: e('reportIssue'),
           click () {
             shell
-              .openExternal('https://github.com/electerm/electerm/issues/new')
+              .openExternal(repoUrl + '/issues/new')
           }
         },
         {
           label: 'github',
           click () {
             shell
-              .openExternal('https://github.com/electerm/electerm')
+              .openExternal(repoUrl)
           }
         },
         {

@@ -114,7 +114,7 @@ export const agentTools = [
     function: {
       name: 'list_settings',
       strict: false,
-      description: 'Discover editable electerm preferences. Omit key to list setting keys. Supply one key to get its type, constraints and live options with their stored values and display names. For themes, use query for a name and appearance for a light or dark interface. Each page contains up to 20 matches.',
+      description: 'Discover editable birdShell preferences. Omit key to list setting keys. Supply one key to get its type, constraints and live options with their stored values and display names. For themes, use query for a name and appearance for a light or dark interface. Each page contains up to 20 matches.',
       parameters: {
         type: 'object',
         properties: {
@@ -131,7 +131,7 @@ export const agentTools = [
     type: 'function',
     function: {
       name: 'update_setting',
-      description: 'Change one electerm preference requested by the user. Look up the key with list_settings first and use the exact option value and type.',
+      description: 'Change one birdShell preference requested by the user. Look up the key with list_settings first and use the exact option value and type.',
       parameters: {
         type: 'object',
         properties: {

@@ -112,12 +112,12 @@ exports.createWindow = async function (userConfig) {
     console.error('init app server failed:', err)
     try {
       dialog.showErrorBox(
-        'electerm',
-        `electerm could not start its local backend service.\n\n${err?.message || err}\n\n` +
+        packInfo.productName || 'birdShell',
+        `${packInfo.productName || 'birdShell'} could not start its local backend service.\n\n${err?.message || err}\n\n` +
         'This is usually a port problem. On Windows a port can be reserved by ' +
         'Hyper-V/WSL2/Docker Desktop, and security software can block it too.\n\n' +
-        'Try starting electerm with another port, e.g.\n' +
-        'electerm.exe -sp 40975'
+        'Try starting birdShell with another port, e.g.\n' +
+        'birdShell.exe -sp 40975'
       )
     } catch (_) {}
     app.quit()
