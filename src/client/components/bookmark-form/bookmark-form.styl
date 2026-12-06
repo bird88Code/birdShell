@@ -57,6 +57,16 @@
   max-width 940px
   padding 0
 
+// The password control is an AutoComplete around Input.Password. Only the
+// inner affix wrapper may draw the field border; the outer select is chrome.
+.bookmark-form .ant-select-auto-complete.ant-select-outlined,
+.bookmark-form .ant-select-auto-complete .ant-select-content
+  border 0 !important
+  background transparent !important
+  box-shadow none !important
+.bookmark-form .ant-select-auto-complete.ant-select-outlined
+  padding 0 !important
+
 .bookmark-form-head
   display flex
   align-items flex-start
@@ -318,6 +328,16 @@
     min-height 30px
     display flex
     align-items center
+  // The password field is an AutoComplete around Input.Password (for password
+  // manager suggestions). Its outer select chrome is invisible: the inner
+  // affix wrapper is the only field border, so it does not draw two boxes.
+  .ant-select-auto-complete.ant-select-outlined,
+  .ant-select-auto-complete .ant-select-content
+    border 0
+    background transparent
+    box-shadow none
+  .ant-select-auto-complete.ant-select-outlined
+    padding 0
   .ant-input-number-outlined
     padding 0 4px
   .run-scripts-space

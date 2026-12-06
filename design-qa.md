@@ -44,6 +44,7 @@ final result: passed
 - 标签栏 `＋` 菜单的“新建连接”改为直接进入新建连接页面（设置 → 连接），不再新建空标签；同时移除它下面的快速连接输入框，菜单只保留新建入口和“连接 / 访问历史”列表。
 - 新建连接不再使用浮层弹窗，而是进入设置页的连接面板：用户名从“连接信息”移入“账号与认证”，与登录方式、密码放在同一组；操作按钮跟随页面内容，不再出现与卡片脱节的黑色底栏；分区标题增加蓝色标记。
 - 标题栏右侧常驻设置按钮（齿轮），主页可直接打开设置。
+- 密码框由 AutoComplete 包裹密码输入框实现，之前两层都画了边框；现在外层 AutoComplete 透明、无边框无焦点环，只保留密码输入框自身的一层边框。
 
 ![birdShell 启动页](design-demos/birdshell-startup-fixed.png)
 
@@ -55,4 +56,4 @@ final result: passed
 
 ![birdShell 主页设置按钮](design-demos/birdshell-main-settings-button.png)
 
-本轮修复包 SHA-256 为 `9570714954139BE0C0F4A841C9DF6144D64EBB3D5306464FDFB031728325D423`。
+本轮修复包 SHA-256 为 `90D292B883C5168B3EE4BB3F3A37B80F8B3C9262E7176D352F94B3BBB265FBFE`。
