@@ -12,6 +12,12 @@ birdShell 是一个 Windows x64 的 SSH/SFTP 桌面客户端。连接列表、�
 - 服务器 CPU、内存、磁盘监控。
 - 端口转发、跳板机、登录脚本、快速命令、触发器。
 
+## 下载
+
+Windows 便携版发布在 [Releases](https://github.com/bird88Code/birdShell/releases/latest)。下载 `birdShell-<version>-win-x64-portable.zip`，解压后运行 `birdShell.exe`。
+
+GitHub 页面上的 “Source code” 压缩包是源码，不能直接运行。
+
 ## 运行
 
 目前提供的是 Windows 便携包，不需要安装。
