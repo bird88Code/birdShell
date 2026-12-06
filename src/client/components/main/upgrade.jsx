@@ -34,6 +34,7 @@ export default class Upgrade extends PureComponent {
   }
 
   componentWillUnmount () {
+    if (this.id) refsStatic.remove(this.id)
     if (this.cleanupTimer) {
       clearInterval(this.cleanupTimer)
     }

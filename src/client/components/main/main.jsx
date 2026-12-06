@@ -410,11 +410,11 @@ export default auto(function Index (props) {
         {store.textEditorRequested && (
           <TextEditor />
         )}
-        {!bird && <UpdateCheck
+        <UpdateCheck
           skipVersion={config.skipVersion}
           upgradeInfo={upgradeInfo}
           installSrc={installSrc}
-                  />}
+        />
         <FileInfoModal />
         <FileCompareModal />
         <SettingModal store={store} />

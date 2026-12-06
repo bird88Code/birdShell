@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/release-windows.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'src/build/**'
+      - 'src/client/common/update-check.js'
+      - 'src/client/components/main/upgrade.jsx'
     tags: ['v*']
   workflow_dispatch:
 
