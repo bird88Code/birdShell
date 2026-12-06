@@ -34,6 +34,11 @@ html
         transition: all 1s ease-in-out;
         z-index: 5;
       }
+      /* The app-wide .logo-filter is an invert(80%) for the old dark logo;
+         the birdShell wordmark has light text and needs to stay white here. */
+      #content-loading .logo-filter {
+        filter: brightness(0) invert(1);
+      }
 
     - if (!isDev)
       link(rel='stylesheet', href='css/style-' + version + '.css')
