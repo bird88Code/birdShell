@@ -338,12 +338,12 @@ export const sshConnectFields = [
   commonFields.colorTitle,
   { ...commonFields.host, type: 'sshHostSelector' },
   commonFields.port,
-  commonFields.username,
   {
     type: 'section',
     name: 'section-auth',
-    label: birdText('登录认证', 'Sign in')
+    label: birdText('账号与认证', 'Account & sign-in')
   },
+  commonFields.username,
   { type: 'sshAuthTypeSelector', name: 'authType', label: '' },
   { type: 'sshAuthSelector', name: '__auth__', label: '', formItemName: 'password' },
   commonFields.usePasswordManager,

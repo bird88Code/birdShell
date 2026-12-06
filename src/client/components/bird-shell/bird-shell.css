@@ -87,6 +87,53 @@
 .bird-create-connection .bookmark-form-head-actions { justify-content: end; }
 .bird-create-connection .bookmark-form-actions { padding-inline: 4px; }
 .bird-create-connection .bookmark-form-actions-extra { margin-left: 0; }
+/* The create dialog lives above the app, but it is still the same product:
+   use the elevated bird surface for the card and a raised bar for the actions
+   instead of letting the dark page colour cut a black block across the bottom. */
+.bird-create-connection .ant-modal-content {
+  overflow: hidden;
+  border: 1px solid var(--bird-line, #344760);
+  border-radius: 14px;
+  background: var(--bird-surface, #111b2c);
+}
+/* antd 6 keeps the painted surface on .ant-modal-container. */
+.bird-create-connection .ant-modal-container {
+  overflow: hidden;
+  border: 1px solid var(--bird-line, #344760);
+  border-radius: 14px;
+  background: var(--bird-surface, #111b2c);
+}
+.bird-create-connection .ant-modal-header {
+  background: transparent;
+}
+.bird-create-connection .ant-modal-title {
+  color: var(--bird-text, #edf2fc);
+  font-size: 18px;
+  font-weight: 650;
+}
+.bird-create-connection .ant-modal-body {
+  padding-top: 10px;
+}
+.bird-create-connection .bookmark-form-actions.ant-form-item {
+  border-top: 1px solid var(--bird-line, #344760);
+  background: var(--bird-raised, #1a2740);
+}
+.bird-create-connection .bookmark-form-actions.ant-form-item::before {
+  background: linear-gradient(to top, var(--bird-raised, #1a2740), transparent);
+}
+.bird-create-connection .bookmark-form .form-section h4 {
+  color: var(--bird-text, #edf2fc);
+}
+.bird-create-connection .bookmark-form .form-section h4::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 2px;
+  vertical-align: -1px;
+  background: var(--bird-accent, #7d94fa);
+}
 .bird-connections, .bird-monitor {
   position: absolute;
   top: var(--bird-title-height);
@@ -593,3 +640,4 @@
 .bird-shell .setting-wrap .preferences .preferences-heading h2 { font-size: 21px; }
 .bird-shell .setting-wrap .preferences .preferences-header { background: transparent; }
 .bird-shell .setting-wrap .preferences .ant-empty-description { color: var(--bird-muted); }
+
