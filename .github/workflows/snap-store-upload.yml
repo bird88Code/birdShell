@@ -5,10 +5,7 @@
 name: snap-store-upload
 
 on:
-  release:
-    types: [released]
-  push:
-    branches: [ snap ]
+  workflow_dispatch:
 
 jobs:
   upload-to-snap-store:

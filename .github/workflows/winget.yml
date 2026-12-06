@@ -1,15 +1,10 @@
 name: Publish to WinGet
 on:
-  release:
-    types: [released]
-  push:
-    branches: [test-winget]
+  workflow_dispatch:
 jobs:
   publish:
-    # Allow real releases plus manual verification via pushes to test-winget.
-    # NOTE: previously `if: github.event_name == 'release'` made pushes to
-    # test-winget a no-op, so sync problems could not be tested.
-    if: github.event_name == 'release' || github.ref == 'refs/heads/test-winget'
+    # Manual runs only.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     environment: build
     steps:

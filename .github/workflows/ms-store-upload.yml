@@ -5,10 +5,7 @@
 name: ms-store-upload
 
 on:
-  release:
-    types: [released]
-  push:
-    branches: [ ms ]
+  workflow_dispatch:
 
 jobs:
   upload-to-store:
