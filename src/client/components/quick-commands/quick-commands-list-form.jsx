@@ -30,7 +30,7 @@ const e = window.translate
 const keySelectOptions = keyOptions.map(k => ({ value: k, label: k }))
 
 // the whole steps / recording / grouping guide, opened by the ? next to "steps"
-const helpLink = 'https://github.com/electerm/electerm/wiki/quick-commands'
+const helpLink = 'https://github.com/bird88Code/birdShell#使用说明'
 
 export function newStep (type = 'command') {
   if (type === 'key') {

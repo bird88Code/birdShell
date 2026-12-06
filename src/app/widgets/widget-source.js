@@ -2,7 +2,6 @@
  * Import a widget from a git host instead of a folder the user already has.
  *
  * What a user pastes:
- *   https://github.com/zxdong262/electerm-ai-auth-widget-example
  *   https://github.com/owner/repo/tree/main/widgets/foo
  *   https://atomgit.com/owner/repo
  *   owner/repo, owner/repo#dev, owner/repo/widgets/foo
@@ -19,11 +18,9 @@
  *     with a readable message instead of filling the temp dir.
  *
  * github.com is not reachable everywhere (mainland China, most often), so its
- * one archive request has three addresses behind it, tried in this order:
+ * archive download has a CDN fallback:
  *   1. codeload.github.com  the real thing, fastest outside the blocked regions
- *   2. mirror.electerm.org  our own Worker (electerm-mirror); it fetches the
- *                           same archive from a Cloudflare edge
- *   3. cdn.jsdelivr.net     a real CDN, file by file, for when both are dead
+ *   2. cdn.jsdelivr.net     a file-by-file fallback
  * atomgit has no such chain: it is reachable where github is not, which is the
  * whole reason it is offered as a host.
  *
@@ -51,9 +48,7 @@ const TIMEOUT = 30000
 const USER_AGENT = 'electerm'
 
 // Fallbacks for a github archive, in the order they are tried. See the top of
-// this file for why these three.
-const MIRROR_HOST = 'mirror.electerm.org'
-const MIRROR = `https://${MIRROR_HOST}`
+// this file for details.
 const JSDELIVR_DATA = 'https://data.jsdelivr.com/v1/packages/gh'
 const JSDELIVR_CDN = 'https://cdn.jsdelivr.net/gh'
 
@@ -431,7 +426,7 @@ function resetDir (dir) {
  * The first two are the same request to two different addresses (github itself
  * and our mirror of it). The third is a different kind of thing — jsDelivr has
  * no archives, so it is a file-by-file walk — and it exists for the case where
- * both of the first two are unreachable.
+ * the archive endpoint is unreachable.
  */
 async function downloadGithub (source, dir, http) {
   const archive = HOSTS[source.host].archiveUrl(source.owner, source.repo, source.ref)
@@ -442,12 +437,6 @@ async function downloadGithub (source, dir, http) {
       // answer is the same whoever asks, so the chain stops on it
       authoritative: true,
       run: () => fetchTarball(archive, dir, http)
-    },
-    {
-      // a 404 here is not authoritative: an older or restricted mirror may
-      // simply not carry this path while the next address still can
-      name: MIRROR_HOST,
-      run: () => fetchTarball(`${MIRROR}/${archive}`, dir, http)
     },
     {
       name: 'cdn.jsdelivr.net',

@@ -401,7 +401,7 @@ export default function AIBookmarkForm (props) {
           <RobotOutlined className='mg1r' />
           {e('createBookmarkByAI')}
         </span>
-        <HelpIcon link='https://github.com/electerm/electerm/wiki/Create-bookmark-by-AI' />
+        <HelpIcon link='https://github.com/bird88Code/birdShell#使用说明' />
       </div>
       <div className='pd1b'>
         <Alert

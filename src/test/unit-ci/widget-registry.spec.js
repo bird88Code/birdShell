@@ -76,7 +76,7 @@ function recordFor (dir, extra = {}) {
   return {
     id: 'demo-widget',
     host: 'github.com',
-    owner: 'electerm',
+    owner: 'owner',
     repo: 'demo-widget',
     subdir: '',
     ref: sha,
@@ -195,11 +195,11 @@ describe('registry install', () => {
     const record = recordFor(writeWidget(baseFiles()))
     assert.equal(
       registrySource(record),
-      `https://github.com/electerm/demo-widget/tree/${sha}`
+      `https://github.com/owner/demo-widget/tree/${sha}`
     )
     assert.equal(
       registrySource({ ...record, host: 'atomgit.com', subdir: 'widgets/foo' }),
-      `https://atomgit.com/electerm/demo-widget/tree/${sha}/widgets/foo`
+      `https://atomgit.com/owner/demo-widget/tree/${sha}/widgets/foo`
     )
   })
 

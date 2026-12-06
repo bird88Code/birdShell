@@ -5,12 +5,12 @@ const os = require('node:os')
 const path = require('node:path')
 const checkClientPackage = require('../../build/bin/check-client-package')
 
-test('electerm-react client modules build within the published source tree', async () => {
+test('birdshell-client client modules build within the published source tree', async () => {
   await checkClientPackage(path.resolve(__dirname, '../../client'))
 })
 
-test('electerm-react rejects imports from sibling server sources even when present', async t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'electerm-react-'))
+test('birdshell-client rejects imports from sibling server sources even when present', async t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'birdshell-client-'))
   t.after(() => fs.rmSync(root, { recursive: true, force: true }))
   const client = path.join(root, 'client')
   fs.mkdirSync(client)

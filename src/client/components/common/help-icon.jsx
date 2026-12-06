@@ -7,6 +7,7 @@ import { QuestionCircleOutlined } from '@ant-design/icons'
 
 export default memo(props => {
   const { link, title, ...rest } = props
+  if (!link && !title) return null
   const cont = title || (
     <span>
       <Link to={link}>{link}</Link>

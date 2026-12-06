@@ -38,7 +38,7 @@ async function load () {
   }
   function loadScript () {
     const rcs = document.createElement('script')
-    const url = !isDev ? `js/electerm-${version}.js` : 'js/electerm.js'
+    const url = !isDev ? `js/birdshell-${version}.js` : 'js/birdshell.js'
     rcs.src = url
     rcs.type = 'module'
     rcs.onload = () => {

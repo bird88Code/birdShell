@@ -5,8 +5,7 @@
  * the command is expected to speak the SSH protocol on its stdin/stdout.
  *
  * Used for:
- *  - netbird ssh proxy (auto-detected via `netbird ssh detect`, see
- *    https://github.com/electerm/electerm/issues/4500)
+ *  - netbird ssh proxy (auto-detected via `netbird ssh detect`)
  *  - generic user-defined proxyCommand option (supports %h %p %r placeholders,
  *    e.g. `cloudflared access ssh --hostname %h`)
  *

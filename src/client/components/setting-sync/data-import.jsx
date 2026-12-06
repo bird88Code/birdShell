@@ -98,7 +98,7 @@ export default function DataTransport (props) {
           </Space>
         )}
         <HelpIcon
-          link='https://github.com/electerm/electerm/wiki/Auto-data-Sync'
+          link='https://github.com/bird88Code/birdShell#使用说明'
         />
       </div>
     </div>

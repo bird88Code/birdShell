@@ -1,5 +1,5 @@
 /**
- * Read-only client for the widgets.electerm.org registry.
+ * Read-only client for the configured widget registry.
  *
  * The registry is fetched through the app's own ws fetch proxy (the same path
  * update checks use), so it honours the user's proxy setting and needs no CORS
@@ -18,7 +18,7 @@ import {
   sanitizeWidgetI18n
 } from './widget-i18n'
 
-const BASE = window.et.widgetRegistryUrl || 'https://widgets.electerm.org/api/v1'
+const BASE = window.et.widgetRegistryUrl
 const TIMEOUT = 15000
 const ID = /^[a-z0-9-]+$/
 const SHA = /^[a-f0-9]{40}$/
@@ -29,6 +29,7 @@ function str (value, max = 500) {
 }
 
 async function loadJson (path) {
+  if (!BASE) throw new Error('No widget registry is configured')
   const data = await fetchFromServer({
     action: 'fetch',
     options: {

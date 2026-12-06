@@ -202,7 +202,7 @@ test('each session setting opens its bilingual wiki page', async () => {
       'Terminal-Shift-Enter-sequence'
     ]
     const menu = page.locator('.session-menu-settings:visible')
-    const urls = topics.map(topic => 'https://github.com/electerm/electerm/wiki/' + topic)
+    const urls = topics.map(() => 'https://github.com/bird88Code/birdShell#使用说明')
     for (const [language, width] of [['en_us', 1200], ['zh_cn', 375]]) {
       await page.evaluate(language => window.store.setConfig({ language }), language)
       await page.setViewportSize({ width, height: 800 })

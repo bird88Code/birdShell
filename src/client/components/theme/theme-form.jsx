@@ -3,8 +3,7 @@ import { Button, Input, Form, Flex } from 'antd'
 import {
   BgColorsOutlined,
   FontSizeOutlined,
-  RobotOutlined,
-  SkinOutlined
+  RobotOutlined
 } from '@ant-design/icons'
 import message from '../common/message'
 import {
@@ -82,7 +81,7 @@ export default function ThemeForm (props) {
 
   function renderSrc (type) {
     if (type === 'iterm') {
-      const url = `https://github.com/mbadolato/iTerm2-Color-Schemes/blob/master/electerm/${encodeURIComponent(themeName)}.txt`
+      const url = 'https://github.com/mbadolato/iTerm2-Color-Schemes/tree/master/schemes'
       return (
         <FormItem>
           <span className='mg1r'>src:</span>
@@ -242,11 +241,6 @@ export default function ThemeForm (props) {
       name='terminal-theme-form'
       layout='vertical'
     >
-      <div className='mg1b alignright'>
-        <Link to='https://theme.electerm.org'>
-          <SkinOutlined className='mg1r' />{e('themes')}
-        </Link>
-      </div>
       {renderFuncs(id)}
       <FormItem
         label={e('themeName')}

@@ -914,7 +914,7 @@ export default class RdpSession extends PureComponent {
           />
         </Tooltip>
         <HelpIcon
-          link='https://github.com/electerm/electerm/wiki/RDP-File-Transfer'
+          link='https://github.com/bird88Code/birdShell#使用说明'
           className='mg2r mg1l'
         />
       </>

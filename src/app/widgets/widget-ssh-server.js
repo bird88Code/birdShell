@@ -8,7 +8,6 @@ const widgetInfo = {
   name: 'SSH Server',
   description: 'A local SSH server (backed by @electerm/ssh2) for quickly testing SSH/SFTP connections against this machine.',
   version: '1.0.0',
-  author: 'ZHAO Xudong',
   type: 'instance',
   builtin: true,
   configs: [

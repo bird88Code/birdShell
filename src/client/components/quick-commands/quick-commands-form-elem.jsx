@@ -77,7 +77,7 @@ export default function QuickCommandForm ({
   const templatesStr = templates.map(t => {
     return `{{${t}}}`
   }).join(', ')
-  const wiki = 'https://github.com/electerm/electerm/wiki/quick-command-templates'
+  const wiki = 'https://github.com/bird88Code/birdShell#使用说明'
   const aiDisabled = isAIDisabled()
   const manualPane = (
     <>

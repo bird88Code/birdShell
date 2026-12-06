@@ -99,7 +99,7 @@ function prepareImportedItems (store, name, rows) {
  * their own, unrelated ones.
  */
 function checkCloudPayloadSize (type, gistData) {
-  if (type !== syncTypes.cloud && type !== syncTypes.custom) {
+  if (type !== syncTypes.custom) {
     return
   }
   const { kb, level } = checkSyncPayloadSize(gistData)
@@ -181,11 +181,8 @@ export default (Store) => {
   }
 
   Store.prototype.getSyncToken = function (type) {
-    if (type === syncTypes.custom || type === syncTypes.cloud) {
-      const arr = ['AccessToken', 'ApiUrl']
-      if (type === syncTypes.custom) {
-        arr.push('GistId')
-      }
+    if (type === syncTypes.custom) {
+      const arr = ['AccessToken', 'ApiUrl', 'GistId']
       return arr.map(
         p => {
           return get(window.store.config, 'syncSetting.' + type + p)
@@ -489,7 +486,7 @@ export default (Store) => {
     const { store } = window
     const options = getUploadOptions(store, type)
     const { token, gistId, proxy, pass, names, syncConfig } = options
-    if (!gistId && type !== syncTypes.custom && type !== syncTypes.cloud && type !== syncTypes.webdav) {
+    if (!gistId && type !== syncTypes.custom && type !== syncTypes.webdav) {
       return false
     }
     if (!automatic && !pass) {
@@ -595,11 +592,11 @@ export default (Store) => {
     const { store } = window
     const token = store.getSyncToken(type)
     const gistId = store.getSyncGistId(type)
-    // if (!gistId && type !== syncTypes.cloud && type !== syncTypes.custom) {
+    // if (!gistId && type !== syncTypes.custom) {
     //   await store.createGist(type)
     //   gistId = store.getSyncGistId(type)
     // }
-    if (!gistId && type !== syncTypes.custom && type !== syncTypes.cloud && type !== syncTypes.webdav) {
+    if (!gistId && type !== syncTypes.custom && type !== syncTypes.webdav) {
       return
     }
     const pass = store.getSyncPassword(type)

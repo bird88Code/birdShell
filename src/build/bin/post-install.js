@@ -10,13 +10,6 @@ const os = require('os')
 
 const platform = os.platform()
 const isWin = platform === 'win32'
-// const rest = ''
-if (isWin && process.env.CI) {
-  exec('npm cache clear -f')
-  exec('npm uninstall node-gyp -g')
-  exec('npm install node-gyp -g')
-}
-
 // Remove optional native module that may fail to rebuild
 try {
   // Check multiple potential locations for cpu-features
@@ -37,7 +30,7 @@ try {
 
 // Quoted, because this resolves to an absolute path and is handed to a shell.
 // An unquoted path containing a space is split into separate arguments, so the
-// rebuild never runs on a checkout under e.g. C:\Users\me\Project Code\electerm.
+// rebuild never runs on a checkout under e.g. C:\Users\me\Project Code\birdShell.
 exec(`"${resolve(__dirname, '../../../node_modules/.bin/electron-rebuild')}"`)
 
 // electron-rebuild can recreate build/Release after node-pty's own

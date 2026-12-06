@@ -1,5 +1,5 @@
 /**
- * Install a widget from the widgets.electerm.org registry.
+ * Install a widget from a configured widget registry.
  *
  * A registry record pins ONE commit of ONE repository and lists every file in
  * the widget folder with its size and sha256 (see scripts/lib/registry.mjs in

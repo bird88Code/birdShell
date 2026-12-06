@@ -86,7 +86,7 @@ export default function WidgetForm ({ widget, onSubmit, loading, hasRunningInsta
         <h4>
           {info.name}
           {widgetId === 'mcp-server' && (
-            <HelpIcon link='https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide' />
+            <HelpIcon link='https://github.com/bird88Code/birdShell#使用说明' />
           )}
         </h4>
         <p>{info.description}</p>

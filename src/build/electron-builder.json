@@ -3,7 +3,7 @@
   "directories": {
     "app": "work/app",
     "output": "dist",
-    "buildResources": "node_modules/@electerm/electerm-resource/build-res"
+    "buildResources": "src/app/assets"
   },
   "electronLanguages": [
     "en-US"
@@ -16,10 +16,9 @@
   "win": {
     "target": [
       "tar.gz",
-      "appx",
       "nsis"
     ],
-    "icon": "node_modules/@electerm/electerm-resource/build/icons-win.ico",
+    "icon": "src/app/assets/bird-shell.ico",
     "publish": {
       "provider": "github",
       "channel": "${env.WORKFLOW_NAME}"
@@ -63,9 +62,9 @@
       ]
     },
     {
-      "name": "Electerm Protocol",
+      "name": "birdShell Protocol",
       "schemes": [
-        "electerm"
+        "birdshell"
       ]
     }
   ],
@@ -78,12 +77,6 @@
       "role": "Viewer"
     }
   ],
-  "appx": {
-    "applicationId": "electerm",
-    "identityName": "64159ZHAOXudong.electerm",
-    "publisher": "CN=9F481654-170A-434C-8259-984D2EB1FD7F",
-    "publisherDisplayName": "ZHAO Xudong"
-  },
   "nsis": {
     "oneClick": false,
     "artifactName": "${productName}-${version}-${os}-${arch}-installer.${ext}",
@@ -92,7 +85,6 @@
   "mac": {
     "category": "public.app-category.developer-tools",
     "target": "dmg",
-    "icon": "node_modules/@electerm/electerm-resource/build/icons.icns",
     "publish": {
       "provider": "github",
       "channel": "${env.WORKFLOW_NAME}"
@@ -119,7 +111,7 @@
   },
   "linux": {
     "category": "Development;System;TerminalEmulator",
-    "icon": "node_modules/@electerm/electerm-resource/build-res/linux",
+    "icon": "src/app/assets/bird-shell.png",
     "target": [
       "rpm",
       "deb",
@@ -133,7 +125,7 @@
     },
     "desktop": {
       "entry": {
-        "StartupWMClass": "electerm"
+        "StartupWMClass": "birdShell"
       }
     }
   },

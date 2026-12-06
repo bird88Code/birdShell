@@ -2,15 +2,15 @@
  * Quick Connect String Parser
  * Parses connection strings according to temp/quick-connect.wiki.md specification
  *
- * Supported Protocols: ssh, telnet, vnc, rdp, spice, serial, ftp, http, https, electerm
+ * Supported Protocols: ssh, telnet, vnc, rdp, spice, serial, ftp, http, https, birdshell
  *
  * Basic Format:
  * protocol://[username:password@]host[:port]?anyQueryParam=anyValue&opts={"key":"value"}
  *
- * electerm:// Format (default type is ssh):
- * electerm://[username:password@]host[:port]?type=ssh&anyQueryParam=anyValue
- * electerm://host?type=telnet
- * electerm://user@host:22?type=vnc
+ * birdshell:// Format (default type is ssh):
+ * birdshell://[username:password@]host[:port]?type=ssh&anyQueryParam=anyValue
+ * birdshell://host?type=telnet
+ * birdshell://user@host:22?type=vnc
  *
  * Shortcut Format (SSH default):
  * user@host
@@ -21,7 +21,7 @@
 
 import DANGEROUS_SESSION_FIELDS from './dangerous-session-fields.js'
 
-const SUPPORTED_PROTOCOLS = ['ssh', 'telnet', 'vnc', 'rdp', 'spice', 'serial', 'ftp', 'http', 'https', 'electerm']
+const SUPPORTED_PROTOCOLS = ['ssh', 'telnet', 'vnc', 'rdp', 'spice', 'serial', 'ftp', 'http', 'https', 'birdshell']
 
 /**
  * Deny list for opts keys.
@@ -65,7 +65,7 @@ const DEFAULT_PORTS = {
   ftp: 21,
   http: 80,
   https: 443,
-  electerm: 22 // electerm defaults to SSH port
+  birdshell: 22 // birdShell defaults to SSH port
 }
 
 /**
@@ -126,7 +126,7 @@ const TYPE_DEFAULT_VALUES = {
   local: {}
 }
 
-// Electerm writes raw JSON in quick-connect strings. Its strings can contain
+// Quick Connect accepts raw JSON in connection strings. Its strings can contain
 // '&' and braces, so only the closing brace of the outer object ends opts.
 function rawOptsLength (value) {
   const browserEncoded = /^\{\s*%/.test(value)
@@ -182,14 +182,16 @@ function parseQuickConnect (str, { defaultAuthType = true } = {}) {
     const input = trimmed.replace(/\/+$/, '')
 
     // Detect protocol
-    const protocolMatch = input.match(/^(ssh|telnet|vnc|rdp|spice|serial|ftp|https?|electerm):\/\//i)
+    const protocolMatch = input.match(/^(ssh|telnet|vnc|rdp|spice|serial|ftp|https?|birdshell|electerm):\/\//i)
 
     let protocol = ''
     let connectionString = ''
     let originalProtocol = 'ssh'
 
     if (protocolMatch) {
-      originalProtocol = protocolMatch[1].toLowerCase()
+      const scheme = protocolMatch[1].toLowerCase()
+      // Links copied from earlier versions remain valid in Quick Connect.
+      originalProtocol = scheme === 'electerm' ? 'birdshell' : scheme
       protocol = originalProtocol
       // Normalize http/https to web
       if (protocol === 'http' || protocol === 'https') {
@@ -373,12 +375,12 @@ function parseQuickConnect (str, { defaultAuthType = true } = {}) {
     }
 
     // Build base options
-    // For electerm protocol, we need to handle the type from query params
+    // For the birdShell protocol, we need to handle the type from query params
     let finalProtocol = protocol
     let webProtocol = originalProtocol // Store original for web type
 
-    // Handle electerm:// protocol - extract type from query params, default to ssh
-    if (originalProtocol === 'electerm') {
+    // Handle birdshell:// protocol - extract type from query params, default to ssh
+    if (originalProtocol === 'birdshell') {
       // Parse query params to get type
       const params = new URLSearchParams(queryStr)
       finalProtocol = params.get('type') || params.get('tp') || 'ssh'

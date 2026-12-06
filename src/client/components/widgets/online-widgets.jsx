@@ -1,5 +1,5 @@
 /**
- * Online widgets tab: the widgets.electerm.org index.
+ * Online widgets tab: the configured registry index.
  *
  * Browsing is read-only and best-effort — if the site is down the installed
  * widgets tab still works. Installing is deliberately two steps: this list
@@ -31,7 +31,6 @@ import {
 
 const e = window.translate
 const { Link, Paragraph, Text } = Typography
-const REGISTRY_SITE = 'https://widgets.electerm.org'
 
 function formatSize (size) {
   if (!size || size < 1024) {
@@ -193,7 +192,7 @@ export default function OnlineWidgets ({ installed, onInstalled }) {
         : null}
       <Paragraph type='secondary'>
         Community widgets are indexed in the{' '}
-        <Link onClick={() => window.pre.openExternal(REGISTRY_SITE)}>
+        <Link onClick={() => window.pre.openExternal(new URL(window.et.widgetRegistryUrl).origin)}>
           widget gallery
         </Link>. Nothing is installed until you confirm.
       </Paragraph>

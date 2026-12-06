@@ -112,12 +112,11 @@ dist
 /work/
 /version
 /*.txt
-/src/build/web-app/client
 /*.tar
 /*.gz
 .vscode
 /test-results
-.electerm-test-proxy-*/
+.birdshell-test-proxy-*/
 
 ftp-root
 *.asc

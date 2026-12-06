@@ -59,7 +59,7 @@ export default function ProfileFormElem (props) {
     form,
     store: props.store
   }
-  const profileDefaultWikiLink = 'https://github.com/electerm/electerm/wiki/Default-Profile'
+  const profileDefaultWikiLink = 'https://github.com/bird88Code/birdShell#使用说明'
   const defaultLabel = (
     <span>
       {e('default')} <HelpIcon link={profileDefaultWikiLink} />

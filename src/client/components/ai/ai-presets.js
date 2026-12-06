@@ -21,7 +21,7 @@ export const defaultAIPresets = [
     modelAI: 'deepseek/deepseek-v4.1-flash',
     pinned: true,
     authHeaderNameAI: 'Authorization: Bearer',
-    siteUrl: 'https://www.shengsuanyun.com/zh/?from=Electerm',
+    siteUrl: 'https://www.shengsuanyun.com/zh/',
     modelAIs: [
       { value: 'deepseek/deepseek-v4.1-flash' },
       { value: 'deepseek/deepseek-v4-pro' }
@@ -35,7 +35,7 @@ export const defaultAIPresets = [
     modelAI: 'deepseek/deepseek-v4.1-flash',
     pinned: true,
     authHeaderNameAI: 'Authorization: Bearer',
-    siteUrl: 'https://trymorse.ai/inference?src=aff-electerm',
+    siteUrl: 'https://trymorse.ai/inference',
     modelAIs: [
       { value: 'deepseek/deepseek-v4.1-flash' },
       { value: 'moonshotai/kimi-k3.1-pro' },
@@ -85,7 +85,7 @@ export const defaultAIPresets = [
     apiPathAI: '/chat/completions',
     modelAI: 'deepseek-v4-flash',
     authHeaderNameAI: 'Authorization: Bearer',
-    siteUrl: 'https://go.apimart.ai/gh-electerm'
+    siteUrl: 'https://apimart.ai'
   },
   {
     id: 'ApiSmart',
@@ -95,7 +95,7 @@ export const defaultAIPresets = [
     apiPathAI: '/chat/completions',
     modelAI: 'DEEPSEEK_V4_FLASH',
     authHeaderNameAI: 'Authorization: Bearer',
-    siteUrl: 'https://apismart.ai/?utm_source=electerm_app&utm_medium=link&utm_campaign=electerm'
+    siteUrl: 'https://apismart.ai/'
   },
   {
     id: 'fluxionai',
@@ -104,7 +104,7 @@ export const defaultAIPresets = [
     apiPathAI: '/chat/completions',
     modelAI: 'deepseek-v4-flash-0731',
     authHeaderNameAI: 'Authorization: Bearer',
-    siteUrl: 'https://fluxionai.space/register?source=github&campaign=github-sidrune-electerm&promo=SDRELECTERM&aff=7H7DERHU3GFF'
+    siteUrl: 'https://fluxionai.space/register'
   },
   {
     id: 'atlascloud',
@@ -136,7 +136,7 @@ export const defaultAIPresets = [
     apiPathAI: '/chat/completions',
     modelAI: 'deepseek-chat',
     authHeaderNameAI: 'Authorization: Bearer',
-    siteUrl: 'https://platform.deepseek.com/api_keys?utm_source=electerm_app&utm_medium=link&utm_campaign=electerm'
+    siteUrl: 'https://platform.deepseek.com/api_keys'
   },
   {
     id: 'openai',
@@ -145,7 +145,7 @@ export const defaultAIPresets = [
     apiPathAI: '/chat/completions',
     modelAI: 'gpt-4o',
     authHeaderNameAI: 'Authorization: Bearer',
-    siteUrl: 'https://platform.openai.com/api-keys?utm_source=electerm_app&utm_medium=link&utm_campaign=electerm'
+    siteUrl: 'https://platform.openai.com/api-keys'
   },
   {
     id: 'anthropic',
@@ -159,7 +159,7 @@ export const defaultAIPresets = [
       { value: 'claude-opus-4-8' },
       { value: 'claude-haiku-4-5' }
     ],
-    siteUrl: 'https://console.anthropic.com/settings/keys?utm_source=electerm_app&utm_medium=link&utm_campaign=electerm'
+    siteUrl: 'https://console.anthropic.com/settings/keys'
   },
   {
     id: 'openrouter',
@@ -168,7 +168,7 @@ export const defaultAIPresets = [
     apiPathAI: '/chat/completions',
     modelAI: 'openai/gpt-4o-mini',
     authHeaderNameAI: 'Authorization: Bearer',
-    siteUrl: 'https://openrouter.ai/keys?utm_source=electerm_app&utm_medium=link&utm_campaign=electerm'
+    siteUrl: 'https://openrouter.ai/keys'
   },
   {
     id: 'orcarouter',
@@ -226,7 +226,7 @@ export const defaultAIPresets = [
       { value: 'MiniMax-M3.1-Flash' },
       { value: 'MiniMax-M3' }
     ],
-    siteUrl: 'https://platform.minimax.io/user-center/basic-information/interface-key?utm_source=electerm_app&utm_medium=link&utm_campaign=electerm'
+    siteUrl: 'https://platform.minimax.io/user-center/basic-information/interface-key'
   },
   {
     id: 'minimax-cn',
@@ -245,7 +245,7 @@ export const defaultAIPresets = [
       { value: 'MiniMax-M3.1-Flash' },
       { value: 'MiniMax-M3' }
     ],
-    siteUrl: 'https://platform.minimaxi.com/user-center/basic-information/interface-key?utm_source=electerm_app&utm_medium=link&utm_campaign=electerm'
+    siteUrl: 'https://platform.minimaxi.com/user-center/basic-information/interface-key'
   },
   {
     id: 'xai',

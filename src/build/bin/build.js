@@ -2,7 +2,8 @@
  * build
  */
 
-const { exec, echo } = require('shelljs')
+const { config, exec, echo } = require('shelljs')
+config.fatal = true
 
 echo('start build')
 

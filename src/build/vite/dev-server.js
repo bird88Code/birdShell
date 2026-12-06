@@ -15,24 +15,12 @@ const h = `http://${host}:${devPort}`
 // Absolute, unix-style path of the repo-root temp dir. chokidar matches ignored
 // entries against unix-normalized paths, so this stays correct on Windows too.
 const tempDir = path.resolve(conf.root, 'temp').replace(/\\/g, '/')
-const defaultAIPreset = {
-  baseURLAI: 'https://ai.electerm.org/api/ai',
-  apiPathAI: '/chat/completions',
-  requiresApiKey: true,
-  modelAI: 'free',
-  authHeaderNameAI: 'Authorization: Bearer',
-  id: 'ai.electerm.org',
-  nameAI: 'ai.electerm.org',
-  siteUrl: 'https://ai.electerm.org?utm=electerm'
-}
-
 // const AIDisclamer = 'AI-generated terminal commands can be inaccurate or unsafe, be careful'
 
 const base = {
   version: pack.version,
   isDev: !isProd,
-  siteName: pack.productName || pack.name,
-  defaultAIPreset
+  siteName: pack.productName || pack.name
 }
 
 function handleIndex (req, res) {
@@ -48,7 +36,7 @@ function redirect (req, res) {
     name
   } = req.params
   const mapper = {
-    electerm: '/src/client/entry/electerm.jsx',
+    birdshell: '/src/client/entry/birdshell.jsx',
     worker: '/src/client/entry/worker.js'
   }
   res.redirect(mapper[name])

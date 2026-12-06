@@ -108,7 +108,7 @@ export const configMixin = {
   warnSftpFollowUnsupported () {
     message.warning(
       <span>
-        Fish shell/windows shell is not supported for SFTP follow SSH path feature. See: <ExternalLink to='https://github.com/electerm/electerm/wiki/Warning-about-sftp-follow-ssh-path-function'>wiki</ExternalLink>
+        Fish shell/windows shell is not supported for SFTP follow SSH path feature. See: <ExternalLink to='https://github.com/bird88Code/birdShell#使用说明'>wiki</ExternalLink>
       </span>
       , 7)
   }

@@ -143,7 +143,7 @@ export default function commonGroups ({ config, store, save }) {
     {
       title: e('advanced'),
       rows: [
-        { key: 'customCss', wide: true, multiline: true, help: 'https://github.com/electerm/electerm/wiki/Custom-CSS-examples' },
+        { key: 'customCss', wide: true, multiline: true, help: 'https://github.com/bird88Code/birdShell#使用说明' },
         { key: 'debug', label: e('troubleShoot') + ' (DEBUG)' }, 'disableDeveloperTool',
         desktop && {
           key: 'registerDeepLink',

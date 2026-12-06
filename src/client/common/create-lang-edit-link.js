@@ -2,6 +2,5 @@
  * create edit language file link
  */
 
-export default (lang) => {
-  return `https://github.com/electerm/electerm-locales/edit/master/locales/${lang}.js`
-}
+export default (lang) =>
+  'https://github.com/bird88Code/birdShell/issues/new?title=' + encodeURIComponent('Translation feedback (' + lang + ')')

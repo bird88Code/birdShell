@@ -1,35 +1,23 @@
 import { PureComponent } from 'react'
 import { CloseOutlined, MinusSquareOutlined, UpCircleOutlined } from '@ant-design/icons'
-import { Button, Select, Space } from 'antd'
-import { getLatestReleaseInfo, getLatestReleaseVersion, getDownloadUrl } from '../../common/update-check'
+import { Button } from 'antd'
+import { getLatestReleaseInfo } from '../../common/update-check'
 import compare from '../../common/version-compare'
 import Link from '../common/external-link'
 import {
-  isMac,
-  isWin,
   packInfo
 } from '../../common/constants'
 import { checkSkipSrc } from '../../common/check-skip-src'
-import { debounce } from 'lodash-es'
-import newTerm from '../../common/new-terminal'
 import Markdown from '../common/markdown'
-import downloadMirrors from '../../common/download-mirrors'
 import { refsStatic } from '../common/ref'
-import updateMirrors from '../../common/update-mirrors.json'
 import './upgrade.styl'
 
 const e = window.translate
 const {
-  homepage
+  releases
 } = packInfo
 
-const downloadMirrorList = Object.keys(updateMirrors)
-
 export default class Upgrade extends PureComponent {
-  state = {
-    mirror: window.et.downloadUpgradeFromBrowser ? 'gh-proxy' : 'auto'
-  }
-
   componentDidMount () {
     if (window.et.disableUpgradeCheck) {
       return
@@ -72,55 +60,6 @@ export default class Upgrade extends PureComponent {
     window.store.upgradeInfo = {}
   }
 
-  handleMirrorChange = (mirror) => {
-    this.setState({
-      mirror
-    })
-  }
-
-  cancel = () => window.pre.runGlobalAsync('cancelDesktopUpdate')
-
-  doUpgrade = debounce(async () => {
-    const { installSrc } = this.props
-    if (!isMac && !isWin && installSrc === 'npm') {
-      return window.store.addTab(
-        {
-          ...newTerm(undefined, true),
-          runScripts: [
-            {
-              script: 'npm install -g birdshell',
-              delay: 500
-            }
-          ]
-        }
-      )
-    }
-    if (window.et.downloadUpgradeFromBrowser) {
-      const { releaseInfo } = this.props.upgradeInfo
-      const downloadUrl = getDownloadUrl(releaseInfo?.browserDownloadUrl, this.state.mirror)
-      if (downloadUrl) {
-        window.openLink(downloadUrl)
-      }
-      return
-    }
-    this.changeProps({
-      upgrading: true
-    })
-    try {
-      const installed = await window.pre.runGlobalAsync('startDesktopUpdate', {
-        language: window.store.config.language || window.initLanguage,
-        tag: this.props.upgradeInfo.remoteVersion,
-        mirror: this.state.mirror,
-        proxy: window.store.getProxySetting()
-      })
-      if (installed) this.handleClose()
-    } catch (err) {
-      this.changeProps({ error: err.message })
-    } finally {
-      this.changeProps({ upgrading: false })
-    }
-  }, 100)
-
   handleSkipVersion = () => {
     window.store.setConfig({
       skipVersion: this.props.upgradeInfo.remoteVersion
@@ -137,18 +76,19 @@ export default class Upgrade extends PureComponent {
       checkingRemoteVersion: true,
       error: ''
     })
-    const releaseVer = await getLatestReleaseVersion()
+    const releaseInfo = await getLatestReleaseInfo()
     this.changeProps({
       checkingRemoteVersion: false
     })
-    if (!releaseVer) {
+    if (!releaseInfo) {
+      if (!isManual) return
       return this.changeProps({
         error: 'Can not get version info'
       })
     }
     const { skipVersion = 'v0.0.0' } = this.props
     const currentVer = 'v' + window.et.version.split('-')[0]
-    const latestVer = releaseVer.tag_name
+    const latestVer = releaseInfo.tag
     if (!isManual && compare(skipVersion, latestVer) >= 0) {
       return
     }
@@ -162,16 +102,10 @@ export default class Upgrade extends PureComponent {
       }
       return
     }
-    const canAutoUpgrade = installSrc || isWin || isMac
-    let releaseInfo
-    if (canAutoUpgrade) {
-      releaseInfo = await getLatestReleaseInfo()
-    }
     this.changeProps({
       shouldUpgrade,
       releaseInfo,
       remoteVersion: latestVer,
-      canAutoUpgrade,
       showUpgradeModal: true
     })
   }
@@ -190,9 +124,9 @@ export default class Upgrade extends PureComponent {
         <div className='upgrade-panel-body'>
           You can visit
           <Link
-            to={homepage}
+            to={releases}
             className='mg1x'
-          >{homepage}
+          >GitHub Releases
           </Link> to download new version.
         </div>
       </div>
@@ -230,88 +164,20 @@ export default class Upgrade extends PureComponent {
     )
   }
 
-  renderLinks = () => {
-    return (
-      <div>
-        <p>
-          {e('manuallyDownloadFrom')}:
-          {
-            downloadMirrors.map((d) => {
-              return (
-                <Link to={d.url} className='mg1l' key={d.url}>{d.name}</Link>
-              )
-            })
-          }
-        </p>
-        {this.renderChangeLog()}
-      </div>
-    )
-  }
-
-  renderMirrorSelector = () => {
-    return (
-      <Select
-        value={this.state.mirror}
-        onChange={this.handleMirrorChange}
-        getPopupContainer={() => document.body}
-        size='small'
-        style={{ height: 32 }}
-        popupMatchSelectWidth={false}
-      >
-        {!window.et.downloadUpgradeFromBrowser && <Select.Option value='auto'>Auto (speed test)</Select.Option>}
-        {downloadMirrorList.map((opt) => (
-          <Select.Option key={opt} value={opt}>{opt}</Select.Option>
-        ))}
-      </Select>
-    )
-  }
-
-  renderUpgradeButton = () => {
-    const { upgrading, checkingRemoteVersion } = this.props.upgradeInfo
-    if (upgrading) {
-      return (
-        <Button
-          type='primary'
-          icon={<UpCircleOutlined />}
-          loading={checkingRemoteVersion}
-          disabled={checkingRemoteVersion}
-          onClick={() => this.cancel()}
-          className='mg1b'
-        >
-          <span>{`${e('upgrading')}... ${e('cancel')}`}</span>
-        </Button>
-      )
-    }
-    return (
-      <Space.Compact>
-        {this.renderMirrorSelector()}
-        <Button
-          type='primary'
-          icon={<UpCircleOutlined />}
-          loading={checkingRemoteVersion}
-          disabled={checkingRemoteVersion}
-          onClick={() => this.doUpgrade()}
-          className='mg1b'
-        >
-          {e('upgrade')}
-        </Button>
-      </Space.Compact>
-    )
-  }
-
   renderUpgradeContent = () => {
-    const { installSrc } = this.props
-    const skip = checkSkipSrc(installSrc)
-    if (skip) {
-      return this.renderLinks()
-    }
+    const url = this.props.upgradeInfo.releaseInfo.browserDownloadUrl
     return (
       <div>
-        {this.renderUpgradeButton()}
+        <Button
+          type='primary'
+          icon={<UpCircleOutlined />}
+          onClick={() => window.openLink(url)}
+          className='mg1b'
+        >
+          {e('download')}
+        </Button>
         {this.renderSkipVersion()}
-        <div className='pd1t'>
-          {this.renderLinks()}
-        </div>
+        {this.renderChangeLog()}
       </div>
     )
   }

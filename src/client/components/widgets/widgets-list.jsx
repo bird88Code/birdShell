@@ -34,7 +34,7 @@ const e = window.translate
 
 // Where "how do I write one / where do I get one" is answered. Kept next to the
 // import button because that is the moment the question comes up.
-const WIDGET_WIKI = 'https://github.com/electerm/electerm/wiki/User-widget-guide'
+const WIDGET_WIKI = 'https://github.com/bird88Code/birdShell#使用说明'
 
 export default auto(function WidgetsList ({ activeItemId, store, onClickItem }) {
   const { widgetInstances } = store
@@ -294,11 +294,7 @@ export default auto(function WidgetsList ({ activeItemId, store, onClickItem }) 
         label: e('widgets'),
         children: null
       },
-      {
-        key: 'online',
-        label: e('online'),
-        children: null
-      },
+      ...(window.et.widgetRegistryUrl ? [{ key: 'online', label: e('online'), children: null }] : []),
       {
         key: 'instances',
         label: instancesTag,

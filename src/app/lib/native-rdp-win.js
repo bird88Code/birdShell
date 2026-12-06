@@ -3,9 +3,7 @@
  *
  * The built-in RDP client is IronRDP running in the renderer (see
  * src/app/server/session-rdp.js and src/client/components/rdp/). It does not do
- * drive redirection, audio, multi monitor or USB redirection -- the limitations
- * listed at https://github.com/electerm/electerm/wiki/RDP-limitation. Users who
- * need those (and Windows 7 users in general, since mstsc ships with the system)
+ * drive redirection, audio, multi monitor or USB redirection. Users who need those features (and Windows 7 users in general, since mstsc ships with the system)
  * get the same bookmark opened in the local client instead.
  *
  * Windows only, and only on the desktop app: `window.pre.isWin` in the web app

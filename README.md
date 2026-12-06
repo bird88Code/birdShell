@@ -77,3 +77,17 @@ npm run test-unit-ci
 ## 反馈
 
 有问题或建议请到 [Issues](https://github.com/bird88Code/birdShell/issues) 提。报问题时带上系统版本、birdShell 版本、复现步骤和相关日志，能省很多来回确认。
+
+
+## 发版
+
+更新 `package.json` 和 `package-lock.json` 的版本，在 `main` 对应提交创建并推送同版本标签，例如 `v6.2.9`。GitHub Actions 会构建 Windows x64 便携包，并把 ZIP 和 `SHA256SUMS.txt` 发布到本仓库的 Releases。Actions 页也可手动运行 **birdShell Windows**，从该次运行的 Artifacts 下载构建结果。
+
+## 使用说明
+
+- SSH 支持密码和密钥验证。密钥可选择本地文件或直接粘贴私钥内容。
+- 连接设置里的跳板机、代理和 SSH 隧道可分别配置。工作区会记住选中的会话，方便再次打开。
+- 主题支持本地文件导入和编辑。AI 功能由你选择服务商或填写自定义 API 地址。
+- 设置同步支持 GitHub Gist、Gitee、WebDAV 和自建服务。选择你信任的服务，并检查同步数据的访问权限。
+- 自定义组件支持从本地目录或 Git 仓库导入。
+- 在桌面设置中可以把 birdShell 加入 PATH。重新打开终端后运行 `birdshell` 启动。也可以用 `birdshell://user@host:22` 打开 SSH 连接。

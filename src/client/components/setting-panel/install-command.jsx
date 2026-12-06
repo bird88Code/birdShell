@@ -22,7 +22,7 @@ export default function InstallCommand () {
       const s = await window.pre.runGlobalAsync('getElectermCommandStatus')
       setStatus(s)
     } catch (err) {
-      console.error('Failed to read electerm command status', err)
+      console.error('Failed to read birdShell command status', err)
     }
   }, [])
 

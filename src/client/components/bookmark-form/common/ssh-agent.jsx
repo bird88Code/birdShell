@@ -36,7 +36,7 @@ export default function SshAgent ({ useProfile }) {
         label={(
           <span className='form-label-with-help'>
             {birdText('Agent 路径', 'Agent path')}
-            <HelpIcon link='https://github.com/electerm/electerm/wiki/ssh-agent' />
+            <HelpIcon link='https://github.com/bird88Code/birdShell#使用说明' />
           </span>
         )}
         name='sshAgent'

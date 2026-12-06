@@ -36,7 +36,7 @@ export default function LayoutMenu (props) {
       label: (
         <span>
           <AppstoreOutlined /> {e('workspaces')}
-          <HelpIcon link='https://github.com/electerm/electerm/wiki/Workspace-Feature' />
+          <HelpIcon link='https://github.com/bird88Code/birdShell#使用说明' />
         </span>
       )
     }

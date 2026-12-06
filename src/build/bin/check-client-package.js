@@ -1,7 +1,7 @@
 const { readdirSync } = require('node:fs')
 const { dirname, isAbsolute, relative, resolve, sep } = require('node:path')
 
-// electerm-react ships the client tree as source. Check every module, including
+// Keep the client tree self-contained. Check every module, including
 // ones a web consumer can import without going through the desktop entry point.
 async function checkClientPackage (clientDir) {
   const { build } = await import('vite')

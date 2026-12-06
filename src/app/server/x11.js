@@ -11,7 +11,7 @@
 const net = require('net')
 const { execFile } = require('child_process')
 
-const X11_HELP_URL = 'https://github.com/electerm/electerm/wiki/Use-X11'
+const X11_HELP_URL = 'https://github.com/bird88Code/birdShell#使用说明'
 const unixSocketDir = '/tmp/.X11-unix'
 const defaultTcpPort = 6000
 const probeTimeout = 800

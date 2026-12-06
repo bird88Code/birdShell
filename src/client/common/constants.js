@@ -236,33 +236,21 @@ export const mobileBreakpoint = 600
 // breakpoint matching the setting panel's `@media (max-width: 800px)` CSS —
 // must be kept in sync with setting-wrap.styl
 export const settingPanelMobileBreakpoint = 800
-export const baseUpdateCheckUrls = [
-  packInfo.homepage,
-  'https://gitee.com/github-zxdong262/electerm/raw/gh-pages'
-]
 export const syncTypes = buildConst([
   'github',
   'gitee',
   'custom',
-  'cloud',
   'webdav'
 ])
 export const allowedSyncTypes = () => {
-  const custom = window.et.syncTypes
-  if (!Array.isArray(custom)) {
-    return Object.keys(syncTypes)
-  }
-  const list = custom.filter(type => syncTypes[type])
-  return list.length
-    ? list
-    : Object.keys(syncTypes)
+  const available = Object.keys(syncTypes)
+  const configured = window.et.syncTypes
+  const list = Array.isArray(configured) ? configured.filter(type => available.includes(type)) : []
+  return list.length ? list : available
 }
 export const syncTokenCreateUrls = {
-  gitee: 'https://gitee.com/github-zxdong262/electerm/wikis/Create%20personal%20access%20token?sort_id=3028409',
-  github: 'https://github.com/electerm/electerm/wiki/Create-personal-access-token',
-  custom: 'https://github.com/electerm/electerm/wiki/Custom-sync-server',
-  cloud: 'https://sync.electerm.org',
-  webdav: 'https://github.com/electerm/electerm/wiki/WebDAV-sync'
+  gitee: 'https://gitee.com/profile/personal_access_tokens',
+  github: 'https://github.com/settings/tokens'
 }
 export const settingSyncId = 'setting-sync'
 export const settingTerminalId = 'setting-terminal'
@@ -321,24 +309,24 @@ export const checkedKeysLsKey = 'checked-keys'
 export const quickCommandLabelsLsKey = 'quick-command-label'
 export const localAddrBookmarkLsKey = 'local-addr-bookmark-keys'
 export const treeSortLsKey = 'tree-sort'
-export const sshTunnelHelpLink = 'https://github.com/electerm/electerm/wiki/How-to-use-ssh-tunnel'
-export const proxyHelpLink = 'https://github.com/electerm/electerm/wiki/proxy-format'
-export const regexHelpLink = 'https://github.com/electerm/electerm/wiki/Terminal-keywords-highlight-regular-expression-exmaples'
-export const connectionHoppingWikiLink = 'https://github.com/electerm/electerm/wiki/Connection-Hopping-Behavior-Change-in-electerm-since-v1.50.65'
-export const aiConfigWikiLink = 'https://github.com/electerm/electerm/wiki/AI-model-config-guide'
-export const installCommandHelpLink = 'https://github.com/electerm/electerm/wiki/Install-electerm-command'
-export const sshKeyContentOrPathHelpLink = 'https://github.com/electerm/electerm/wiki/SSH-Key-Content-vs-Key-Path'
+export const sshTunnelHelpLink = 'https://github.com/bird88Code/birdShell#使用说明'
+export const proxyHelpLink = 'https://github.com/bird88Code/birdShell#使用说明'
+export const regexHelpLink = 'https://github.com/bird88Code/birdShell#使用说明'
+export const connectionHoppingWikiLink = 'https://github.com/bird88Code/birdShell#使用说明'
+export const aiConfigWikiLink = 'https://github.com/bird88Code/birdShell#使用说明'
+export const installCommandHelpLink = 'https://github.com/bird88Code/birdShell#使用说明'
+export const sshKeyContentOrPathHelpLink = 'https://github.com/bird88Code/birdShell#使用说明'
 
 export const terminalSettingWikiLinks = {
-  disableWrap: 'https://github.com/electerm/electerm/wiki/Disable-terminal-wrapping',
+  disableWrap: 'https://github.com/bird88Code/birdShell#使用说明',
   disableKeywordHighlight: regexHelpLink,
-  showCmdSuggestions: 'https://github.com/electerm/electerm/wiki/Terminal-command-suggestions',
-  backspaceMode: 'https://github.com/electerm/electerm/wiki/Terminal-Backspace-sequence',
-  shiftEnterMode: 'https://github.com/electerm/electerm/wiki/Terminal-Shift-Enter-sequence',
+  showCmdSuggestions: 'https://github.com/bird88Code/birdShell#使用说明',
+  backspaceMode: 'https://github.com/bird88Code/birdShell#使用说明',
+  shiftEnterMode: 'https://github.com/bird88Code/birdShell#使用说明',
   mouseEventsRequireAlt:
-    'https://github.com/electerm/electerm/wiki/Mouse-events-require-alt',
+    'https://github.com/bird88Code/birdShell#使用说明',
   sftpPathFollowSsh:
-    'https://github.com/electerm/electerm/wiki/Warning-about-sftp-follow-ssh-path-function'
+    'https://github.com/bird88Code/birdShell#使用说明'
 }
 export const aiChatModeLsKey = 'ai-chat-mode'
 export const aiAutoCompressLsKey = 'ai-auto-compress'

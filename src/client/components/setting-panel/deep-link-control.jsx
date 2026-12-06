@@ -65,8 +65,7 @@ export default function DeepLinkControl () {
   }
 
   const renderTooltipContent = () => {
-    const protocols = ['ssh', 'telnet', 'rdp', 'vnc', 'serial', 'spice', 'electerm', 'ftp']
-    const protocolLabel = protocol => protocol === 'electerm' ? 'birdShell' : protocol
+    const protocols = ['ssh', 'telnet', 'rdp', 'vnc', 'serial', 'spice', 'birdshell', 'ftp']
 
     return (
       <div>
@@ -80,7 +79,7 @@ export default function DeepLinkControl () {
                 icon={registered === undefined ? undefined : (registered ? <CheckCircleOutlined /> : <CloseCircleOutlined />)}
                 color={registered ? 'success' : 'default'}
               >
-                {protocolLabel(protocol)}://
+                {protocol}://
               </Tag>
             )
           })}
