@@ -30,7 +30,7 @@ export function birdText (chinese, english) {
 }
 
 // Settings that describe upstream chrome the A version no longer renders.
-// They stay readable in saved config (import/export/sync are untouched), but
+// They stay readable in saved config (local import and export still support them), but
 // the portable build must not offer an editor for something that cannot take
 // effect. The decision follows the platform, never the window width.
 export const birdLegacySettingKeys = [

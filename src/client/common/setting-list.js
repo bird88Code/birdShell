@@ -1,10 +1,11 @@
 import {
-  settingSyncId,
+  settingBackupId,
   settingShortcutsId,
   settingTerminalId,
   settingAIId,
   settingPasswordsId
 } from '../common/constants'
+import { birdText } from '../components/bird-shell/design'
 import { isAIDisabled } from './ai-feature'
 
 const e = window.translate
@@ -21,8 +22,8 @@ export default () => {
       title: e('settingShortcuts')
     },
     {
-      id: settingSyncId,
-      title: e('settingSync')
+      id: settingBackupId,
+      title: birdText('本地备份', 'Local backup')
     },
     {
       id: settingPasswordsId,

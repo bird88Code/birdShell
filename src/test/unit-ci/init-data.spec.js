@@ -87,23 +87,16 @@ describe('buildInitData', () => {
     tables: {
       bookmarks: { rows: [row('a')], order: ['a'] },
       history: { rows: [] }
-    },
-    lastDataUpdateTime: 1700000000000
+    }
+
   }
 
-  test('builds one array per requested table plus lastDataUpdateTime', () => {
+  test('builds one array per requested table', () => {
     assert.deepEqual(buildInitData(payload, ['bookmarks', 'history']), {
       bookmarks: [{ id: 'a', title: 'item-a' }],
-      history: [],
-      lastDataUpdateTime: 1700000000000
-    })
-  })
+      history: []
 
-  test('defaults lastDataUpdateTime to 0', () => {
-    assert.equal(
-      buildInitData({ tables: { bookmarks: { rows: [] } } }, ['bookmarks']).lastDataUpdateTime,
-      0
-    )
+    })
   })
 
   test('returns null when the payload is missing or incomplete', () => {
@@ -133,15 +126,12 @@ describe('createLoadInitData', () => {
       if (op === 'find') {
         return name === 'bookmarks' ? [row('a'), row('b')] : []
       }
-      if (query._id === 'lastDataUpdateTime') {
-        return { value: 42 }
-      }
       return { value: ['b', 'a'] }
     }
     return { calls, dbAction }
   }
 
-  test('reads every table, its :order record and lastDataUpdateTime', async () => {
+  test('reads every table, its :order record', async () => {
     const { calls, dbAction } = makeDb()
     const res = await createLoadInitData(dbAction, tables)(['bookmarks', 'profiles'])
     assert.deepEqual(res.tables.bookmarks, {
@@ -149,11 +139,10 @@ describe('createLoadInitData', () => {
       order: ['b', 'a']
     })
     assert.deepEqual(res.tables.profiles.rows, [])
-    assert.equal(res.lastDataUpdateTime, 42)
-    assert.equal(calls.length, 5, '2 per table + 1 for lastDataUpdateTime')
+    assert.equal(calls.length, 4, '2 per table')
     assert.deepEqual(
       calls.filter(c => c.op === 'findOne').map(c => c.id),
-      ['bookmarks:order', 'profiles:order', 'lastDataUpdateTime']
+      ['bookmarks:order', 'profiles:order']
     )
   })
 
@@ -161,15 +150,14 @@ describe('createLoadInitData', () => {
     const { calls, dbAction } = makeDb()
     const res = await createLoadInitData(dbAction, tables)(['bookmarks', '__proto__', 'nope'])
     assert.deepEqual(Object.keys(res.tables), ['bookmarks'])
-    assert.equal(calls.length, 3)
+    assert.equal(calls.length, 2)
   })
 
   test('a bad names argument reads nothing but still replies', async () => {
     const { calls, dbAction } = makeDb()
     const res = await createLoadInitData(dbAction, tables)(null)
     assert.deepEqual(res.tables, {})
-    assert.equal(res.lastDataUpdateTime, 42)
-    assert.equal(calls.length, 1)
+    assert.equal(calls.length, 0)
   })
 
   test('a failed read rejects so the renderer falls back to per-table reads', async () => {
@@ -196,10 +184,10 @@ describe('createLoadInitData', () => {
       seeded = true
     })(['bookmarks'])
     assert.equal(res.tables.bookmarks.rows.length, 2)
-    assert.equal(calls.length, 3)
+    assert.equal(calls.length, 2)
     assert.deepEqual(
       readyAtRead,
-      [true, true, true],
+      [true, true],
       'every read waits for the seed'
     )
   })
@@ -229,8 +217,8 @@ describe('createLoadInitData', () => {
       bookmarks: [
         { id: 'b', title: 'item-b' },
         { id: 'a', title: 'item-a' }
-      ],
-      lastDataUpdateTime: 42
+      ]
+
     })
   })
 })

@@ -3,7 +3,12 @@ const assert = require('node:assert/strict')
 const Module = require('node:module')
 
 test('a concurrent legacy settings save preserves the migrated AI profile selection', async t => {
-  const legacy = { apiKeyAI: 'old-key', modelAI: 'old-model' }
+  const legacy = {
+    apiKeyAI: 'old-key',
+    modelAI: 'old-model',
+    syncSetting: { autoSync: true, webdavPassword: 'old-settings-password' },
+    dataSyncSelected: 'bookmarks'
+  }
   let stored = { ...legacy }
   const dependencies = {
     './db': {

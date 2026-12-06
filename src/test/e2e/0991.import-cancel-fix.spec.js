@@ -8,7 +8,7 @@
  *
  * This spec drives the real entry point instead:
  *
- *   store.importAll({ fileContent })   sync.js
+ *   store.importAll({ fileContent })   local-backup.js
  *     -> runImportTask({ stopWatchers, steps, onAbort })   common/import-task.js
  *       -> clear (inside steps, watchers stopped)
  *       -> chunked push

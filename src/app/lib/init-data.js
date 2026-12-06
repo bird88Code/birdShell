@@ -2,8 +2,7 @@
  * Batched startup DB read for the renderer.
  *
  * `store.initData` used to issue two runGlobalAsync calls per table (a `find`
- * on the table plus a `findOne` on `data` for the saved `:order`) and one more
- * for `lastDataUpdateTime`. Each one is a full renderer -> main -> renderer
+ * on the table plus its saved order). Each one is a full renderer -> main -> renderer
  * round trip with its own structured clone. This walks the same tables in the
  * main process and sends one payload back.
  *
@@ -51,13 +50,7 @@ function createLoadInitData (dbAction, tables, ensureReady) {
         order: order ? order.value : undefined
       }
     }
-    const last = await dbAction('data', 'findOne', {
-      _id: 'lastDataUpdateTime'
-    })
-    return {
-      tables: result,
-      lastDataUpdateTime: last ? last.value : undefined
-    }
+    return { tables: result }
   }
 }
 

@@ -64,7 +64,7 @@ function localShellEnv (serverEnv) {
   delete env.ELECTERM_SHELL_USE_SYSTEM_CA
   delete env.NODE_OPTIONS
   delete env.ELECTRON_NO_ATTACH_CONSOLE
-  // temp PEM of system CAs for the server process (WebDAV sync, #4347) —
+  // temp PEM of system CAs for the server process —
   // not meant for user shells, and a bad keychain cert makes any Node/bun
   // tool in the terminal print "ignoring extra certs ... load failed"
   delete env.NODE_EXTRA_CA_CERTS

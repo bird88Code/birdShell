@@ -3,7 +3,6 @@ const assert = require('node:assert/strict')
 const { mkdtempSync, readFileSync, rmSync } = require('node:fs')
 const { tmpdir } = require('node:os')
 const { join } = require('node:path')
-const { encrypt, decrypt } = require('../../app/lib/enc')
 
 test('AI configurations stay encrypted across edits and the NeDB to SQLite upgrade', {
   skip: Number(process.versions.node.split('.')[0]) < 22
@@ -17,8 +16,10 @@ test('AI configurations stay encrypted across edits and the NeDB to SQLite upgra
     rmSync(dir, { recursive: true, force: true })
   })
   const cipher = {
-    enc: str => encrypt(str, 'fixture-password'),
-    dec: str => decrypt(str, 'fixture-password')
+    // Standalone Node has no Electron safeStorage. Verify that both adapters
+    // apply the supplied storage protection by using a reversible fixture.
+    enc: str => Buffer.from(str, 'utf8').toString('base64'),
+    dec: str => Buffer.from(str, 'base64').toString('utf8')
   }
   const nedb = require('../../app/lib/nedb').createDb(dir, 'user', cipher)
   const sqlite = require('../../app/lib/sqlite').createDb(dir, 'user', cipher)

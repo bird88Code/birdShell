@@ -60,6 +60,5 @@ export function buildInitData (payload, names) {
     }
     ext[name] = toItems(table.rows, table.order)
   }
-  ext.lastDataUpdateTime = payload.lastDataUpdateTime || 0
   return ext
 }

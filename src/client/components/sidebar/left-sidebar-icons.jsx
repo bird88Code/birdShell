@@ -10,9 +10,7 @@
 import {
   AppstoreOutlined,
   BookOutlined,
-  CloudSyncOutlined,
   PictureOutlined,
-  PieChartFilled,
   PlusCircleOutlined,
   SettingOutlined,
   ThunderboltOutlined
@@ -31,15 +29,12 @@ export default function LeftSidebarIcons (props) {
     handleClickBookmark,
     onNewSsh,
     openSetting,
-    openSettingSync,
     openTerminalThemes,
     openWidgetsModal,
     bookmarksActive,
     themeActive,
     settingActive,
-    syncActive,
     widgetsActive,
-    isSyncingSetting,
     widgetInstancesLength
   } = props
 
@@ -106,31 +101,6 @@ export default function LeftSidebarIcons (props) {
           className='iblock font20 control-icon'
           onClick={openSetting}
         />
-      </SideIcon>
-    ),
-    settingSync: (
-      <SideIcon
-        key='settingSync'
-        title={e('settingSync')}
-        active={syncActive}
-      >
-        <Badge
-          count={isSyncingSetting && <PieChartFilled spin className='font12 color-green' aria-hidden />}
-          className='control-icon'
-          role='button'
-          tabIndex={0}
-          aria-label={e('settingSync')}
-          aria-busy={isSyncingSetting}
-          onClick={openSettingSync}
-          onKeyDown={event => {
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault()
-              openSettingSync()
-            }
-          }}
-        >
-          <CloudSyncOutlined className='iblock font20' />
-        </Badge>
       </SideIcon>
     ),
     widgets: (

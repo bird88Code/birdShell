@@ -122,10 +122,10 @@ async function checkEditors (labels) {
     await form()
     await search.fill('leftSideBarIcons')
     const selectedIcons = panel.locator('[data-setting=leftSideBarIcons] .ant-select-selection-item')
-    await expect(selectedIcons).toHaveCount(7)
+    await expect(selectedIcons).toHaveCount(6)
     await json()
     expect(JSON.parse(await editor.inputValue()).leftSideBarIcons).toEqual([
-      'newBookmark', 'quickConnect', 'bookmarks', 'terminalThemes', 'setting', 'settingSync', 'widgets'
+      'newBookmark', 'quickConnect', 'bookmarks', 'terminalThemes', 'setting', 'widgets'
     ])
     const newBookmark = page.locator('.sidebar-bar').getByTitle(await page.evaluate(() => window.translate('newBookmark')), { exact: true })
     await expect(newBookmark).toHaveCount(1)

@@ -1,6 +1,5 @@
-import { isMacJs, syncDataMaps } from '../../common/constants'
-import { isSettingAvailable, syncDirectionOptions, syncIntervalOptions } from '../../common/setting-options'
-import { pendingTermOfUse } from '../../common/term-of-use'
+import { isMacJs } from '../../common/constants'
+import { isSettingAvailable } from '../../common/setting-options'
 import { bool, string, strings, select, namedOptions, pageSettings, resolveField, validateValue } from '../setting-panel/page-settings'
 import { applySettingsPatch } from '../setting-panel/settings-patch'
 import { isShortcutTaken, shortcutDefinitions, shortcutPlatform } from '../shortcuts/shortcut-utils'
@@ -32,34 +31,10 @@ function shortcutSettings (store) {
   }))
 }
 
-function syncSettings (store, e) {
-  if (pendingTermOfUse('sync')) return {}
-  const settings = {
-    dataSyncSelected: {
-      ...strings,
-      options: Object.keys(syncDataMaps),
-      save: values => store.setConfig({ dataSyncSelected: values.join(',') })
-    },
-    autoSync: bool,
-    autoSyncInterval: { type: 'number', options: syncIntervalOptions(e) },
-    autoSyncDirection: select(syncDirectionOptions(e))
-  }
-  for (const key of ['autoSync', 'autoSyncInterval', 'autoSyncDirection']) {
-    settings[key] = {
-      ...settings[key],
-      async save (value) {
-        await store.updateSyncSetting({ [key]: value })
-        if (store.config.syncSetting[key] !== value) throw new Error('Sync setting was not saved')
-      }
-    }
-  }
-  return settings
-}
-
 // Only explicit settings-page fields are writable. Dynamic choices are resolved
 // for the requested field, so looking up a language never sends bookmarks or fonts.
 function editableSettings () {
-  const { store, translate: e } = window
+  const { store } = window
   const pages = pageSettings()
   delete pages.onStartSessions
   return {
@@ -78,8 +53,7 @@ function editableSettings () {
       save: v => store.applyAIConfig(v)
     },
     aiAutoCompress: { ...bool, save: v => store.setAiAutoCompress(v) },
-    ...shortcutSettings(store),
-    ...syncSettings(store, e)
+    ...shortcutSettings(store)
   }
 }
 

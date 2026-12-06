@@ -236,23 +236,7 @@ export const mobileBreakpoint = 600
 // breakpoint matching the setting panel's `@media (max-width: 800px)` CSS —
 // must be kept in sync with setting-wrap.styl
 export const settingPanelMobileBreakpoint = 800
-export const syncTypes = buildConst([
-  'github',
-  'gitee',
-  'custom',
-  'webdav'
-])
-export const allowedSyncTypes = () => {
-  const available = Object.keys(syncTypes)
-  const configured = window.et.syncTypes
-  const list = Array.isArray(configured) ? configured.filter(type => available.includes(type)) : []
-  return list.length ? list : available
-}
-export const syncTokenCreateUrls = {
-  gitee: 'https://gitee.com/profile/personal_access_tokens',
-  github: 'https://github.com/settings/tokens'
-}
-export const settingSyncId = 'setting-sync'
+export const settingBackupId = 'setting-local-backup'
 export const settingTerminalId = 'setting-terminal'
 export const settingAIId = 'setting-ai'
 export const settingShortcutsId = 'setting-shortcuts'
@@ -264,7 +248,7 @@ export const settingPasswordsId = 'setting-passwords'
 // would also cover user facing seeds (default quick commands, default local
 // terminal bookmarks) that the user must be able to remove.
 export const undeletableIds = new Set([
-  settingSyncId,
+  settingBackupId,
   settingCommonId,
   defaultBookmarkGroupId,
   defaultThemeId,
@@ -332,7 +316,6 @@ export const aiChatModeLsKey = 'ai-chat-mode'
 export const aiAutoCompressLsKey = 'ai-auto-compress'
 export const lastAiChatSessionIdKey = 'last-ai-chat-session-id'
 export const aiTermOfUseConfirmedLsKey = 'ai-term-of-use-confirmed'
-export const syncTermOfUseConfirmedLsKey = 'sync-term-of-use-confirmed'
 export const modals = {
   hide: 0,
   setting: 1
@@ -414,17 +397,6 @@ export const splitConfig = {
     handle: 2
   }
 }
-export const syncDataMaps = {
-  settings: ['config'],
-  bookmarks: ['bookmarks', 'bookmarkGroups'],
-  terminalThemes: ['terminalThemes'],
-  quickCommands: ['quickCommands'],
-  profiles: ['profiles'],
-  aiConfigs: ['aiConfigs'],
-  addressBookmarks: ['addressBookmarks'],
-  workspaces: ['workspaces'],
-  triggers: ['triggers']
-}
 export const terminalTypes = [
   'xterm-256color',
   'xterm-new',
@@ -439,4 +411,3 @@ export const terminalTypes = [
 export const sshConfigLoadKey = 'ssh-config-loaded'
 export const sshConfigKey = 'ignore-ssh-config'
 export const connectionHoppingWarnKey = 'connectionHoppingWarnned'
-export const syncServerDataKey = 'sync-server-data'

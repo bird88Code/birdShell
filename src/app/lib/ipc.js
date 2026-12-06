@@ -98,7 +98,6 @@ let upgradeMod
 const upgrade = () => (upgradeMod || (upgradeMod = require('../upgrade')))
 const { listSerialPorts } = require('./serial-port')
 const initApp = require('./init-app')
-const { encryptAsync, decryptAsync } = require('./enc')
 const { safeEncrypt, safeDecrypt } = require('./safe-storage')
 const { initCommandLine, prepareMcpLaunch, startPendingMcp, relaunch } = require('./command-line')
 const {
@@ -338,8 +337,6 @@ function initIpc () {
     setExitStatus: (status) => {
       globalState.set('exitStatus', status)
     },
-    encryptAsync,
-    decryptAsync,
     safeEncrypt: (str) => safeEncrypt(str),
     safeDecrypt: (str) => safeDecrypt(str),
     dbAction,

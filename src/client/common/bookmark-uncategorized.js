@@ -9,7 +9,7 @@
  * be indistinguishable from the user's own bookmarks.
  *
  * Both the bookmarks-only import (components/tree-list/bookmark-upload.js) and
- * the full data import (store/sync.js importAll) call this, so the two paths
+ * the full data import (store/local-backup.js importAll) call this, so the two paths
  * cannot drift apart.
  */
 

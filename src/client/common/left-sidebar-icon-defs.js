@@ -14,14 +14,13 @@ export const leftSidebarIconOptions = [
   { id: 'bookmarks', text: 'bookmarks' },
   { id: 'terminalThemes', text: 'terminalThemes' },
   { id: 'setting', text: 'setting' },
-  { id: 'settingSync', text: 'settingSync' },
   { id: 'widgets', text: 'widgets' }
 ]
 
 // default ordered list of icon ids — mirrors the order above
 export const defaultLeftSideBarIcons = leftSidebarIconOptions.map(o => o.id)
 
-// valid ids, for sanitizing persisted/synced config
+// valid ids, for sanitizing persisted config
 export const leftSidebarIconIds = new Set(leftSidebarIconOptions.map(o => o.id))
 
 /**

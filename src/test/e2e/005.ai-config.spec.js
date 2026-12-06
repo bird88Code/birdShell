@@ -5,15 +5,13 @@ const delay = require('./common/wait')
 const appOptions = require('./common/app-options')
 const extendClient = require('./common/client-extend')
 const configureMockAI = require('./common/configure-mock-ai')
-const startWebdav = require('./common/test-webdav')
 const e = require('./common/lang')
-const { en_us: english } = require('@electerm/electerm-locales')
 const { spawn } = require('child_process')
 const path = require('path')
 const { mkdtempSync, readdirSync, readFileSync, rmSync } = require('fs')
 const { tmpdir } = require('os')
 
-async function answerTransfer (client, action, buttonKey, beforeAnswer) {
+async function answerBackupExport (client, action, buttonKey, beforeAnswer) {
   const dialog = client.locator('.unencrypted-transfer-confirm')
   await Promise.all([
     client.evaluate(action),
@@ -24,13 +22,6 @@ async function answerTransfer (client, action, buttonKey, beforeAnswer) {
     })()
   ])
   await expect(dialog).toBeHidden()
-}
-
-async function expectUploadWarning (dialog, title, destination) {
-  await expect(dialog.locator('.ant-modal-confirm-title')).toHaveText(title)
-  await expect(dialog).toContainText(english.lang.unencryptedSyncDetails, { ignoreCase: true })
-  await expect(dialog).toContainText(destination)
-  await expect(dialog).not.toContainText(e('exportDataWarn'))
 }
 
 describe('AI Config and Suggestions', function () {
@@ -221,7 +212,6 @@ describe('AI Config and Suggestions', function () {
   it('cancels a plaintext backup or exports and restores complete credentials after confirmation', async function () {
     const expected = await client.evaluate(() => {
       const { store } = window
-      store.setConfig({ syncSetting: { autoSync: true, autoSyncInterval: 15, autoSyncDirection: 'download' } })
       const bookmarks = [{
         id: 'backup-bookmark',
         type: 'ssh',
@@ -245,173 +235,44 @@ describe('AI Config and Suggestions', function () {
       return { bookmarks, profiles, aiConfigs: [work, home], config: { activeAIConfigId: home.id } }
     })
     const startExport = () => window.store.handleExportAllData()
-    const backupFiles = () => readdirSync(dataDir).filter(name => name.endsWith('-electerm-all-data.json'))
+    const backupFiles = () => readdirSync(dataDir).filter(name => name.endsWith('-birdshell-all-data.json'))
 
     // Redirect the native directory picker for both attempts. Cancelling
     // before the picker must leave the directory untouched.
     await electronApp.evaluate(({ dialog }, directory) => {
       dialog.showOpenDialogSync = () => [directory]
     }, dataDir)
-    await answerTransfer(client, startExport, 'cancel')
+    await answerBackupExport(client, startExport, 'cancel')
     expect(backupFiles()).toEqual([])
-    await answerTransfer(client, startExport, 'export', async dialog => {
+    await answerBackupExport(client, startExport, 'export', async dialog => {
       await expect(dialog.locator('.ant-modal-confirm-title')).toHaveText(e('export'))
       await expect(dialog).toContainText(e('exportDataWarn'))
-      await expect(dialog).not.toContainText(e('unencryptedSyncDetails'))
     })
     expect(backupFiles()).toHaveLength(1)
     const filePath = path.join(dataDir, backupFiles()[0])
-    expect(JSON.parse(readFileSync(filePath, 'utf8'))).toMatchObject(expected)
+    const backup = JSON.parse(readFileSync(filePath, 'utf8'))
+    expect(backup).toMatchObject(expected)
+    expect(backup.config).not.toHaveProperty('syncSetting')
 
-    const restore = async filePath => {
+    const restored = await client.evaluate(async backup => {
       const { store } = window
       for (const name of ['bookmarks', 'profiles', 'aiConfigs']) store.setItems(name, [])
-      store.setConfig({ activeAIConfigId: '', syncSetting: { autoSync: false, autoSyncInterval: 0, autoSyncDirection: 'upload' } })
-      await store.importAll({ filePath })
+      store.setConfig({ activeAIConfigId: '' })
+      const legacyBackup = {
+        ...backup,
+        config: { ...backup.config, syncSetting: { autoSync: true }, dataSyncSelected: 'bookmarks' }
+      }
+      await store.importAll({ fileContent: JSON.stringify(legacyBackup) })
       return {
         bookmarks: store.bookmarks,
         profiles: store.profiles,
         aiConfigs: store.aiConfigs,
-        config: { activeAIConfigId: store.activeAIConfig.id, syncSetting: store.config.syncSetting }
+        config: { activeAIConfigId: store.activeAIConfig.id },
+        retiredConfigRestored: 'syncSetting' in store.config || 'dataSyncSelected' in store.config
       }
-    }
-    const enableWarning = client.locator('.unencrypted-transfer-confirm').filter({ hasText: english.lang.unencryptedSyncDetails })
-    const [restored] = await Promise.all([
-      client.evaluate(restore, filePath),
-      enableWarning.getByRole('button', { name: e('cancel'), exact: true }).click()
-    ])
-    await expect(enableWarning).toBeHidden()
+    }, backup)
     expect(restored).toMatchObject(expected)
-    expect(restored.config.syncSetting).toMatchObject({ autoSync: false, autoSyncInterval: 15, autoSyncDirection: 'download' })
-  })
-
-  it('confirms manual plaintext WebDAV writes and restores encrypted uploads', async function () {
-    it.setTimeout(60000)
-    const webdav = await startWebdav()
-    const manual = () => window.store.uploadSetting('webdav')
-    try {
-      const account = await client.evaluate(webdavServerUrl => {
-        const { store } = window
-        const light = store.getTerminalThemes().find(theme => theme.id === 'defaultLight')
-        store.addTheme({ ...light, id: 'sync-dialog-theme', uiThemeConfig: { ...light.uiThemeConfig, main: '#c3c3c3' } })
-        store.setTheme('sync-dialog-theme')
-        store.setConfig({ dataSyncSelected: 'aiConfigs', syncSetting: { webdavServerUrl } })
-        store.setItems('bookmarks', [{ id: 'sync-bookmark', type: 'ssh', title: 'CI', password: 'fixture-password' }])
-        return store.saveAIConfig({
-          ...store.newAIConfig(),
-          nameAI: 'Work',
-          apiKeyAI: 'fixture-api-key',
-          proxyAI: 'socks5://me:fixture-proxy-password@proxy.example.test'
-        })
-      }, webdav.url)
-
-      await answerTransfer(client, manual, 'cancel', async dialog => {
-        // Check the painted surface both at creation and after the app theme
-        // changes while this same confirmation is waiting for an answer.
-        const surface = dialog.locator('.ant-modal-container')
-        await expect(surface).toHaveCSS('background-color', 'rgb(195, 195, 195)')
-        await client.evaluate(() => window.store.setTheme('defaultLight'))
-        await expect(surface).toHaveCSS('background-color', 'rgb(237, 237, 237)')
-      })
-      expect(webdav.requests).toHaveLength(0)
-      await answerTransfer(client, manual, 'upload', dialog =>
-        expectUploadWarning(dialog, e('uploadSettings'), webdav.url)
-      )
-      expect(JSON.parse(webdav.files.get('/electerm/aiConfigs.json'))).toEqual([account])
-      expect(webdav.files.has('/electerm/bookmarks.json')).toBe(false)
-      const requestsAfterUpload = webdav.requests.length
-      await answerTransfer(client, manual, 'cancel')
-      expect(webdav.requests).toHaveLength(requestsAfterUpload)
-      await answerTransfer(client, manual, 'upload', () =>
-        client.evaluate(() => window.store.setConfig({ dataSyncSelected: 'aiConfigs,bookmarks' }))
-      )
-      expect(webdav.requests).toHaveLength(requestsAfterUpload)
-      await client.evaluate(() => {
-        window.store.setConfig({ dataSyncSelected: 'aiConfigs' })
-        window.store.updateSyncSetting({ webdavSyncPassword: 'fixture-sync-password' })
-      })
-      await client.evaluate(manual)
-      const wire = webdav.files.get('/electerm/aiConfigs.json')
-      expect(wire).toMatch(/^"?gcm:/)
-      expect(wire).not.toContain(account.apiKeyAI)
-      expect(wire).not.toContain('fixture-proxy-password')
-      const downloaded = await client.evaluate(async () => {
-        window.store.saveAIConfig({ ...window.store.aiConfigs[0], apiKeyAI: 'stale-local-key' })
-        await window.store.downloadSetting('webdav')
-        return window.store.aiConfigs
-      })
-      expect(downloaded).toEqual([account])
-    } finally {
-      await webdav.close()
-    }
-  })
-
-  it('warns once when enabling automatic sync and uploads in the background across reloads', async function () {
-    it.setTimeout(60000)
-    const webdav = await startWebdav()
-    const autoSync = client.locator('.sync-data-transport').getByRole('switch')
-    const dialog = client.locator('.unencrypted-transfer-confirm')
-    const automatic = () => window.store.uploadSettingAll()
-    const countUploads = () => webdav.requests.filter(req => req.method === 'MKCOL').length
-    try {
-      await client.waitForFunction(() => window.store.autoSyncReady)
-      await client.evaluate(() => {
-        window.store.setConfig({ dataSyncSelected: 'bookmarks' })
-        window.store.openSettingSync()
-      })
-      await autoSync.click()
-      await expect(dialog.locator('.ant-modal-confirm-title')).toHaveText(e('autoSync'))
-      await expect(dialog).toContainText(english.lang.unencryptedSyncDetails, { ignoreCase: true })
-      await expect(autoSync).not.toBeChecked()
-      await dialog.getByRole('button', { name: e('cancel'), exact: true }).click()
-      await expect(dialog).toBeHidden()
-      await expect(autoSync).not.toBeChecked()
-
-      await autoSync.click()
-      await dialog.getByRole('button', { name: e('ok'), exact: true }).click()
-      await expect(autoSync).toBeChecked()
-      await expect(dialog).toBeHidden()
-      await client.evaluate(webdavServerUrl => {
-        window.store.updateSyncSetting({ webdavServerUrl })
-        window.store.setItems('bookmarks', [{ id: 'sync-bookmark', type: 'ssh', title: 'CI', password: 'fixture-password' }])
-      }, webdav.url)
-      // Editing a bookmark triggers the change watcher without a dialog.
-      await expect.poll(() => webdav.files.has('/electerm/bookmarks.json')).toBe(true)
-      expect(JSON.parse(webdav.files.get('/electerm/bookmarks.json'))[0].password).toBe('fixture-password')
-      await client.waitForFunction(() => !window.onSyncAll)
-      await answerTransfer(client, () => window.store.uploadSetting('webdav'), 'cancel')
-      expect(countUploads()).toBe(1)
-
-      await client.evaluate(url => {
-        window.store.updateSyncSetting({ webdavServerUrl: url, autoSyncInterval: 5 })
-        window.store.setConfig({ dataSyncSelected: 'aiConfigs,bookmarks' })
-      }, webdav.url + '/other')
-      await client.evaluate(automatic)
-      expect(webdav.files.has('/other/electerm/aiConfigs.json')).toBe(true)
-      await expect.poll(() => client.evaluate(async () => {
-        const saved = await window.pre.runGlobalAsync('dbAction', 'data', 'findOne', { _id: 'userConfig' })
-        return saved?.syncSetting?.autoSync && saved.syncSetting.autoSyncInterval === 5 &&
-          saved.syncSetting.webdavServerUrl.endsWith('/other')
-      })).toBe(true)
-      const uploadsBeforeReload = countUploads()
-      await client.reload()
-      // The interval scheduler checks for its first upload on a ten-second tick.
-      await expect.poll(countUploads, { timeout: 25000 }).toBeGreaterThan(uploadsBeforeReload)
-      await client.waitForFunction(() => window.store?.autoSyncReady && !window.onSyncAll)
-      await expect(dialog).toBeHidden()
-
-      await client.evaluate(() => window.store.openSettingSync())
-      await expect(autoSync).toBeChecked()
-      await autoSync.click()
-      await expect(autoSync).not.toBeChecked()
-      await client.evaluate(() => window.store.updateSyncSetting({ autoSyncDirection: 'download', webdavSyncPassword: 'fixture-sync-password' }))
-      await autoSync.click()
-      await expect(dialog).toContainText(english.lang.unencryptedSyncDetails, { ignoreCase: true })
-      await dialog.getByRole('button', { name: e('cancel'), exact: true }).click()
-      await expect(autoSync).not.toBeChecked()
-    } finally {
-      await webdav.close()
-    }
+    expect(restored.retiredConfigRestored).toBe(false)
   })
 
   it('imports a credential-free legacy backup without duplicating local accounts', async function () {

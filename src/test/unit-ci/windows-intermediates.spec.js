@@ -8,7 +8,7 @@ const tls = require('node:tls')
 const os = require('node:os')
 const forge = require('node-forge')
 const systemCA = require('../../app/lib/system-ca')
-const sync = require('../../app/server/sync')
+const fetch = require('../../app/server/fetch')
 
 function certificate (name, serial, issuer, server = false) {
   const { pki } = forge
@@ -27,7 +27,7 @@ function certificate (name, serial, issuer, server = false) {
   return { keys, cert, pem: pki.certificateToPem(cert) }
 }
 
-test('concurrent WebDAV requests complete a leaf-only TLS chain with the Windows intermediate', {
+test('concurrent HTTPS fetches complete a leaf-only TLS chain with the Windows intermediate', {
   skip: !tls.setDefaultCACertificates
 }, async t => {
   const root = certificate('Test root', '01')
@@ -42,7 +42,7 @@ test('concurrent WebDAV requests complete a leaf-only TLS chain with the Windows
     cert: leaf.pem
   }, (req, res) => {
     received.push(req.method)
-    res.writeHead(207).end()
+    res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ success: true }))
   })
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
@@ -53,9 +53,9 @@ test('concurrent WebDAV requests complete a leaf-only TLS chain with the Windows
   t.mock.method(os, 'platform', () => 'win32')
   const read = t.mock.method(systemCA, 'readWindowsIntermediates', async () =>
     new Set([intermediate.pem.replace(/-----[^\n]+-----|\s/g, '')]))
-  const probe = () => sync({ s: ({ data }) => assert.deepEqual(data, { success: true, status: 207 }) },
-    { type: 'webdav', func: 'test', args: [], token: url })
+  const probe = () => fetch({ s: ({ data }) => assert.deepEqual(data, { success: true }) },
+    { options: { url } })
   await Promise.all([probe(), probe()])
   assert.equal(read.mock.callCount(), 1)
-  assert.deepEqual(received, ['PROPFIND', 'PROPFIND'])
+  assert.deepEqual(received, ['GET', 'GET'])
 })

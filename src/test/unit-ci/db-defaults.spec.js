@@ -352,7 +352,7 @@ describe('built in seed items stay deletable', () => {
   it('still protects the real built in items', () => {
     assert.match(constantsSrc, /export const undeletableIds = new Set\(\[/)
     for (const id of [
-      'settingSyncId',
+      'settingBackupId',
       'settingCommonId',
       'defaultBookmarkGroupId',
       'defaultThemeId',
@@ -365,7 +365,7 @@ describe('built in seed items stay deletable', () => {
   it('seeded ids never collide with the undeletable ones', () => {
     // 'default' is both the default bookmark group and the default theme id
     const protectedIds = new Set([
-      'setting-sync',
+      'setting-local-backup',
       'setting-common',
       'default',
       'defaultLight'

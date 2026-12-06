@@ -30,6 +30,8 @@ exports.getConfig = async (inited) => {
   delete userConfig.tokenElecterm
   delete userConfig.hashedPassword
   delete userConfig.salt
+  delete userConfig.syncSetting
+  delete userConfig.dataSyncSelected
   migrateRightClickBehavior(userConfig)
   const port = inited
     ? globalState.get('config').port

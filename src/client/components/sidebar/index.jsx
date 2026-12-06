@@ -26,7 +26,6 @@ export default function Sidebar (props) {
     upgradeInfo,
     settingTab,
     settingItem,
-    isSyncingSetting,
     // expandable bookmarks/history panel
     leftSidePanelWidth,
     // far-left icon bar (43px; 0 when hidden)
@@ -110,7 +109,6 @@ export default function Sidebar (props) {
     onNewSsh,
     openSetting,
     openAbout,
-    openSettingSync,
     openTerminalThemes,
     setLeftSidePanelWidth
   } = store
@@ -122,7 +120,6 @@ export default function Sidebar (props) {
   } = upgradeInfo
   const showSetting = showModal === modals.setting
   const settingActive = showSetting && settingTab === settingMap.setting && settingItem.id === 'setting-common'
-  const syncActive = showSetting && settingTab === settingMap.setting && settingItem.id === 'setting-sync'
   const themeActive = showSetting && settingTab === settingMap.terminalThemes
   const bookmarksActive = showSetting && settingTab === settingMap.bookmarks
   const widgetsActive = showSetting && settingTab === settingMap.widgets
@@ -158,15 +155,12 @@ export default function Sidebar (props) {
           handleClickBookmark={handleClickBookmark}
           onNewSsh={onNewSsh}
           openSetting={openSetting}
-          openSettingSync={openSettingSync}
           openTerminalThemes={openTerminalThemes}
           openWidgetsModal={openWidgetsModal}
           bookmarksActive={bookmarksActive}
           themeActive={themeActive}
           settingActive={settingActive}
-          syncActive={syncActive}
           widgetsActive={widgetsActive}
-          isSyncingSetting={isSyncingSetting}
           widgetInstancesLength={widgetInstancesLength}
         />
         <TransferList {...transferProps} />

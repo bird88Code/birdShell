@@ -5,7 +5,6 @@ import {
   settingMap,
   defaultBookmarkGroupId,
   fileOperationsMap,
-  syncTypes,
   infoTabs,
   openedSidebarKey,
   sidebarPinnedKey,
@@ -26,7 +25,6 @@ import {
   qmGroupByLabelKey,
   qmCollapsedLabelsKey,
   resolutionsLsKey,
-  syncServerDataKey,
   splitMap,
   lastAiChatSessionIdKey,
   aiAutoCompressLsKey,
@@ -61,7 +59,6 @@ export default () => {
     configLoaded: false,
     initLoadingData: false,
     loadTime: 0,
-    lastDataUpdateTime: 0,
     tabs: [],
     activeTabId: '',
     history: [],
@@ -152,15 +149,6 @@ export default () => {
     showModal: 0,
     // mobile settings view: 'menu' (left col list, default) or 'content' (right col)
     settingMobileView: 'menu',
-
-    // setting sync related
-    autoSyncReady: false,
-    isSyncingSetting: false,
-    isSyncUpload: false,
-    isSyncDownload: false,
-    syncType: syncTypes.github,
-    // syncServerData: {},
-    syncServerStatus: ls.getItemJSON(syncServerDataKey, {}),
 
     // term search
     termSearchOpen: false,

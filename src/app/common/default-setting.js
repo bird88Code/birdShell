@@ -73,7 +73,6 @@ module.exports = exports.default = {
     'modifyTime'
   ],
   hideIP: false,
-  dataSyncSelected: 'all',
   sessionLogPath: '',
   sshSftpSplitView: false,
   showCmdSuggestions: false,
@@ -93,7 +92,6 @@ module.exports = exports.default = {
     'quickConnect',
     'terminalThemes',
     'setting',
-    'settingSync',
     'widgets'
   ]
 }

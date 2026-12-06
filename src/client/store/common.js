@@ -22,8 +22,7 @@ import {
   aiAutoCompressLsKey,
   mobileBreakpoint,
   splitMap,
-  settingMap,
-  settingSyncId
+  settingMap
 } from '../common/constants'
 import * as ls from '../common/safe-local-storage'
 import { refs, refsStatic } from '../components/common/ref'
@@ -134,11 +133,6 @@ export default Store => {
   }
 
   Store.prototype.setSettingItem = function (v) {
-    if (v && v.id === settingSyncId) {
-      return requireTermOfUse('sync', () => {
-        window.store.settingItem = v
-      })
-    }
     window.store.settingItem = v
   }
 

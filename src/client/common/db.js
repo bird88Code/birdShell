@@ -35,21 +35,7 @@ export const dbNames = [
   'aiChatHistory',
   'autoRunWidgets'
 ]
-export const dbNamesForSync = [
-  ...without(
-    Object.keys(settingMap),
-    settingMap.setting,
-    settingMap.widgets
-  )
-]
-
-export const dbNamesForWatch = [
-  ...dbNamesForSync,
-  'history',
-  'terminalCommandHistory',
-  'aiChatHistory',
-  'autoRunWidgets'
-]
+export const dbNamesForWatch = dbNames
 
 // The main process commits the initial row and its image files together,
 // before the renderer publishes the turn. Count that row in the next diff,
@@ -207,7 +193,6 @@ export async function fetchInitDataAll (names = dbNames) {
   await Promise.all(names.map(async name => {
     ext[name] = await fetchInitData(name)
   }))
-  ext.lastDataUpdateTime = await getData('lastDataUpdateTime') || 0
   return ext
 }
 

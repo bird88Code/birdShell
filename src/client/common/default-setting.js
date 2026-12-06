@@ -79,7 +79,6 @@ export default {
     'modifyTime'
   ],
   hideIP: false,
-  dataSyncSelected: 'all',
   sessionLogPath: '',
   sshSftpSplitView: false,
   showCmdSuggestions: false,
@@ -101,7 +100,6 @@ export default {
     'quickConnect',
     'terminalThemes',
     'setting',
-    'settingSync',
     'widgets'
   ]
 }

@@ -2,23 +2,22 @@ import { auto } from 'manate/react'
 import SettingsPage from './settings-page'
 import SettingAI from './setting-ai'
 import SettingCol from './col'
-import SyncSetting from '../setting-sync/setting-sync'
+import LocalBackup from './local-backup'
 import Shortcuts from '../shortcuts/shortcuts'
 import SettingPasswords from './setting-passwords'
 import {
   CodeOutlined, ControlOutlined, KeyOutlined, RobotOutlined,
-  SwapOutlined, ThunderboltOutlined
+  SaveOutlined, ThunderboltOutlined
 } from '@ant-design/icons'
 import {
   settingMap,
   settingCommonId,
-  settingSyncId,
+  settingBackupId,
   settingTerminalId,
   settingAIId,
   settingShortcutsId,
   settingPasswordsId
 } from '../../common/constants'
-import { pick } from 'lodash-es'
 import { isAIDisabled } from '../../common/ai-feature'
 
 const icons = {
@@ -26,7 +25,7 @@ const icons = {
   [settingTerminalId]: CodeOutlined,
   [settingAIId]: RobotOutlined,
   [settingShortcutsId]: ThunderboltOutlined,
-  [settingSyncId]: SwapOutlined,
+  [settingBackupId]: SaveOutlined,
   [settingPasswordsId]: KeyOutlined
 }
 
@@ -45,16 +44,8 @@ export default auto(function TabSettings (props) {
   let elem = null
 
   const sid = settingItem.id
-  if (sid === settingSyncId) {
-    const syncProps = pick(store, [
-      'config',
-      'isSyncingSetting',
-      'isSyncDownload',
-      'isSyncUpload',
-      'syncType',
-      'syncServerStatus'
-    ])
-    elem = <SyncSetting {...syncProps} />
+  if (sid === settingBackupId) {
+    elem = <LocalBackup />
   } else if (sid === settingAIId && !isAIDisabled()) {
     elem = <SettingAI autoCompress={store.aiAutoCompress} />
   } else if (sid === settingShortcutsId) {

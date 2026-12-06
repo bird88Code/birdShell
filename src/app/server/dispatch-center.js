@@ -6,7 +6,6 @@
 const fs = require('./fs')
 const log = require('../common/log')
 const fetch = require('./fetch')
-const sync = require('./sync')
 const {
   createTerm,
   testTerm,
@@ -42,7 +41,6 @@ function verify (req, documentId) {
 
 const handlers = new Map(Object.entries({
   fetch,
-  sync,
   fs,
   'create-terminal': createTerm,
   'test-terminal': testTerm,

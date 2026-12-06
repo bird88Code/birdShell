@@ -4,15 +4,14 @@
 
 import createTitle from '../common/create-title'
 import { autoRun } from 'manate'
-import { update, remove, insert, chatHistoryBaseline, dbNamesForWatch, dbNamesForSync } from '../common/db'
+import { update, remove, insert, chatHistoryBaseline, dbNamesForWatch } from '../common/db'
 import {
   sftpDefaultSortSettingKey,
   checkedKeysLsKey,
   expandedKeysLsKey,
   resolutionsLsKey,
   startupWorkspaceLsKey,
-  localAddrBookmarkLsKey,
-  syncServerDataKey
+  localAddrBookmarkLsKey
 } from '../common/constants'
 import * as ls from '../common/safe-local-storage'
 import { debounce, isEmpty } from 'lodash-es'
@@ -77,18 +76,6 @@ export default store => {
           n.map(d => [d.id, d])
         )
       }
-      await store.updateLastDataUpdateTime()
-      if (dbNamesForSync.includes(name)) {
-        const syncSetting = store.config.syncSetting || {}
-        const { autoSync, autoSyncInterval, autoSyncDirection } = syncSetting
-        if (autoSync && autoSyncInterval === 0) {
-          if (autoSyncDirection === 'download') {
-            await store.downloadSettingAll()
-          } else {
-            await store.uploadSettingAll()
-          }
-        }
-      }
       return store[name]
     }, schedule)
     // Make the current store contents the watcher's baseline, so a later
@@ -124,11 +111,6 @@ export default store => {
   }, func => debounce(func, 100)).start()
 
   autoRun(() => {
-    store.updateLastDataUpdateTime()
-    return store.config.theme
-  }, func => debounce(func, 100)).start()
-
-  autoRun(() => {
     store.updateTabsStatus()
     return store.transferCount
   }).start()
@@ -151,11 +133,6 @@ export default store => {
   autoRun(() => {
     ls.setItemJSON(checkedKeysLsKey, store.checkedKeys)
     return store.checkedKeys
-  }).start()
-
-  autoRun(() => {
-    ls.setItemJSON(syncServerDataKey, store.syncServerStatus)
-    return store.syncServerStatus
   }).start()
 
   autoRun(() => {

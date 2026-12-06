@@ -1,7 +1,7 @@
 {
   "name": "birdshell",
   "productName": "birdShell",
-  "version": "6.2.8",
+  "version": "6.2.9",
   "description": "birdShell: a Windows SSH/SFTP terminal client.",
   "main": "app.js",
   "scripts": {
@@ -107,7 +107,6 @@
     "basic-ftp": "6.2.6",
     "commander": "12.1.0",
     "diffie-hellman": "^5.0.3",
-    "electerm-sync": "2.1.0",
     "electron-log": "4.3.5",
     "express": "5.2.1",
     "express-ws": "5.0.2",

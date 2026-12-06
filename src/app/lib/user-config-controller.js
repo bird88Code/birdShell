@@ -12,6 +12,8 @@ const legacyAIFields = Object.keys(require('../common/ai-config-defaults.json'))
 const configNoEncryptFields = ['allowMultiInstance']
 
 function cleanMigratedConfig (config) {
+  delete config.syncSetting
+  delete config.dataSyncSelected
   if ('activeAIConfigId' in config) {
     for (const field of legacyAIFields) {
       delete config[field]

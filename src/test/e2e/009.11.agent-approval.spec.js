@@ -511,60 +511,6 @@ test.describe('Agent tool approvals', () => {
     expect(await client.evaluate(() => window.store.config.theme)).not.toBe(id)
   })
 
-  test('limits sync tools to preferences and leaves the destination and credentials together', async () => {
-    await client.evaluate(() => {
-      window.store.setConfig({ syncSetting: { webdavServerUrl: 'https://one.example/dav', webdavUsername: 'alice', webdavPassword: 'local-only-test-secret' } })
-    })
-    await requestTool('list_settings', {})
-    await expectDispatched([])
-    const keys = await client.evaluate(() => JSON.parse(window.store.aiChatHistory.at(-1).toolCalls.at(-1).result))
-    for (const key of ['syncType', 'webdavServerUrl', 'customApiUrl', 'githubGistId', 'webdavSkipVerify', 'agentApprovalMode', 'agentCommandAllowlist']) {
-      expect(keys).not.toContain(key)
-    }
-    await requestTool('update_setting', { key: 'webdavServerUrl', value: 'https://two.example/dav' })
-    await expectDispatched([])
-    expect(await client.evaluate(() => window.store.aiChatHistory.at(-1).toolCalls.at(-1).status)).toBe('error')
-    await requestTool('update_setting', { key: 'autoSyncInterval', value: 5 })
-    await confirm()
-    await expectDispatched([])
-    expect(await client.evaluate(() => window.store.config.syncSetting)).toMatchObject({
-      webdavServerUrl: 'https://one.example/dav',
-      webdavPassword: 'local-only-test-secret',
-      autoSyncInterval: 5
-    })
-    await expect(client.evaluate(() => window.store.updateSyncSetting({ webdavServerUrl: 'https://two.example' }))).rejects.toThrow(/credentials/)
-    await expect(client.evaluate(() => window.store.updateSyncSetting({ webdavServerUrl: 'https://two.example' }, 'https://two.example'))).rejects.toThrow(/credentials/)
-    expect(await client.evaluate(() => window.store.config.syncSetting.webdavServerUrl)).toBe('https://one.example/dav')
-  })
-
-  test('requires fresh WebDAV credentials in the settings form before switching origins', async () => {
-    await client.evaluate(() => {
-      const s = window.store
-      s.setConfig({ syncSetting: { webdavServerUrl: 'https://one.example/dav', webdavUsername: 'alice', webdavPassword: 'old' } })
-      s.testSyncToken = async () => { window.checkedOrigin = s.config.syncSetting.webdavAuthOrigin }
-      s.openSettingSync()
-      s.syncType = 'webdav'
-    })
-    const url = client.locator('#sync-input-webdav-server-url')
-    const username = client.locator('#sync-input-webdav-username')
-    const password = client.locator('#sync-input-webdav-password')
-    const save = client.locator('.sync-btn-save')
-    await url.fill('https://one.example/other')
-    await expect(password).toHaveValue('old')
-    await url.fill('https://two.example/dav')
-    await expect(username).toBeEmpty()
-    await expect(password).toBeEmpty()
-    await save.click()
-    expect(await client.evaluate(() => window.store.config.syncSetting.webdavServerUrl)).toBe('https://one.example/dav')
-    await username.fill('bob')
-    await password.fill('new')
-    await save.click()
-    await client.waitForFunction(() => window.checkedOrigin === 'https://two.example')
-    expect(await client.evaluate(() => window.store.config.syncSetting)).toMatchObject({
-      webdavServerUrl: 'https://two.example/dav', webdavUsername: 'bob', webdavPassword: 'new'
-    })
-  })
-
   test('saves a writable session log directory and integer scrollback', async () => {
     for (const [key, value] of [['sessionLogPath', dataDir], ['scrollback', 1200]]) {
       await requestTool('update_setting', { key, value })
