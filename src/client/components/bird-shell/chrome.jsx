@@ -14,7 +14,7 @@ export function BirdTitleBar ({ store }) {
   const exitLabel = t('退出会话全屏', 'Exit session fullscreen')
   return (
     <header className='bird-title-bar'>
-      <img src={birdLogo} width='36' height='32' alt='' />
+      <img src={birdLogo} height='32' alt='' />
       <span>birdShell</span>
       {store.hasBirdWindowControls && store.fullscreen && (
         <button

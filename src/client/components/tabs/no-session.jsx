@@ -54,7 +54,7 @@ export default function NoSessionPanel ({ height, onNewTab, onNewSsh, batch }) {
         <QuickConnect batch={batch} />
       </div>
       <div className='no-session-logo'>
-        {isBirdShell(window.store) ? <img src={birdLogo} width='106' height='80' alt='birdShell' /> : <LogoElem />}
+        {isBirdShell(window.store) ? <img src={birdLogo} height='80' alt='birdShell' /> : <LogoElem />}
       </div>
       <div className='no-session-history' onClick={handleClick}>
         <HistoryPanel sort />

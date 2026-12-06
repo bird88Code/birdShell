@@ -37,5 +37,10 @@ final result: passed
 - 验证：窗口最大化/还原/最小化、新建连接保存、新建分组、设置抽屉关闭在源码构建和打包 ZIP 中实机通过；相关单元测试 104 项通过（窗口尺寸、标题栏、书签分组、SSH 表单）。
 - 打包脚本先清空输出目录，并在打包后清理 prepare 留下的空 `dist/latest`、`dist/v<version>` 与 `builder-debug.yml`；输出目录只保留 `win-unpacked` 和便携 ZIP。重建时会把 `win-unpacked/birdShell-data` 暂存并在打包后恢复，birdShell 正在运行时构建会直接中止，避免清掉用户连接或留下半删除目录。
 - 应用内可见品牌统一为 birdShell：窗口标题、加载画面与关于页标识、登录/错误/更新窗口、设置与同步文案、AI 提示、导出文件名、仓库链接和作者信息。内部依赖包名、`electerm-widget://`/`electerm://` 协议、数据子目录 `birdShell-data/electerm` 与上游帮助/同步服务 URL 保持不变，避免破坏现有数据、同步和 MCP 工具调用。
+- 小鸟标识改用用户提供的燕子插画：抠成透明底，保留青色翼线，深色界面使用浅蓝/青色版本，加载页、登录页和关于页按背景需要转成白色。标题栏、启动页、关于页、空状态页、终端水印和窗口/任务栏图标均使用这一标识；标题栏和空状态页按原图比例显示，不再拉伸。
 
-本轮修复包 SHA-256 为 `B73A268BB178ED4A472553914998628631EE6F936DF7BC25BECA792984A0937F`。
+![birdShell 启动页](design-demos/birdshell-startup-fixed.png)
+
+![birdShell 空状态页](design-demos/birdshell-empty.png)
+
+本轮修复包 SHA-256 为 `F449E769285CDA5C4E6849AF11F7CC8FB1DF35AB0D4FD3DD4ECA544A91811DE4`。
