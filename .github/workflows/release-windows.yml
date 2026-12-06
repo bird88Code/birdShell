@@ -65,7 +65,7 @@ jobs:
             $archive.Dispose()
           }
           $hash = (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$hash  $($zip.Name)" | Set-Content -LiteralPath dist/birdshell/SHA256SUMS.txt -Encoding ascii
+          "$hash  $($zip.Name)`n" | Set-Content -LiteralPath dist/birdshell/SHA256SUMS.txt -Encoding ascii -NoNewline
       - uses: actions/upload-artifact@v4
         with:
           name: birdshell-windows
