@@ -64,17 +64,15 @@ export default Store => {
       }
     }
     const item = getInitItem([], settingMap.bookmarks)
-    if (store.hasBirdWindowControls) {
-      store.newBookmarkDraft = { item, groupId: store.currentBookmarkGroupId }
-      return
-    }
     store.storeAssign({
       settingTab: settingMap.bookmarks
     })
     store.setSettingItem(item)
     store.openSettingModal()
-    // on mobile, jump straight to the new bookmark form instead of the menu
-    store.settingMobileView = 'content'
+    if (!store.hasBirdWindowControls) {
+      // On mobile, jump straight to the new bookmark form instead of the menu.
+      store.settingMobileView = 'content'
+    }
   }
 
   Store.prototype.onNewSshAI = function () {

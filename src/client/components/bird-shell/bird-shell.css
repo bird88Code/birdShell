@@ -55,6 +55,35 @@
   display: flex;
   background: transparent;
 }
+.bird-title-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  margin-left: auto;
+}
+.bird-title-actions .window-controls {
+  position: static;
+}
+.bird-settings-button {
+  width: 38px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--bird-muted, #b7c5db);
+  font-size: 17px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+.bird-settings-button:hover {
+  border-color: var(--bird-line, #344760);
+  background: var(--bird-raised, #1a2740);
+  color: var(--bird-text, #edf2fc);
+}
 .bird-title-bar .window-control-box, .bird-exit-fullscreen {
   width: 46px;
   height: 100%;
@@ -71,7 +100,7 @@
 .bird-title-bar .window-controls .window-control-maximize:hover,
 .bird-exit-fullscreen:hover { background: #2d4178; color: #fff; cursor: pointer; }
 .bird-title-bar .window-controls .window-control-close:hover { background: #bf2140; color: #fff; }
-.bird-exit-fullscreen { margin-left: auto; margin-right: 122px; }
+.bird-exit-fullscreen { margin-left: 0; margin-right: 0; }
 .bird-caption-enabled .tabs .app-drag { -webkit-app-region: no-drag !important; }
 .bird-create-dialog .ant-modal-mask, .bird-create-dialog .ant-modal-wrap { top: var(--bird-title-height); }
 /* A create dialog, not a settings page: keep it a floating panel with the

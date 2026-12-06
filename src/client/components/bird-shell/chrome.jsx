@@ -16,18 +16,29 @@ export function BirdTitleBar ({ store }) {
     <header className='bird-title-bar'>
       <img src={birdLogo} height='32' alt='' />
       <span>birdShell</span>
-      {store.hasBirdWindowControls && store.fullscreen && (
+      <div className='bird-title-actions'>
+        {store.hasBirdWindowControls && store.fullscreen && (
+          <button
+            type='button'
+            className='bird-exit-fullscreen'
+            title={exitLabel}
+            aria-label={exitLabel}
+            onClick={() => store.toggleSessFullscreen(false)}
+          >
+            <FullscreenExitOutlined />
+          </button>
+        )}
         <button
           type='button'
-          className='bird-exit-fullscreen'
-          title={exitLabel}
-          aria-label={exitLabel}
-          onClick={() => store.toggleSessFullscreen(false)}
+          className='bird-settings-button'
+          title={t('设置', 'Settings')}
+          aria-label={t('设置', 'Settings')}
+          onClick={() => store.openSetting()}
         >
-          <FullscreenExitOutlined />
+          <SettingOutlined />
         </button>
-      )}
-      {store.hasBirdWindowControls && <WindowControl store={store} />}
+        {store.hasBirdWindowControls && <WindowControl store={store} />}
+      </div>
     </header>
   )
 }
