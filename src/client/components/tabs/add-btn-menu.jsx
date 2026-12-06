@@ -5,7 +5,6 @@
 import React, { useCallback, useLayoutEffect, useState } from 'react'
 import { Tabs } from 'antd'
 import {
-  CodeFilled,
   RightSquareFilled,
   RobotOutlined
 } from '@ant-design/icons'
@@ -31,7 +30,7 @@ export default function AddBtnMenu ({
   addPanelWidth,
   setAddPanelWidth
 }) {
-  const { onNewSsh, onNewSshAI } = window.store
+  const { onNewSshAI } = window.store
   const [activeTab, setActiveTab] = useState('bookmarks')
   const [panel] = useState(() => ({ type: 'addTabMenu', id: generate() }))
   useLayoutEffect(() => registerWidgetPanel(panel.id, onClose), [panel, onClose])
@@ -102,12 +101,6 @@ export default function AddBtnMenu ({
         {...dragProps}
       />
       <div className='add-menu-header'>
-        <div
-          className={cls}
-          onClick={onNewSsh}
-        >
-          <CodeFilled /> {e('newBookmark')}
-        </div>
         {addTabBtn}
         {!isAIDisabled() && (
           <div
