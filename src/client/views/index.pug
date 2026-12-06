@@ -61,6 +61,7 @@ html
         img.iblock.logo-filter(src='images/bird-shell-logo.svg', alt='birdShell', height=80)
     script.
       window.et = !{JSON.stringify(_global)}
+      window.et.disableAIFeature = true
     - var url = '/src/client/entry/basic.js'
     - if (isDev)
       //- script(src='/external/react.development.js?' + version)
