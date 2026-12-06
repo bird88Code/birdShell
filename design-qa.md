@@ -37,4 +37,4 @@ final result: passed
 - 验证：窗口最大化/还原/最小化、新建连接保存、新建分组、设置抽屉关闭在源码构建和打包 ZIP 中实机通过；相关单元测试 104 项通过（窗口尺寸、标题栏、书签分组、SSH 表单）。
 - 打包脚本先清空输出目录，并在打包后清理 prepare 留下的空 `dist/latest`、`dist/v<version>` 与 `builder-debug.yml`；输出目录只保留 `win-unpacked` 和便携 ZIP。
 
-本轮修复包 SHA-256 为 `D3E3D9AFC3EDF61103C0EE4EED4CF872E8B06A10FB81CD7C64EA62899E5D8521`。
+本轮修复包 SHA-256 为 `0DE54F719182648EE378862A6CA72D35D2300A0F1B523322FDD444B128D4D844`。
