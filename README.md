@@ -68,10 +68,6 @@ npm run test-unit-ci
 - `src/test`：单元、集成和端到端测试。
 - `design-demos`：界面截图和设计记录。
 
-## 来源与许可证
-
-birdShell 基于 [electerm v6.2.8](https://github.com/electerm/electerm/tree/v6.2.8) 修改，按 MIT 许可证发布。原始版权声明和许可证全文见 [LICENSE](LICENSE)。第三方依赖使用各自的许可证。
-
 ## 反馈
 
 有问题或建议请到 [Issues](https://github.com/bird88Code/birdShell/issues) 提。报问题时带上系统版本、birdShell 版本、复现步骤和相关日志，能省很多来回确认。
