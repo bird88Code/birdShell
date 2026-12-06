@@ -1,6 +1,14 @@
 const { build } = require('electron-builder')
-const { resolve, join } = require('path')
-const { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } = require('fs')
+const { basename, dirname, join, resolve } = require('path')
+const {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  renameSync,
+  rmSync,
+  writeFileSync
+} = require('fs')
 
 const root = resolve(__dirname, '../../..')
 const config = require('../electron-builder.json')
@@ -19,21 +27,43 @@ function cleanPrepareLeftovers () {
   }
 }
 
+// A running birdShell keeps a lock on its exe. Check it before touching the
+// output: partly deleting the folder first would leave a broken install, and
+// moving birdShell-data away from a live app is worse.
+function assertNotRunning (output) {
+  const exe = join(output, 'win-unpacked', 'birdShell.exe')
+  if (!existsSync(exe)) return
+  const probe = exe + '.lock-probe'
+  try {
+    renameSync(exe, probe)
+    renameSync(probe, exe)
+  } catch (error) {
+    throw new Error(
+      `birdShell is still running from ${output}. Close it, then run the build again.\n${error.message}`
+    )
+  }
+}
+
 async function buildPortable () {
   const output = resolve(root, process.env.BIRDSHELL_PORTABLE_OUTPUT || 'dist/birdshell')
+  const dataDir = join(output, 'win-unpacked', 'birdShell-data')
+  // Same volume as output, so the data survives a clean without copying it.
+  const dataStash = join(dirname(output), '.' + basename(output) + '-data-stash')
   const originalSource = readFileSync(installSource)
+  let dataStashed = false
   cleanPrepareLeftovers()
   try {
-    // Never mix a new package with stale unpacked files from an older build.
-    // If birdShell is running from this folder Windows will refuse to remove
-    // the executable; say what to do instead of failing with EBUSY.
-    try {
-      rmSync(output, { recursive: true, force: true })
-    } catch (error) {
-      throw new Error(
-        `Cannot clean ${output}. Close the birdShell running from it, or build to another folder with BIRDSHELL_PORTABLE_OUTPUT.\n${error.message}`
-      )
+    assertNotRunning(output)
+    // The portable app stores connections/settings next to the exe. A rebuild
+    // must not throw them away, so move the data aside while the output is
+    // cleaned and put it back after the new unpacked app exists.
+    if (existsSync(dataDir)) {
+      rmSync(dataStash, { recursive: true, force: true })
+      renameSync(dataDir, dataStash)
+      dataStashed = true
+      console.log('preserving portable user data: ' + dataDir)
     }
+    rmSync(output, { recursive: true, force: true })
     writeFileSync(installSource, portableSource)
     await build({
       projectDir: root,
@@ -61,6 +91,10 @@ async function buildPortable () {
     console.log('portable package ready: ' + join(output, 'birdShell-' + version + '-win-x64-portable.zip'))
   } finally {
     writeFileSync(installSource, originalSource)
+    if (dataStashed) {
+      mkdirSync(dirname(dataDir), { recursive: true })
+      renameSync(dataStash, dataDir)
+    }
   }
 }
 

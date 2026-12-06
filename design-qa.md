@@ -35,6 +35,6 @@ final result: passed
 - 设置抽屉从标题栏下方开始，自己的关闭按钮不再被窗口关闭按钮覆盖；最大化状态下标题栏按钮仍可操作。
 - 其他窗口：更新进度窗口恢复调整大小、最小化、最大化；网页面板弹出的 OAuth 窗口使用原生边框并显式声明三项控制；创建/编辑表单是应用内浮层，不需要窗口按钮。
 - 验证：窗口最大化/还原/最小化、新建连接保存、新建分组、设置抽屉关闭在源码构建和打包 ZIP 中实机通过；相关单元测试 104 项通过（窗口尺寸、标题栏、书签分组、SSH 表单）。
-- 打包脚本先清空输出目录，并在打包后清理 prepare 留下的空 `dist/latest`、`dist/v<version>` 与 `builder-debug.yml`；输出目录只保留 `win-unpacked` 和便携 ZIP。
+- 打包脚本先清空输出目录，并在打包后清理 prepare 留下的空 `dist/latest`、`dist/v<version>` 与 `builder-debug.yml`；输出目录只保留 `win-unpacked` 和便携 ZIP。重建时会把 `win-unpacked/birdShell-data` 暂存并在打包后恢复，birdShell 正在运行时构建会直接中止，避免清掉用户连接或留下半删除目录。
 
 本轮修复包 SHA-256 为 `0DE54F719182648EE378862A6CA72D35D2300A0F1B523322FDD444B128D4D844`。
