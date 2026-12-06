@@ -11,7 +11,7 @@ import {
 import BookmarksList from '../sidebar/bookmark-select'
 import History from '../sidebar/history'
 import DragHandle from '../common/drag-handle'
-import QuickConnect from './quick-connect'
+import { birdText } from '../bird-shell/design'
 import { isAIDisabled } from '../../common/ai-feature'
 import generate from '../../common/uid'
 import { registerWidgetPanel } from '../../common/widget-tab-events'
@@ -25,8 +25,6 @@ export default function AddBtnMenu ({
   menuLeft,
   onMenuScroll,
   onClose,
-  onTabAdd,
-  batch,
   addPanelWidth,
   setAddPanelWidth
 }) {
@@ -35,16 +33,17 @@ export default function AddBtnMenu ({
   const [panel] = useState(() => ({ type: 'addTabMenu', id: generate() }))
   useLayoutEffect(() => registerWidgetPanel(panel.id, onClose), [panel, onClose])
   const cls = 'pd2x pd1y context-item pointer'
-  const addTabBtn = window.store.hasNodePty
-    ? (
-      <div
-        className={cls}
-        onClick={onTabAdd}
-      >
-        <RightSquareFilled /> {e('newTab')}
-      </div>
-      )
-    : null
+  const newConnectionBtn = (
+    <div
+      className={cls}
+      onClick={() => {
+        onClose()
+        window.store.onNewSsh()
+      }}
+    >
+      <RightSquareFilled /> {birdText('新建连接', 'New connection')}
+    </div>
+  )
 
   const onDragEnd = useCallback((nw) => {
     if (setAddPanelWidth) {
@@ -101,7 +100,7 @@ export default function AddBtnMenu ({
         {...dragProps}
       />
       <div className='add-menu-header'>
-        {addTabBtn}
+        {newConnectionBtn}
         {!isAIDisabled() && (
           <div
             className={cls}
@@ -110,7 +109,6 @@ export default function AddBtnMenu ({
             <RobotOutlined /> {e('createBookmarkByAI')}
           </div>
         )}
-        <QuickConnect batch={batch} inputOnly />
         <Tabs
           activeKey={activeTab}
           onChange={setActiveTab}

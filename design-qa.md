@@ -41,6 +41,7 @@ final result: passed
 - 「加号」新建菜单移除“新书签”入口，首个操作为“新建连接”；中文界面的“书签”统一显示为“连接”（含菜单 tab、设置页和工具栏），不再混用书签/连接两种叫法。
 - 所有带 AI 的入口统一隐藏：加号菜单 AI 创建、底部 AI 面板、设置里的 AI tab/模型配置、终端 AI 解释与建议、连接表单 AI、主题/快速命令 AI 生成、系统菜单 AI 项。通过 `window.et.disableAIFeature` 全局关闭，非 AI 功能不受影响。
 - 选中连接分组后，从顶部连接面板的 `＋`、右键空白区域、左侧 `＋`、工具栏、系统菜单或快捷键打开“新建连接”，弹窗的分组都默认选中该分组，并且可以继续修改；顶部 `＋` 不再把分组强制重置回 default。
+- 标签栏 `＋` 菜单的“新建连接”改为直接打开新建连接弹窗，不再新建空标签；同时移除它下面的快速连接输入框，菜单只保留新建入口和“连接 / 访问历史”列表。
 
 ![birdShell 启动页](design-demos/birdshell-startup-fixed.png)
 
@@ -48,4 +49,4 @@ final result: passed
 
 ![birdShell 加号菜单](design-demos/birdshell-add-menu.png)
 
-本轮修复包 SHA-256 为 `B478CC161DE41630CECD237477BE128380B8194485791F0F848845A2C4BB8E72`。
+本轮修复包 SHA-256 为 `D9A4A5C6D0B3AB179DB893DD4BAA0A65D57A364FCCB803C1A87845C26CA0D137`。
