@@ -2,7 +2,7 @@ import { lazy, Suspense, useState } from 'react'
 import { Form, Input, Modal } from 'antd'
 import { auto } from 'manate/react'
 import AppearancePicker from '../common/appearance-picker'
-import { maxBookmarkGroupTitleLength, modals, newBookmarkIdPrefix, settingMap } from '../../common/constants'
+import { maxBookmarkGroupTitleLength, modals, newBookmarkIdPrefix, rootBookmarkGroupId, settingMap } from '../../common/constants'
 import { getRandomDefaultColor } from '../../common/rand-hex-color'
 import uid from '../../common/uid'
 import { birdText as t } from './design'
@@ -10,6 +10,7 @@ import { birdText as t } from './design'
 const BookmarkForm = lazy(() => import('../bookmark-form'))
 
 function NewConnectionDialog ({ store, draft }) {
+  const groupId = draft.groupId || store.currentBookmarkGroupId || rootBookmarkGroupId
   const close = (openedSession = false) => {
     store.newBookmarkDraft = null
     if (openedSession && store.showModal === modals.setting) store.hideSettingModal()
@@ -34,7 +35,7 @@ function NewConnectionDialog ({ store, draft }) {
           store={store}
           formData={draft.item}
           type={settingMap.bookmarks}
-          currentBookmarkGroupId={draft.groupId}
+          currentBookmarkGroupId={groupId}
           bookmarkGroups={store.bookmarkGroups}
           bookmarks={store.bookmarks}
           config={store.config}

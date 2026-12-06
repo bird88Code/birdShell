@@ -39,11 +39,15 @@ export const BirdConnections = auto(function BirdConnections ({ store, width, on
     { key: 'new-connection', label: t('新建连接', 'New connection'), icon: <PlusOutlined /> },
     { key: 'new-group', label: t('新建分组', 'New group'), icon: <FolderAddOutlined /> }
   ]
-  const create = (key, groupId = rootBookmarkGroupId) => {
+  const create = (key, groupId) => {
     if (key === 'new-connection') {
-      store.onNewSsh(groupId)
+      const targetGroupId = typeof groupId === 'string'
+        ? groupId
+        : (store.currentBookmarkGroupId || rootBookmarkGroupId)
+      store.onNewSsh(targetGroupId)
     } else {
-      treeRef.current?.beginCreateBookmarkGroup(groupId === rootBookmarkGroupId ? '' : groupId)
+      const parentId = typeof groupId === 'string' ? groupId : rootBookmarkGroupId
+      treeRef.current?.beginCreateBookmarkGroup(parentId === rootBookmarkGroupId ? '' : parentId)
     }
   }
   const openContextMenu = event => {
@@ -51,7 +55,7 @@ export const BirdConnections = auto(function BirdConnections ({ store, width, on
     event.preventDefault()
     const row = event.target.closest('[data-create-group-id]')
     setContext({
-      groupId: row?.dataset.createGroupId || rootBookmarkGroupId,
+      groupId: row?.dataset.createGroupId || store.currentBookmarkGroupId || rootBookmarkGroupId,
       x: event.clientX,
       y: event.clientY
     })
