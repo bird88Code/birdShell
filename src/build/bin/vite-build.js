@@ -4,4 +4,4 @@ const { resolve } = require('path')
 const p = resolve(__dirname, '../vite')
 cd(p)
 
-exec('npm run build')
+process.exitCode = exec('npm run build').code
