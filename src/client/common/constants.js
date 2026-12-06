@@ -21,6 +21,7 @@ export const logoPath2 = logoPath2Ref.replace(/^\//, '') + '?ver=' + packInfo.ve
 export const logoPath3 = logoPath3Ref.replace(/^\//, '') + '?ver=' + packInfo.version
 export const maxEditFileSize = 1024 * 3000
 export const defaultBookmarkGroupId = 'default'
+export const rootBookmarkGroupId = '__birdshell_root_bookmarks__'
 export const newBookmarkIdPrefix = 'new-bookmark'
 export const unexpectedPacketErrorDesc = 'Unexpected packet'
 export const noTerminalBgValue = '[🚫]'

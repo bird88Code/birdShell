@@ -148,6 +148,10 @@ function setupWebview (viewWebContents, mainWindow) {
     return {
       action: 'allow',
       overrideBrowserWindowOptions: {
+        frame: true,
+        resizable: true,
+        minimizable: true,
+        maximizable: true,
         webPreferences: {
           nodeIntegration: false,
           contextIsolation: true,

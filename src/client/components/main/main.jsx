@@ -1,6 +1,7 @@
 import { auto } from 'manate/react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { BirdTitleBar, BirdConnections } from '../bird-shell/chrome'
+import BirdCreateDialogs from '../bird-shell/create-dialogs'
 import BirdMonitor from '../bird-shell/monitor'
 import { birdTitleHeight, birdTabsHeight, getBirdColumns, isBirdShell, birdText } from '../bird-shell/design'
 import { birdCanDockMonitor, birdMonitorOverlayWidth } from '../bird-shell/menu'
@@ -193,6 +194,7 @@ export default auto(function Index (props) {
   } = store
   const upgradeInfo = deepCopy(store.upgradeInfo)
   const bird = isBirdShell(store)
+  const birdCaption = store.hasBirdWindowControls
   const birdColumns = bird ? getBirdColumns(birdViewportWidth, birdMonitorOpen && !store.rightPanelVisible) : null
   const canDockBirdMonitor = birdCanDockMonitor(birdViewportWidth)
   const focusBirdWorkspace = () => refs.get('term-' + store.activeTabId)?.term?.focus()
@@ -218,6 +220,7 @@ export default auto(function Index (props) {
   const cls = classnames({
     loaded: configLoaded,
     'bird-shell': bird,
+    'bird-caption-enabled': birdCaption,
     'not-webapp': !window.et.isWebApp,
     // the frame is the system one (macOS traffic lights, Linux/Windows title
     // bar). Also true in Windows WCO mode, where the caption buttons are drawn
@@ -253,6 +256,7 @@ export default auto(function Index (props) {
     style: {
       '--tabs-height': (bird ? birdTabsHeight : store.tabsHeight) + 'px',
       '--bird-title-height': birdTitleHeight + 'px',
+      '--session-fullscreen-top': birdCaption ? birdTitleHeight + 'px' : '0px',
       '--left-side-bar-width': store.leftSideBarWidth + 'px',
       '--footer-stack-height': `${footerHeight + (remoteMonitorBarVisible ? remoteMonitorBarHeight : 0)}px`
     }
@@ -414,11 +418,13 @@ export default auto(function Index (props) {
         <FileInfoModal />
         <FileCompareModal />
         <SettingModal store={store} />
+        {birdCaption && <BirdCreateDialogs store={store} />}
         <MoveItemModal store={store} />
         <div
           id='outside-context'
         >
-          {bird ? <BirdTitleBar /> : <Sidebar {...sidebarProps} />}
+          {(bird || birdCaption) && <BirdTitleBar store={store} />}
+          {!bird && <Sidebar {...sidebarProps} />}
           {bird && !fullscreen && <BirdConnections store={store} width={birdColumns.left} onMonitor={toggleBirdMonitor} />}
           <Layout store={store} birdColumns={birdColumns} onBirdMonitor={toggleBirdMonitor} />
           {bird && birdColumns.right > 0 && !fullscreen && <BirdMonitor store={store} width={birdColumns.right} />}

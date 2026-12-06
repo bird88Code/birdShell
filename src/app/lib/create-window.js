@@ -46,20 +46,20 @@ exports.createWindow = async function (userConfig) {
   globalState.set('closeAction', 'closeApp')
   const { maximized, ...bounds } = await getWindowSize()
   const { useSystemTitleBar = defaults.useSystemTitleBar } = userConfig
-  // Windows always keeps the native frame (window controls overlay, see
-  // title-bar.js), so the renderer must treat the frame as the system one there
-  // regardless of the setting; useSystemTitleBar only decides the macOS/Linux
-  // chrome.
-  globalState.set('systemTitleBar', isWin || !!useSystemTitleBar)
+  const appCaption = isWin && packInfo.name === 'birdshell'
+  globalState.set('systemTitleBar', isWin ? !appCaption : !!useSystemTitleBar)
   const win = new BrowserWindow({
     ...bounds,
     fullscreenable: true,
+    minimizable: true,
+    maximizable: true,
+    resizable: true,
     minWidth: minWindowWidth,
     minHeight: minWindowHeight,
     title: packInfo.productName || packInfo.name,
     backgroundColor: windowBackground,
     // frame / transparent / titleBarStyle / titleBarOverlay, per platform
-    ...getTitleBarOptions(useSystemTitleBar, isWin),
+    ...getTitleBarOptions(useSystemTitleBar, isWin, appCaption),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
@@ -78,6 +78,10 @@ exports.createWindow = async function (userConfig) {
   if (isWin) {
     if (maximized) win.maximize()
     trackWindowsWindowState(win, screen)
+  }
+  if (appCaption) {
+    const updateCaption = () => safeSend(win, 'window-maximized', win.isMaximized())
+    for (const event of ['maximize', 'unmaximize', 'restore']) win.on(event, updateCaption)
   }
   // hides the traffic lights
   if (isMac) {

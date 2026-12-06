@@ -40,6 +40,7 @@ function TreeListRow (props) {
     isHidden
   } = props
   const { item, isGroup, parentId, depth } = row
+  const createGroupId = isGroup ? item.id : parentId.split('#').at(-1)
   const groupHasChildren = Boolean(
     item?.bookmarkIds?.length ||
     item?.bookmarkGroupIds?.length
@@ -88,6 +89,7 @@ function TreeListRow (props) {
     return (
       <div
         className={`tree-list-row${isHidden ? ' is-hidden' : ''}`}
+        data-create-group-id={createGroupId}
         style={{ paddingLeft: treeIndentPx(depth) }}
       >
         <TreeListItem {...itemProps} />
@@ -112,6 +114,7 @@ function TreeListRow (props) {
   return (
     <div
       className={`tree-list-row${isHidden ? ' is-hidden' : ''}`}
+      data-create-group-id={createGroupId}
       style={{ paddingLeft: groupPadding }}
     >
       <div className='tree-list-row-group'>

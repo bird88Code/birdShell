@@ -7,6 +7,7 @@ import { isString } from 'lodash-es'
 import getInitItem from '../common/init-setting-item'
 import {
   settingMap,
+  rootBookmarkGroupId,
   maxZoom,
   minZoom
 } from '../common/constants'
@@ -53,12 +54,24 @@ export default Store => {
     }
   }
 
-  Store.prototype.onNewSsh = function () {
+  Store.prototype.onNewSsh = function (groupId) {
     const { store } = window
+    if (typeof groupId === 'string') {
+      const group = store.bookmarkGroups.find(group => group.id === groupId)
+      store.currentBookmarkGroupId = group?.id ?? rootBookmarkGroupId
+      if (group && group.id !== rootBookmarkGroupId && !store.expandedKeys.includes(group.id)) {
+        store.expandedKeys.push(group.id)
+      }
+    }
+    const item = getInitItem([], settingMap.bookmarks)
+    if (store.hasBirdWindowControls) {
+      store.newBookmarkDraft = { item, groupId: store.currentBookmarkGroupId }
+      return
+    }
     store.storeAssign({
       settingTab: settingMap.bookmarks
     })
-    store.setSettingItem(getInitItem([], settingMap.bookmarks))
+    store.setSettingItem(item)
     store.openSettingModal()
     // on mobile, jump straight to the new bookmark form instead of the menu
     store.settingMobileView = 'content'

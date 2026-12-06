@@ -10,6 +10,16 @@ const platforms = [true, false]
 const modes = [true, false]
 
 describe('title bar window options', () => {
+  test('birdShell retains the Windows resize frame without duplicate caption buttons', () => {
+    for (const useSystemTitleBar of modes) {
+      assert.deepEqual(getTitleBarOptions(useSystemTitleBar, true, true), {
+        frame: true,
+        transparent: false,
+        titleBarStyle: 'hidden'
+      })
+    }
+  })
+
   test('Windows always: native frame + window controls overlay', () => {
     // useSystemTitleBar is ignored on Windows: the frameless/transparent
     // alternative loses the resize border, shadow and Aero Snap

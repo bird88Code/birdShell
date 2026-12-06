@@ -4,6 +4,7 @@ import BookmarkForm from '../bookmark-form'
 import TreeList from './bookmark-tree-list'
 import { birdText as t } from '../bird-shell/design'
 import {
+  newBookmarkIdPrefix,
   settingMap
 } from '../../common/constants'
 
@@ -21,7 +22,8 @@ export default function TabBookmarks (props) {
   } = props
   const { bookmarks = [], store } = formProps
   const handleCreate = store.onNewSsh
-  const empty = !store.initLoadingData && !bookmarks.length
+  const editingNew = settingItem.id?.startsWith(newBookmarkIdPrefix)
+  const empty = !store.initLoadingData && !bookmarks.length && !editingNew
   return (
     <div
       className='setting-tabs-bookmarks'

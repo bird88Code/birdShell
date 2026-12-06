@@ -4,6 +4,7 @@
 
 import {
   defaultBookmarkGroupId,
+  rootBookmarkGroupId,
   settingMap
 } from '../common/constants'
 import { findBookmarkGroupParent } from '../common/bookmark-group-tree.js'
@@ -18,9 +19,39 @@ export default Store => {
     return window.store.setItems('bookmarkGroups', items)
   }
 
-  Store.prototype.addBookmarkGroup = async function (group) {
-    window.store.addItem(group, settingMap.bookmarkGroups)
-  }
+  Store.prototype.addBookmarkGroup = action(function (group, parentId) {
+    const { store } = window
+    const parent = parentId && store.bookmarkGroups.find(item => item.id === parentId)
+    if (parentId && !parent) return
+    store.addItem(group, settingMap.bookmarkGroups)
+    if (parent) {
+      parent.bookmarkGroupIds = [...(parent.bookmarkGroupIds || []), group.id]
+    }
+  })
+
+  Store.prototype.setBookmarkGroup = action(function (bookmarkId, groupId) {
+    const { bookmarkGroups } = window.store
+    let target = bookmarkGroups.find(group => group.id === groupId)
+    // Keep top-level connections in the same storage and sync model as grouped ones.
+    if (!target && groupId === rootBookmarkGroupId) {
+      bookmarkGroups.push({
+        id: rootBookmarkGroupId,
+        title: window.translate('ROOT'),
+        bookmarkIds: [],
+        bookmarkGroupIds: []
+      })
+      target = bookmarkGroups.at(-1)
+    }
+    target ??= bookmarkGroups.find(group => group.id === defaultBookmarkGroupId)
+    if (!target) return
+    const ids = target.bookmarkIds || []
+    target.bookmarkIds = [...new Set(ids.includes(bookmarkId) ? ids : [bookmarkId, ...ids])]
+    for (const group of bookmarkGroups) {
+      if (group.id !== target.id && group.bookmarkIds?.includes(bookmarkId)) {
+        group.bookmarkIds = group.bookmarkIds.filter(id => id !== bookmarkId)
+      }
+    }
+  })
 
   Store.prototype.editBookmarkGroup = function (id, updates) {
     window.store.editItem(id, updates, settingMap.bookmarkGroups)
@@ -47,7 +78,7 @@ export default Store => {
     const { store } = window
 
     // Cannot delete default group
-    if (id === defaultBookmarkGroupId) {
+    if (id === defaultBookmarkGroupId || id === rootBookmarkGroupId) {
       return
     }
 

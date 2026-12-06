@@ -137,8 +137,7 @@ class Store {
 
   // Title bar the window really has. config.useSystemTitleBar only takes effect
   // after a restart, so the UI follows the window frame, not the setting.
-  // Windows always has the system frame (see app/lib/title-bar.js), so this is
-  // always true there; the setting only decides the macOS/Linux chrome.
+  // birdShell draws its own caption on Windows while retaining the resize frame.
   get isSystemTitleBar () {
     const { store } = window
     if (window.et.isWebApp) {
@@ -150,9 +149,11 @@ class Store {
     return store._isSystemTitleBar
   }
 
-  // Windows: the native caption buttons are drawn over the tab bar (window
-  // controls overlay), so there is no separate title strip and the tab bar is
-  // the drag area. Always on for the desktop app.
+  get hasBirdWindowControls () {
+    return isWin && !window.et.isWebApp && !this.isSystemTitleBar
+  }
+
+  // Native overlay for Windows builds that use the system caption buttons.
   get isWindowControlsOverlay () {
     return isWin && !window.et.isWebApp && this.isSystemTitleBar
   }

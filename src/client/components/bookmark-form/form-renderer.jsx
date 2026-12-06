@@ -7,12 +7,10 @@ import { Form, Tabs } from 'antd'
 import message from '../common/message'
 import { renderFormItem } from './common/fields'
 import SubmitButtons from './common/submit-buttons'
-import { uniq } from 'lodash-es'
 import {
   authTypeMap,
   settingMap,
-  newBookmarkIdPrefix,
-  defaultBookmarkGroupId
+  newBookmarkIdPrefix
 } from '../../common/constants'
 import copy from 'json-deep-copy'
 import generate from '../../common/uid'
@@ -22,7 +20,6 @@ import testCon from '../../common/test-connection'
 import getProxy from '../../common/get-proxy'
 import newTerm from '../../common/new-terminal'
 import { isValidIP } from '../../common/is-ip'
-import { action as manateAction } from 'manate'
 
 export default function FormRenderer ({ config, props, onForm }) {
   const initialValues = config.initValues(props)
@@ -55,39 +52,9 @@ export default function FormRenderer ({ config, props, onForm }) {
     config.key
   ])
 
-  const updateBookmarkGroups = manateAction((bookmark, categoryId) => {
-    const {
-      bookmarkGroups
-    } = window.store
-    let index = bookmarkGroups.findIndex(
-      bg => bg.id === categoryId
-    )
-    if (index < 0) {
-      index = bookmarkGroups.findIndex(
-        bg => bg.id === defaultBookmarkGroupId
-      )
-    }
-    const bid = bookmark.id
-    const bg = bookmarkGroups[index]
-    if (!bg.bookmarkIds.includes(bid)) {
-      bg.bookmarkIds.unshift(bid)
-    }
-    bg.bookmarkIds = uniq(bg.bookmarkIds)
-    bookmarkGroups.forEach((bg, i) => {
-      if (i === index) {
-        return bg
-      }
-      bg.bookmarkIds = bg.bookmarkIds.filter(
-        g => g !== bid
-      )
-      return bg
-    })
-    message.success('OK', 3)
-  })
-
   const setNewItem = (settingItem = getInitItem([], settingMap.bookmarks)) => {
-    const { store } = props
-    store.setSettingItem(settingItem)
+    const { store, onItemChange = store.setSettingItem } = props
+    onItemChange(settingItem)
   }
 
   const submit = (evt, item, type = props.type) => {
@@ -98,7 +65,7 @@ export default function FormRenderer ({ config, props, onForm }) {
     if (obj.connectionHoppings?.length) {
       obj.hasHopping = true
     }
-    const { addItem, editItem } = props.store
+    const { addItem, editItem, setBookmarkGroup } = props.store
     const categoryId = obj.category
     delete obj.category
     if (!obj.id.startsWith(newBookmarkIdPrefix)) {
@@ -107,10 +74,7 @@ export default function FormRenderer ({ config, props, onForm }) {
       runIdle(() => {
         editItem(obj.id, tar, settingMap.bookmarks)
       })
-      updateBookmarkGroups(
-        obj,
-        categoryId
-      )
+      setBookmarkGroup(obj.id, categoryId)
       if (evt === 'saveAndCreateNew') {
         setNewItem()
       }
@@ -119,15 +83,13 @@ export default function FormRenderer ({ config, props, onForm }) {
       runIdle(() => {
         addItem(obj, settingMap.bookmarks)
       })
-      updateBookmarkGroups(
-        obj,
-        categoryId
-      )
+      setBookmarkGroup(obj.id, categoryId)
       setNewItem(evt === 'saveAndCreateNew'
         ? getInitItem([], settingMap.bookmarks)
         : obj
       )
     }
+    message.success('OK', 3)
   }
 
   const test = async (update) => {
@@ -196,7 +158,7 @@ export default function FormRenderer ({ config, props, onForm }) {
         batch: window.openTabBatch ?? window.store.currentLayoutBatch
       })
       delete window.openTabBatch
-      props.hide()
+      props.hide(true)
     }
   }
 
@@ -222,17 +184,22 @@ export default function FormRenderer ({ config, props, onForm }) {
   }
 
   const handleFinish = (res) => {
-    if (action.current === 'save') {
+    const intent = action.current
+    action.current = 'submit'
+    if (intent === 'save') {
       handleSubmit('save', res, false)
-    } else if (action.current === 'saveAndCreateNew') {
+    } else if (intent === 'saveAndCreateNew') {
       handleSubmit('saveAndCreateNew', res, false)
-    } else if (action.current === 'connect') {
+    } else if (intent === 'connect') {
       handleSubmit('connect', res, false)
-    } else if (action.current === 'testConnection') {
+    } else if (intent === 'testConnection') {
       handleSubmit('test', res, true)
     } else {
       handleSubmit('submit', res, false)
     }
+  }
+
+  const handleFinishFailed = () => {
     action.current = 'submit'
   }
 
@@ -297,7 +264,6 @@ export default function FormRenderer ({ config, props, onForm }) {
     form,
     authType,
     ips,
-    testing,
     loaddingSerials: props.loaddingSerials || false,
     trim,
     onSelectProxy,
@@ -337,6 +303,8 @@ export default function FormRenderer ({ config, props, onForm }) {
     <Form
       form={form}
       onFinish={handleFinish}
+      onFinishFailed={handleFinishFailed}
+      scrollToFirstError={{ focus: true }}
       initialValues={initialValues}
       name={formName}
     >
@@ -346,6 +314,7 @@ export default function FormRenderer ({ config, props, onForm }) {
         onSaveAndCreateNew={saveAndCreateNew}
         onConnect={connect}
         onTestConnection={testConnection}
+        testing={testing}
       />
     </Form>
   )

@@ -6,10 +6,23 @@ import { useEffect } from 'react'
 import { TreeSelect, Form } from 'antd'
 import formatBookmarkGroups from './bookmark-group-tree-format'
 import { formItemLayout as defaultFormItemLayout } from '../../../common/form-layout'
-import { newBookmarkIdPrefix } from '../../../common/constants'
-import { birdText } from '../../bird-shell/design'
+import { newBookmarkIdPrefix, rootBookmarkGroupId } from '../../../common/constants'
+import { birdText, isBirdShell } from '../../bird-shell/design'
 
 const FormItem = Form.Item
+
+export function bookmarkCategoryOptions (bookmarkGroups) {
+  const groups = bookmarkGroups.filter(group => group.id !== rootBookmarkGroupId)
+  const tree = formatBookmarkGroups(groups)
+  if (window.store.hasBirdWindowControls || isBirdShell(window.store) || groups.length !== bookmarkGroups.length) {
+    tree.unshift({
+      key: rootBookmarkGroupId,
+      value: rootBookmarkGroupId,
+      title: birdText('顶层', 'Top level')
+    })
+  }
+  return tree
+}
 
 export default function BookmarkCategorySelect ({
   bookmarkGroups = [],
@@ -19,7 +32,7 @@ export default function BookmarkCategorySelect ({
   onChange,
   formData = {} // Add formData prop to access bookmark ID
 }) {
-  const tree = formatBookmarkGroups(bookmarkGroups)
+  const tree = bookmarkCategoryOptions(bookmarkGroups)
 
   // Watch for category field changes using Form.useWatch
   const categoryId = Form.useWatch(name, form)

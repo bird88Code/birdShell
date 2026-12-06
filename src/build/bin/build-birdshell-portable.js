@@ -30,7 +30,7 @@ async function buildPortable () {
           executableName: 'birdShell',
           icon: 'src/app/assets/bird-shell.ico'
         },
-        directories: { ...config.directories, output: 'dist/birdshell' }
+        directories: { ...config.directories, output: process.env.BIRDSHELL_PORTABLE_OUTPUT || 'dist/birdshell' }
       }
     })
   } finally {

@@ -150,6 +150,7 @@ export default class BookmarkIndex2 extends PureComponent {
     return (
       <AIBookmarkForm
         onCancel={this.handleCancelAiMode}
+        defaultCategory={this.props.currentBookmarkGroupId}
       />
     )
   }
@@ -167,6 +168,14 @@ export default class BookmarkIndex2 extends PureComponent {
   }
 
   renderHead (formData, isNew) {
+    if (this.props.inCreateDialog) {
+      return (
+        <div className='bookmark-form-head-actions'>
+          {this.renderAIButton(isNew)}
+          {this.renderCopy()}
+        </div>
+      )
+    }
     return (
       <header className='bookmark-form-head'>
         <span className='bookmark-form-badge' aria-hidden='true'>

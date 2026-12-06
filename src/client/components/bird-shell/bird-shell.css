@@ -38,14 +38,55 @@
   align-items: center;
   gap: 12px;
   padding: 0 16px;
-  background: var(--bird-title);
-  border-bottom: 1px solid var(--bird-line);
+  background: var(--bird-title, #131e3c);
+  border-bottom: 1px solid var(--bird-line, #344760);
   color: white;
   font-size: 22px;
   font-weight: 650;
   -webkit-app-region: drag;
 }
-.bird-shell.fullscreen .bird-title-bar { display: none; }
+.bird-shell.fullscreen:not(.bird-caption-enabled) .bird-title-bar { display: none; }
+.bird-caption-enabled .bird-title-bar { z-index: 1300; }
+.bird-caption-enabled:not(.bird-shell) .sidebar { top: var(--bird-title-height); }
+.bird-caption-enabled .right-side-panel,
+.bird-caption-enabled .right-side-panel.right-side-panel-pinned { top: var(--bird-title-height); }
+.bird-title-bar .window-controls {
+  height: 100%;
+  display: flex;
+  background: transparent;
+}
+.bird-title-bar .window-control-box, .bird-exit-fullscreen {
+  width: 46px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #edf2fc;
+  font-size: 14px;
+  -webkit-app-region: no-drag;
+}
+.bird-title-bar .window-controls .window-control-minimize:hover,
+.bird-title-bar .window-controls .window-control-maximize:hover,
+.bird-exit-fullscreen:hover { background: #2d4178; color: #fff; cursor: pointer; }
+.bird-title-bar .window-controls .window-control-close:hover { background: #bf2140; color: #fff; }
+.bird-exit-fullscreen { margin-left: auto; margin-right: 122px; }
+.bird-caption-enabled .tabs .app-drag { -webkit-app-region: no-drag !important; }
+.bird-create-dialog .ant-modal-mask, .bird-create-dialog .ant-modal-wrap { top: var(--bird-title-height); }
+/* A create dialog, not a settings page: keep it a floating panel with the
+   action bar always in reach and the long field list scrolling underneath. */
+.bird-create-connection .ant-modal-body {
+  max-height: min(620px, calc(100dvh - 200px));
+  padding-top: 8px;
+  padding-bottom: 0;
+  overflow: auto;
+}
+.bird-create-connection .bookmark-form-types { padding-top: 2px; }
+.bird-create-connection .bookmark-form-tabs { padding-top: 4px; }
+.bird-create-connection .bookmark-form-head-actions { justify-content: end; }
+.bird-create-connection .bookmark-form-actions { padding-inline: 4px; }
+.bird-create-connection .bookmark-form-actions-extra { margin-left: 0; }
 .bird-connections, .bird-monitor {
   position: absolute;
   top: var(--bird-title-height);
@@ -129,6 +170,7 @@
 .bird-connections .tree-list-header input { font-size: 14px; }
 .bird-connections .tree-list-header .ant-input-affix-wrapper { background: #0e1727; border: 1px solid #526788; border-radius: 5px; }
 .bird-connections .item-list-wrap { flex: 1; min-height: 0; }
+.bird-context-anchor { position: fixed; width: 1px; height: 1px; pointer-events: none; }
 .bird-connections .tree-item.selected, .bird-connections .tree-item.kb-selected { background: var(--bird-active); border-radius: 4px; }
 .bird-connections .tree-item-title { display: flex; align-items: center; gap: 7px; font-size: 14px; }
 .bird-connections .is-category .tree-item-title { font-size: 15px; font-weight: 650; }
@@ -142,50 +184,6 @@
   font-size: 12.5px;
   line-height: 1.6;
   text-align: center;
-}
-/* Bottom action bar of the connection column: always visible, never moves. */
-.bird-tree-footer {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px 12px;
-  border-top: 1px solid var(--bird-line-muted);
-  background: linear-gradient(180deg, rgba(26, 39, 64, 0), rgba(26, 39, 64, 0.45));
-}
-.bird-tree-footer-btn {
-  flex: 1 1 0;
-  min-width: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 8px;
-  border: 1px solid var(--bird-line);
-  border-radius: 9px;
-  background: transparent;
-  color: var(--bird-muted);
-  font-size: 12.5px;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-}
-.bird-tree-footer-btn .anticon { font-size: 14px; }
-.bird-tree-footer-btn:hover {
-  color: var(--bird-text);
-  background: var(--bird-raised);
-  border-color: #455c80;
-}
-.bird-tree-footer-btn.primary {
-  color: #d5deff;
-  background: rgba(125, 148, 250, 0.16);
-  border-color: rgba(125, 148, 250, 0.4);
-}
-.bird-tree-footer-btn.primary:hover {
-  color: #fff;
-  background: rgba(125, 148, 250, 0.3);
-  border-color: rgba(125, 148, 250, 0.72);
 }
 .bird-shell:not(.fullscreen) .layout-item.v1 { margin-left: 0; }
 .bird-shell:not(.fullscreen) .layout-item .no-sessions { left: 0; }

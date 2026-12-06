@@ -68,6 +68,7 @@ export default auto(function BookmarkSelect (props) {
   }
   return (
     <TreeList
+      ref={props.treeRef}
       {...propsTree}
     />
   )

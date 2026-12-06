@@ -230,6 +230,26 @@ exports.getWindowsWindowState = (win, screen) => {
   }
 }
 
+function defaultWindowBounds (workArea, minWidth, minHeight) {
+  // Roughly the reviewed A-version window (1584x992 on a 2560x1440 display):
+  // big enough for the three columns, with margin on every side so the caption
+  // buttons stay on screen and maximising visibly changes the size.
+  const width = Math.min(
+    Math.max(Math.round(workArea.width * 0.625), 1000, minWidth),
+    workArea.width
+  )
+  const height = Math.min(
+    Math.max(Math.round(workArea.height * 0.72), 600, minHeight),
+    workArea.height
+  )
+  return {
+    width,
+    height,
+    x: workArea.x + Math.floor((workArea.width - width) / 2),
+    y: workArea.y + Math.floor((workArea.height - height) / 2)
+  }
+}
+
 exports.restoreWindowBounds = ({
   screen,
   windowSizeLastState,
@@ -247,12 +267,7 @@ exports.restoreWindowBounds = ({
 
   if (!windowSizeLastState || isDev) {
     const { workArea } = screen.getDisplayMatching(defaultBounds)
-    return {
-      width: workArea.width,
-      height: workArea.height,
-      x: 0,
-      y: 0
-    }
+    return defaultWindowBounds(workArea, minWindowWidth, minWindowHeight)
   }
 
   const { normalBounds } = windowSizeLastState
@@ -290,6 +305,18 @@ exports.restoreWindowBounds = ({
     workArea.height,
     minWindowHeight
   )
+
+  // A normal window that fills its work area looks exactly like a maximized
+  // one: the maximize/restore pair no longer changes the size and the caption
+  // can end up past the right edge. Older builds opened at exactly this size on
+  // first launch, so treat a full-work-area record as "no useful placement" and
+  // reopen at the reviewed default instead of replaying it forever.
+  if (
+    width >= workArea.width - 1 &&
+    height >= workArea.height - 1
+  ) {
+    return defaultWindowBounds(workArea, minWindowWidth, minWindowHeight)
+  }
 
   let bounds
   if (savedPositionIsValid) {

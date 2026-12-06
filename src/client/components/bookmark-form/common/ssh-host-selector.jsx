@@ -6,7 +6,7 @@ import { birdText } from '../../bird-shell/design'
 const FormItem = Form.Item
 const e = window.translate
 
-export default function SshHostSelector ({ ips = [], useIp, form, onBlur, onPaste, trim, ...props }) {
+export default function SshHostSelector ({ ips = [], useIp, form, onBlur, onPaste, trim }) {
   // ips is ipaddress string[]
   function renderIps () {
     return ips.map(ip => {
@@ -30,6 +30,7 @@ export default function SshHostSelector ({ ips = [], useIp, form, onBlur, onPast
   return (
     <FormItem
       {...formItemLayout}
+      name='host'
       label={e('host')}
       hasFeedback
       rules={[{
@@ -37,21 +38,15 @@ export default function SshHostSelector ({ ips = [], useIp, form, onBlur, onPast
       }, {
         required: true, message: 'host required'
       }]}
-      normalize={props.trim}
+      normalize={trim}
+      extra={ips.length ? renderIps() : null}
     >
-      {
-        ips.length
-          ? renderIps()
-          : null
-      }
-      <FormItem noStyle name='host'>
-        <InputAutoFocus
-          name='host'
-          placeholder={birdText('例如 192.168.1.10 或 example.com', 'e.g. 192.168.1.10 or example.com')}
-          onBlur={props.onBlur}
-          onPaste={e => onPaste(e, form)}
-        />
-      </FormItem>
+      <InputAutoFocus
+        name='host'
+        placeholder={birdText('例如 192.168.1.10 或 example.com', 'e.g. 192.168.1.10 or example.com')}
+        onBlur={onBlur}
+        onPaste={e => onPaste(e, form)}
+      />
     </FormItem>
   )
 }

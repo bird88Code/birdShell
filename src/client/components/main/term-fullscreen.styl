@@ -21,15 +21,15 @@
     display block !important
     position fixed
     left 0 !important
-    top 0 !important
-    height 100% !important
+    top var(--session-fullscreen-top, 0px) !important
+    height calc(100% - var(--session-fullscreen-top, 0px)) !important
     width 100% !important
     .term-wrap
     .session-v-wrap
       position fixed
       left 0 !important
-      top 0 !important
-      height 100% !important
+      top var(--session-fullscreen-top, 0px) !important
+      height calc(100% - var(--session-fullscreen-top, 0px)) !important
       width 100% !important
     .term-wrap-1
       left 10px !important
@@ -66,10 +66,10 @@
     display none
   .session-wrap.session-current
     .term-wrap
-      height calc(100% - var(--footer-stack-height, 36px) - var(--shortcut-bar-h, 0px) - var(--shortcut-bar-kb-offset, 0px)) !important
+      height calc(100% - var(--session-fullscreen-top, 0px) - var(--footer-stack-height, 36px) - var(--shortcut-bar-h, 0px) - var(--shortcut-bar-kb-offset, 0px)) !important
   // pinned quick-command bar (180px, same as quickCommandBoxHeight) sits
   // between terminal and footer — reserve its space too
   &.qm-pinned
     .session-wrap.session-current
       .term-wrap
-        height calc(100% - var(--footer-stack-height, 36px) - 180px - var(--shortcut-bar-h, 0px) - var(--shortcut-bar-kb-offset, 0px)) !important
+        height calc(100% - var(--session-fullscreen-top, 0px) - var(--footer-stack-height, 36px) - 180px - var(--shortcut-bar-h, 0px) - var(--shortcut-bar-kb-offset, 0px)) !important

@@ -1,5 +1,5 @@
 import { TreeSelect } from 'antd'
-import formatBookmarkGroups from './bookmark-group-tree-format'
+import { bookmarkCategoryOptions } from './category-select'
 
 const e = window.translate
 
@@ -9,7 +9,7 @@ export default function AICategorySelect ({
   onChange,
   disabled = false
 }) {
-  const tree = formatBookmarkGroups(bookmarkGroups)
+  const tree = bookmarkCategoryOptions(bookmarkGroups)
 
   const handleChange = (categoryId) => {
     if (onChange) {

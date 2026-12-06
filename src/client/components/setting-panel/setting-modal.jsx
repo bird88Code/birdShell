@@ -228,8 +228,7 @@ export default auto(function SettingModalWrap (props) {
   const {
     showModal,
     hideSettingModal,
-    innerWidth,
-    hasNativeTitleStrip
+    innerWidth
   } = props.store
   const show = showModal === modals.setting
   if (!show) {
@@ -239,7 +238,6 @@ export default auto(function SettingModalWrap (props) {
     <SettingModal
       onCancel={hideSettingModal}
       visible={show}
-      hasNativeTitleStrip={hasNativeTitleStrip}
       innerWidth={innerWidth}
     >
       {renderTabs()}

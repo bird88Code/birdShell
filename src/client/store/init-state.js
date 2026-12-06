@@ -258,6 +258,8 @@ export default () => {
     innerWidth: window.innerWidth,
     height: 500,
     isMaximized: window.pre.runSync('isMaximized'),
+    newBookmarkDraft: null,
+    newBookmarkGroupParent: null,
     hasNodePty: window.pre.runSync('nodePtyCheck'),
     isMobile: window.innerWidth <= mobileBreakpoint,
     // reflects the input device actually in use, not screen capability — a

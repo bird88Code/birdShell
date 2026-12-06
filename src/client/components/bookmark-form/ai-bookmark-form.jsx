@@ -28,6 +28,7 @@ import generate from '../../common/id-with-stamp'
 import AiHistory, { addHistoryItem } from '../ai/ai-history.jsx'
 import { getItem, setItem } from '../../common/safe-local-storage'
 import { runImportTask } from '../../common/import-task'
+import { defaultBookmarkGroupId } from '../../common/constants'
 
 const STORAGE_KEY_DESC = 'ai_bookmark_description'
 const STORAGE_KEY_HISTORY = 'ai_bookmark_history'
@@ -36,13 +37,13 @@ const { TextArea } = Input
 const e = window.translate
 
 export default function AIBookmarkForm (props) {
-  const { onCancel } = props
+  const { onCancel, defaultCategory = defaultBookmarkGroupId } = props
   const [description, setDescription] = useState(() => getItem(STORAGE_KEY_DESC) || '')
   const [loading, setLoading] = useState(false)
   const [showConfirm, setShowConfirm] = useState(false)
   const [editMode, setEditMode] = useState(false)
   const [editorText, setEditorText] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('default')
+  const [selectedCategory, setSelectedCategory] = useState(defaultCategory)
   const [confirmProgress, setConfirmProgress] = useState(null)
 
   useEffect(() => {
@@ -111,7 +112,7 @@ export default function AIBookmarkForm (props) {
         const pretty = JSON.stringify(bookmarkData, null, 2)
         setEditorText(pretty)
         // set default category when preview opens
-        setSelectedCategory('default')
+        setSelectedCategory(defaultCategory)
         setShowConfirm(true)
         addHistoryItem(STORAGE_KEY_HISTORY, description, EVENT_NAME_HISTORY)
       }
@@ -147,22 +148,11 @@ export default function AIBookmarkForm (props) {
       fixedBm.hasHopping = true
     }
 
-    // Add bookmark
+    const groupId = fixedBm.category || selectedCategory
+    const group = store.bookmarkGroups.find(group => group.id === groupId)
+    if (group?.color) fixedBm.color = group.color
     addItem(fixedBm, 'bookmarks')
-
-    // Ensure the bookmark id is registered in its group
-    try {
-      const groupId = fixedBm.category || selectedCategory || 'default'
-      const group = window.store.bookmarkGroups.find(g => g.id === groupId)
-      if (group) {
-        group.bookmarkIds = [
-          ...new Set([...(group.bookmarkIds || []), fixedBm.id])
-        ]
-        fixedBm.color = group.color
-      }
-    } catch (err) {
-      console.error('Failed to update bookmark group:', err)
-    }
+    store.setBookmarkGroup(fixedBm.id, groupId)
   }
 
   const handleConfirm = async () => {

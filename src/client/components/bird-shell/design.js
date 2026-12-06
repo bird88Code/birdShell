@@ -9,7 +9,8 @@ export const birdMonitorBreakpoint = 1024
 export const birdScriptsBreakpoint = 1101
 
 export function isBirdShell (store) {
-  return !window.et.isWebApp && !store.isMobile && store.isWindowControlsOverlay
+  return !window.et.isWebApp && !store.isMobile &&
+    (store.hasBirdWindowControls || store.isWindowControlsOverlay)
 }
 
 export function getBirdColumns (width, monitorOpen) {
@@ -22,7 +23,9 @@ export function getBirdColumns (width, monitorOpen) {
 }
 
 export function birdText (chinese, english) {
-  const language = window.store.config.language || window.initLanguage
+  // Some form configs call this at module scope, before the store is created,
+  // so read the language the renderer booted with when the store is not there.
+  const language = window.store?.config?.language || window.initLanguage
   return /^zh(?:[-_]|$)/i.test(language || '') ? chinese : english
 }
 
@@ -47,6 +50,6 @@ export function isBirdSettingHidden (store, key) {
   return birdHidesSetting(key, {
     webApp: !!(window.et && window.et.isWebApp),
     mobile: !!(store && store.isMobile),
-    windowControlsOverlay: !!(store && store.isWindowControlsOverlay)
+    windowControlsOverlay: !!(store && (store.hasBirdWindowControls || store.isWindowControlsOverlay))
   })
 }

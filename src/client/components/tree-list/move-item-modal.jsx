@@ -8,6 +8,7 @@ import buildGroupData from '../bookmark-form/common/bookmark-group-tree-format'
 import { Tree, Button, Input } from 'antd'
 import Modal from '../common/modal'
 import { auto } from 'manate/react'
+import { rootBookmarkGroupId } from '../../common/constants'
 const e = window.translate
 
 const rootId = '__root__'
@@ -95,7 +96,8 @@ export default auto(function MoveItemModal (props) {
   const currentParentId = currentParent?.id
 
   // Build tree data with disabled folder for self and current parent
-  const data = buildGroupData(bookmarkGroups, moveItemIsGroup ? moveItem.id : null, false, currentParentId)
+  const groups = moveItemIsGroup ? bookmarkGroups.filter(group => group.id !== rootBookmarkGroupId) : bookmarkGroups
+  const data = buildGroupData(groups, moveItemIsGroup ? moveItem.id : null, false, currentParentId)
 
   // if it is a group and can move to root, add root option
   if (moveItemIsGroup && currentParentId) {

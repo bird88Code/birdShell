@@ -12,7 +12,8 @@ export default function SubmitButtons ({
   onSave,
   onSaveAndCreateNew,
   onConnect,
-  onTestConnection
+  onTestConnection,
+  testing
 }) {
   return (
     <Form.Item className='bookmark-form-actions'>
@@ -24,7 +25,7 @@ export default function SubmitButtons ({
           <Button onClick={onSave} icon={<SaveOutlined />}>
             {e('save')}
           </Button>
-          <Button type='text' onClick={onTestConnection} icon={<ExperimentOutlined />} className='bookmark-form-test'>
+          <Button type='text' onClick={onTestConnection} loading={testing} icon={<ExperimentOutlined />} className='bookmark-form-test'>
             {e('testConnection')}
           </Button>
         </div>

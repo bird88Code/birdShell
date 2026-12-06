@@ -4,11 +4,11 @@
 
 import React from 'react'
 import { Component } from 'manate/react/class-components'
-import { LoadingOutlined, PlusOutlined, FolderAddOutlined } from '@ant-design/icons'
-import { uniq, filter, pick } from 'lodash-es'
+import { LoadingOutlined } from '@ant-design/icons'
+import { filter, pick } from 'lodash-es'
 import {
   maxBookmarkGroupTitleLength,
-  defaultBookmarkGroupId,
+  rootBookmarkGroupId,
   settingMap,
   treeSortLsKey
 } from '../../common/constants'
@@ -42,6 +42,7 @@ export default class ItemListTree extends Component {
     this.state = {
       ready: false,
       keyword: '',
+      searchRevision: 0,
       parentId: '',
       showNewBookmarkGroupForm: false,
       bookmarkGroupTitle: '',
@@ -248,6 +249,7 @@ export default class ItemListTree extends Component {
   handleCancelNew = () => {
     this.setState({
       showNewBookmarkGroupForm: false,
+      parentId: '',
       bookmarkGroupTitle: '',
       bookmarkGroupColor: '',
       bookmarkGroupIcon: ''
@@ -360,85 +362,75 @@ export default class ItemListTree extends Component {
   }
 
   handleNewBookmark = () => {
+    if (window.store.hasBirdWindowControls) {
+      window.store.onNewSsh()
+      return
+    }
     this.props.onClickItem(getInitItem([], settingMap.bookmarks))
   }
 
   handleSubmit = () => {
-    if (this.onSubmit) {
+    const { parentId, bookmarkGroupTitle, bookmarkGroupColor, bookmarkGroupIcon } = this.state
+    const title = bookmarkGroupTitle.trim()
+    if (this.onSubmit || !title) {
       return
     }
-    if (this.state.parentId) {
-      return this.handleSubmitSub()
+    const group = {
+      id: uid(),
+      title,
+      bookmarkIds: [],
+      bookmarkGroupIds: []
+    }
+    if (parentId) {
+      group.level = 2
+    }
+    if (bookmarkGroupColor) {
+      group.color = bookmarkGroupColor
+    }
+    if (bookmarkGroupIcon) {
+      group.icon = bookmarkGroupIcon
     }
     this.onSubmit = true
-    this.setState({
-      showNewBookmarkGroupForm: false
-    }, () => {
-      this.onSubmit = false
-      const newGroup = {
-        id: uid(),
-        title: this.state.bookmarkGroupTitle,
-        bookmarkIds: []
-      }
-      if (this.state.bookmarkGroupColor) {
-        newGroup.color = this.state.bookmarkGroupColor
-      }
-      if (this.state.bookmarkGroupIcon) {
-        newGroup.icon = this.state.bookmarkGroupIcon
-      }
-      window.store.addBookmarkGroup(newGroup)
-    })
-  }
-
-  handleSubmitSub = () => {
-    if (this.onSubmit) {
-      return
-    }
-    this.onSubmit = true
-    this.parentId = this.state.parentId
     this.setState({
       showNewBookmarkGroupForm: false,
       parentId: ''
-    }, this.afterSubmitSub)
+    }, () => {
+      this.onSubmit = false
+      window.store.addBookmarkGroup(group, parentId)
+    })
   }
 
-  afterSubmitSub = action(() => {
-    const id = this.parentId
-    this.onSubmit = false
-    const { bookmarkGroups } = window.store
-    const newCat = {
-      id: uid(),
-      title: this.state.bookmarkGroupTitle,
-      level: 2,
-      bookmarkIds: []
+  handleNewBookmarkGroup = () => this.beginCreateBookmarkGroup()
+
+  beginCreateBookmarkGroup = (parentId = '') => {
+    const { store } = window
+    const { expandedKeys } = store
+    if (parentId) {
+      const parentRow = this.getVisibleTreeData().rows.find(row => row.isGroup && row.item.id === parentId)
+      const groupIds = (parentRow?.parentId || '').split('#').filter(Boolean)
+      for (const id of [...groupIds, parentId]) {
+        if (!expandedKeys.includes(id)) expandedKeys.push(id)
+      }
     }
-    if (this.state.bookmarkGroupColor) {
-      newCat.color = this.state.bookmarkGroupColor
-    }
-    if (this.state.bookmarkGroupIcon) {
-      newCat.icon = this.state.bookmarkGroupIcon
-    }
-    bookmarkGroups.unshift(newCat)
-    const cat = bookmarkGroups.find(
-      d => d.id === id
-    )
-    if (!cat) {
+    if (store.hasBirdWindowControls) {
+      this.setState(state => ({
+        keyword: '',
+        searchRevision: state.searchRevision + Number(Boolean(state.keyword)),
+        categoryId: ''
+      }))
+      store.newBookmarkGroupParent = parentId
       return
     }
-    cat.bookmarkGroupIds = [
-      ...(cat.bookmarkGroupIds || []),
-      newCat.id
-    ]
-  })
-
-  handleNewBookmarkGroup = () => {
-    this.setState({
+    this.setState(state => ({
       showNewBookmarkGroupForm: true,
       bookmarkGroupTitle: '',
       bookmarkGroupColor: getRandomDefaultColor(),
       bookmarkGroupIcon: '',
-      parentId: ''
-    }, this.scrollTreeToTop)
+      keyword: '',
+      searchRevision: state.searchRevision + Number(Boolean(state.keyword)),
+      categoryId: '',
+      parentId
+    }), parentId ? undefined : this.scrollTreeToTop)
   }
 
   del = (item, e) => {
@@ -526,6 +518,7 @@ export default class ItemListTree extends Component {
     return (
       <div className='pd1y'>
         <TreeSearch
+          key={this.state.searchRevision}
           onSearch={this.handleChange}
           birdPlaceholder={this.props.bird ? birdText('搜索主机（名称 / 地址 / 标签）', 'Search hosts (name / address / tags)') : undefined}
           keyword={this.state.keyword}
@@ -553,18 +546,7 @@ export default class ItemListTree extends Component {
     }
   }
 
-  addSubCat = (e, item) => {
-    this.setState(old => {
-      return {
-        showNewBookmarkGroupForm: true,
-        parentId: item.id,
-        bookmarkGroupTitle: '',
-        bookmarkGroupColor: getRandomDefaultColor(),
-        bookmarkGroupIcon: ''
-      }
-    })
-    window.store.expandedKeys.push(item.id)
-  }
+  addSubCat = (e, item) => this.beginCreateBookmarkGroup(item.id)
 
   openAll = (item) => {
     window.store.openAllBookmarkInCategory(item, this.props.panel)
@@ -660,7 +642,8 @@ export default class ItemListTree extends Component {
         pidDrags !== pidDrops &&
         pidDrops.includes(idDragged)
       ) ||
-      idDragged === idDrop
+      idDragged === idDrop ||
+      (isGroupDrag && pidDrop === rootBookmarkGroupId)
     ) {
       return
     }
@@ -785,7 +768,7 @@ export default class ItemListTree extends Component {
 
   duplicateItem = (e, item) => {
     e.stopPropagation()
-    const { addItem } = window.store
+    const { addItem, setBookmarkGroup } = window.store
     const { bookmarkGroups } = this.props
 
     const newbookmark = copy(item)
@@ -805,39 +788,8 @@ export default class ItemListTree extends Component {
     // add bookmark to store
     addItem(newbookmark, settingMap.bookmarks)
     // update bookmark groups
-    this.updateBookmarkGroups(
-      newbookmark,
-      categoryId
-    )
+    setBookmarkGroup(newbookmark.id, categoryId)
     this.props.onClickItem(newbookmark)
-  }
-
-  updateBookmarkGroups = (bookmark, categoryId) => {
-    const {
-      bookmarkGroups
-    } = window.store
-    let index = bookmarkGroups.findIndex(
-      bg => bg.id === categoryId
-    )
-    if (index < 0) {
-      index = bookmarkGroups.findIndex(
-        bg => bg.id === defaultBookmarkGroupId
-      )
-    }
-    const bid = bookmark.id
-    const bg = bookmarkGroups[index]
-    if (!bg.bookmarkIds.includes(bid)) {
-      bg.bookmarkIds.unshift(bid)
-    }
-    bg.bookmarkIds = uniq(bg.bookmarkIds)
-    bookmarkGroups.forEach((bg, i) => {
-      if (i === index) {
-        return
-      }
-      bg.bookmarkIds = bg.bookmarkIds.filter(
-        g => g !== bid
-      )
-    })
   }
 
   findBookmarkByTitle = (bookmarks, oldBookmark) => {
@@ -928,6 +880,7 @@ export default class ItemListTree extends Component {
       return {
         top: 0,
         left: 0,
+        placeholder: birdText('分组名称', 'Group name'),
         title: bookmarkGroupTitle,
         color: bookmarkGroupColor,
         icon: bookmarkGroupIcon,
@@ -951,6 +904,7 @@ export default class ItemListTree extends Component {
     return {
       top: (parentIndex + 1) * this.getRowHeight(),
       left: treeIndentPx(parentRow.depth),
+      placeholder: birdText('分组名称', 'Group name'),
       title: bookmarkGroupTitle,
       color: bookmarkGroupColor,
       icon: bookmarkGroupIcon,
@@ -1005,37 +959,6 @@ export default class ItemListTree extends Component {
     )
   }
 
-  // The bird shell connection column has no toolbar above the list, so the two
-  // things a new user needs first — a connection and a folder — live in a
-  // footer that never moves or hides on hover.
-  handleNewConnection = () => {
-    window.store.onNewSsh()
-  }
-
-  renderBirdFooter = () => {
-    return (
-      <div className='bird-tree-footer'>
-        <button
-          type='button'
-          className='bird-tree-footer-btn primary'
-          onClick={this.handleNewConnection}
-        >
-          <PlusOutlined />
-          <span>{birdText('新建连接', 'New connection')}</span>
-        </button>
-        <button
-          type='button'
-          className='bird-tree-footer-btn'
-          onClick={this.handleNewBookmarkGroup}
-          title={birdText('新建分组', 'New group')}
-        >
-          <FolderAddOutlined />
-          <span>{birdText('新建分组', 'New group')}</span>
-        </button>
-      </div>
-    )
-  }
-
   render () {
     const { ready } = this.state
     if (!ready || this.props.initLoadingData) {
@@ -1076,11 +999,10 @@ export default class ItemListTree extends Component {
           {this.renderEditorOverlay(editor)}
           {this.props.bird && !rows.length && !this.state.keyword && (
             <p className='bird-tree-empty'>
-              {birdText('还没有连接，点击下方「新建连接」添加', 'No connections yet — use “New connection” below')}
+              {birdText('还没有连接，点击上方的加号添加', 'No connections yet. Use the plus button to add one.')}
             </p>
           )}
         </div>
-        {this.props.bird ? this.renderBirdFooter() : null}
       </div>
     )
   }

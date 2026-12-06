@@ -1,4 +1,19 @@
-
+.wco:not(.fullscreen) .setting-wrap.custom-drawer
+  top env(titlebar-area-height, 46px)
+// The settings drawer has to start below birdShell's own 46px title bar, or
+// its close button lands under the window's close button (the caption sits at
+// z-index 1300). Keep the explicit bird-caption selector: the :not(.fullscreen)
+// rule above has the same class count and used to win, pushing the drawer to 0.
+.bird-shell:not(.fullscreen) .setting-wrap.custom-drawer,
+.bird-shell.bird-caption-enabled .setting-wrap.custom-drawer
+  top var(--bird-title-height, 46px)
+.wco .setting-wrap .setting-tabs
+.bird-caption-enabled .setting-wrap .setting-tabs
+  -webkit-app-region no-drag
+// Electron still hit-tests the session tab strip through the settings drawer.
+// birdShell's separate title bar remains available for dragging.
+.bird-shell:has(.setting-wrap.custom-drawer) #outside-context .tabs .app-drag
+  -webkit-app-region no-drag !important
 
 // Panel chrome: a back arrow on the left, a close button on the right, both on
 // the same 64px bar as the section tabs (see .setting-tabs below).
@@ -10,7 +25,10 @@
   justify-content center
   width 34px
   height 34px
+  padding 0
+  border 0
   border-radius 8px
+  background transparent
   font-size 17px
   color var(--text-dark)
   cursor pointer
@@ -112,6 +130,8 @@
     -webkit-app-region no-drag
   .ant-tabs-nav-operations
     -webkit-app-region no-drag
+  .responsive-tabs-mobile
+    -webkit-app-region no-drag
   .ant-tabs-tab
     margin 0
     padding 7px 12px
@@ -165,10 +185,10 @@
     display block
     padding 12px 50px 12px 12px
   .setting-col
-    position fixed
+    position absolute
     top 62px
     bottom 0
-    left var(--left-side-bar-width, 43px)
+    left 0
     right 0
     display flex
     flex-direction column

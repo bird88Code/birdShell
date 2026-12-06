@@ -346,16 +346,22 @@ export const sshConnectFields = [
   },
   { type: 'sshAuthTypeSelector', name: 'authType', label: '' },
   { type: 'sshAuthSelector', name: '__auth__', label: '', formItemName: 'password' },
-  {
-    type: 'sshAgent',
-    name: 'useSshAgent'
-  },
-  { type: 'switch', name: 'isMFA', label: () => e('MFA/OTP'), valuePropName: 'checked' },
   commonFields.usePasswordManager,
   commonFields.type
 ]
 
 export const sshAdvancedFields = [
+  {
+    type: 'section',
+    name: 'section-auth-advanced',
+    label: birdText('高级认证', 'Advanced sign-in'),
+    hint: birdText('SSH Agent、多因素认证等不常用的登录选项', 'SSH agent, MFA and other less common sign-in options')
+  },
+  {
+    type: 'sshAgent',
+    name: 'useSshAgent'
+  },
+  { type: 'switch', name: 'isMFA', label: () => e('MFA/OTP'), valuePropName: 'checked' },
   {
     type: 'section',
     name: 'section-session',

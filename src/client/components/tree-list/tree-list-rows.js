@@ -1,5 +1,5 @@
 import createName from '../../common/create-title'
-import { defaultBookmarkGroupId } from '../../common/constants'
+import { defaultBookmarkGroupId, rootBookmarkGroupId } from '../../common/constants'
 import { getRootBookmarkGroups } from '../../common/bookmark-group-tree.js'
 import {
   parseSearchKeywords,
@@ -64,7 +64,7 @@ export function buildVisibleTreeRows ({
 
   // a group is a root when nothing references it, never by its `level` field —
   // see src/client/common/bookmark-group-tree.js
-  const rootGroups = getRootBookmarkGroups(groups, [defaultBookmarkGroupId])
+  const rootGroups = getRootBookmarkGroups(groups, [defaultBookmarkGroupId, rootBookmarkGroupId])
 
   const bookmarkMatches = (bookmarkId) => {
     if (bookmarkMatchCache.has(bookmarkId)) {
@@ -119,18 +119,19 @@ export function buildVisibleTreeRows ({
       return
     }
     visitedGroupIds.add(group.id)
-    const groupPath = group.title ? [...path, group.title] : path
-
-    rows.push({
-      key: getRowKey(group.id, true),
-      item: group,
-      isGroup: true,
-      parentId,
-      depth,
-      path
-    })
-
-    if (!hasFilter && !expandedKeySet.has(group.id)) {
+    const topLevelBookmarks = group.id === rootBookmarkGroupId
+    const groupPath = !topLevelBookmarks && group.title ? [...path, group.title] : path
+    if (!topLevelBookmarks) {
+      rows.push({
+        key: getRowKey(group.id, true),
+        item: group,
+        isGroup: true,
+        parentId,
+        depth,
+        path
+      })
+    }
+    if (!topLevelBookmarks && !hasFilter && !expandedKeySet.has(group.id)) {
       return
     }
 
@@ -139,7 +140,8 @@ export function buildVisibleTreeRows ({
       : `#${group.id}`
 
     for (const groupId of group.bookmarkGroupIds || []) {
-      visitGroup(getGroup(groupId), nextParentId, depth + 1, groupPath)
+      // The reserved top-level container is always transparent in the tree.
+      visitGroup(getGroup(groupId), topLevelBookmarks ? parentId : nextParentId, topLevelBookmarks ? depth : depth + 1, groupPath)
     }
 
     const bookmarkIds = group.bookmarkIds || []
@@ -162,7 +164,7 @@ export function buildVisibleTreeRows ({
         item,
         isGroup: false,
         parentId: nextParentId,
-        depth,
+        depth: topLevelBookmarks ? depth - 1 : depth,
         path: groupPath
       })
       if (hasFilter) {

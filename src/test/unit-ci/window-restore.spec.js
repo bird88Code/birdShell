@@ -157,7 +157,7 @@ describe('saving Windows window placement', () => {
 })
 
 describe('window bounds restoration', () => {
-  it('uses the matching display work area on first launch', () => {
+  it('opens a reviewed default window on first launch', () => {
     const primary = display({
       x: 0,
       y: 0,
@@ -170,13 +170,45 @@ describe('window bounds restoration', () => {
     })
 
     assert.deepEqual(bounds, {
-      width: 1920,
-      height: 1040,
-      x: 0,
-      y: 0
+      width: 1200,
+      height: 749,
+      x: 360,
+      y: 145
     })
     assert.equal(screen.calls.matching.length, 1)
     assert.equal(screen.calls.nearestPoint.length, 0)
+  })
+
+  it('reopens a full-work-area normal window at the default size', () => {
+    // Older first launches opened at exactly the work-area size and saved it as
+    // a normal window. Replaying that hides the maximise/restore difference and
+    // can push the caption past the right edge of the screen.
+    const primary = display({
+      x: 0,
+      y: 0,
+      width: 2560,
+      height: 1440,
+      workArea: { x: 0, y: 0, width: 2560, height: 1392 }
+    })
+    const { bounds } = restore({
+      displays: [primary],
+      windowSizeLastState: {
+        innerWidth: 2560,
+        height: 1392,
+        screenWidth: 2560,
+        screenHeight: 1392,
+        normalBounds: { x: 111, y: 29, width: 2560, height: 1392 },
+        isMaximized: false
+      },
+      windowPosLastState: { x: 111, y: 29 }
+    })
+
+    assert.deepEqual(bounds, {
+      width: 1600,
+      height: 1002,
+      x: 480,
+      y: 195
+    })
   })
 
   it('restores a window on the second display', () => {
@@ -373,7 +405,7 @@ describe('window bounds restoration', () => {
     })
   })
 
-  it('limits an oversized saved window to the target work area', () => {
+  it('never reopens an oversized saved window as a full-work-area window', () => {
     const primary = display({
       x: 100,
       y: 50,
@@ -393,10 +425,10 @@ describe('window bounds restoration', () => {
     })
 
     assert.deepEqual(bounds, {
-      width: 1600,
-      height: 920,
-      x: 100,
-      y: 80
+      width: 1000,
+      height: 662,
+      x: 400,
+      y: 209
     })
   })
 

@@ -47,8 +47,12 @@ export default function TreeListEditorOverlay ({ editor }) {
     >
       <InputAutoFocus
         value={editor.title}
+        placeholder={editor.placeholder}
         onChange={editor.handleTitleChange}
         onPressEnter={editor.handleSubmit}
+        onKeyDown={event => {
+          if (event.key === 'Escape') editor.handleCancel()
+        }}
         prefix={appearancePicker}
         suffix={confirm}
         selectall={editor.selectall}

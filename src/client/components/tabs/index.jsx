@@ -352,7 +352,7 @@ export default class Tabs extends Component {
   }
 
   getExtraTabWidth = () => {
-    if (!this.shouldRenderWindowControl()) {
+    if (window.store.hasBirdWindowControls || !this.shouldRenderWindowControl()) {
       return 0
     }
     // not the overlay: the buttons are ours, drawn inside this pane's tab bar,
@@ -377,7 +377,7 @@ export default class Tabs extends Component {
   }
 
   renderWindowControl = () => {
-    if (this.shouldRenderWindowControl()) {
+    if (!window.store.hasBirdWindowControls && this.shouldRenderWindowControl()) {
       return (
         <WindowControl
           store={window.store}

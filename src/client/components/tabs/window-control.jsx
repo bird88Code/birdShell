@@ -2,8 +2,9 @@
  * btns
  */
 
-import { CloseOutlined, MinusOutlined } from '@ant-design/icons'
+import { BorderOutlined, CloseOutlined, CopyOutlined, MinusOutlined } from '@ant-design/icons'
 import { auto } from 'manate/react'
+import { useEffect } from 'react'
 import {
   isMacJs
 } from '../../common/constants'
@@ -14,47 +15,44 @@ export default auto(function WindowControl (props) {
   const {
     isMaximized
   } = props.store
+  useEffect(() => {
+    const { store } = props
+    if (!store.hasBirdWindowControls) return
+    const update = (_event, maximized) => { store.isMaximized = maximized }
+    window.pre.ipcOnEvent('window-maximized', update)
+    return () => window.pre.ipcOffEvent('window-maximized', update)
+  }, [props.store])
   if (props.store.isSystemTitleBar || isMacJs) {
     return null
   }
   const minimize = () => {
     window.pre.runGlobalAsync('minimize')
   }
-  const maximize = () => {
-    window.pre.runGlobalAsync('maximize')
-    window.store.isMaximized = true
-  }
-  const unmaximize = () => {
-    window.pre.runGlobalAsync('unmaximize')
-    window.store.isMaximized = false
+  const toggleMaximize = async () => {
+    const maximized = window.pre.runSync('isMaximized')
+    await window.pre.runGlobalAsync(maximized ? 'unmaximize' : 'maximize')
+    props.store.isMaximized = window.pre.runSync('isMaximized')
   }
   const closeApp = () => {
     window.store.exit()
   }
   return (
     <div className='window-controls'>
-      <div className='window-control-box window-control-minimize' onClick={minimize}>
-        <MinusOutlined title={e('minimize')} className='iblock font12 widnow-control-icon' />
-      </div>
-      <div
+      <button type='button' className='window-control-box window-control-minimize' aria-label={e('minimize')} title={e('minimize')} onClick={minimize}>
+        <MinusOutlined />
+      </button>
+      <button
+        type='button'
         className='window-control-box window-control-maximize'
-        onClick={
-          isMaximized ? unmaximize : maximize
-        }
+        aria-label={e(isMaximized ? 'unmaximize' : 'maximize')}
+        title={e(isMaximized ? 'unmaximize' : 'maximize')}
+        onClick={toggleMaximize}
       >
-        <span
-          title={
-            isMaximized ? e('unmaximize') : e('maximize')
-          }
-          className={
-            'iblock font12 icon-maximize widnow-control-icon ' +
-              (isMaximized ? 'is-max' : 'not-max')
-          }
-        />
-      </div>
-      <div className='window-control-box window-control-close' onClick={closeApp}>
-        <CloseOutlined title={e('close')} className='iblock font12 widnow-control-icon' />
-      </div>
+        {isMaximized ? <CopyOutlined /> : <BorderOutlined />}
+      </button>
+      <button type='button' className='window-control-box window-control-close' aria-label={e('close')} title={e('close')} onClick={closeApp}>
+        <CloseOutlined />
+      </button>
     </div>
   )
 })
