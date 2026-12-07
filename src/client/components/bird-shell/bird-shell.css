@@ -245,8 +245,47 @@
 .bird-connections .tree-list-header { padding: 0 10px 6px; }
 .bird-connections .tree-list-header input { font-size: 14px; }
 .bird-connections .tree-list-header .ant-input-affix-wrapper { background: #0e1727; border: 1px solid #526788; border-radius: 5px; }
-.bird-connections .item-list-wrap { flex: 1; min-height: 0; }
+.bird-connections .item-list-wrap { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.bird-connections .tree-list-virtual-spacer { flex: none; }
 .bird-context-anchor { position: fixed; width: 1px; height: 1px; pointer-events: none; }
+.bird-connections .tree-item-op-wrap { position: absolute; right: 0; height: 100%; display: flex; opacity: 0; pointer-events: none; }
+.bird-connections .tree-list-row:is(:hover, :focus-within, :has(.ant-dropdown-open)) .tree-item-op-wrap {
+  opacity: 1;
+  pointer-events: auto;
+}
+.bird-connections .tree-list-row:is(:hover, :focus-within, :has(.ant-dropdown-open)) .tree-item { margin-right: 50px; }
+.bird-connections .bird-row-menu {
+  width: 24px;
+  height: 28px;
+  align-self: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: var(--bird-muted);
+  background: transparent;
+}
+.bird-connections .bird-row-menu:hover,
+.bird-connections .bird-row-menu:focus-visible { background: var(--bird-active); color: var(--bird-text); }
+.bird-connections .bird-row-menu:focus-visible { outline: 1px solid var(--bird-accent); }
+.bird-connections .tree-list-row.dnd-before,
+.bird-connections .tree-list-row.dnd-after { z-index: 1; }
+.bird-connections .tree-list-row.dnd-inside .tree-item {
+  box-shadow: inset 0 0 0 1px var(--bird-accent);
+  background: var(--bird-active);
+}
+.bird-tree-root-drop { flex: 1 0 auto; padding-inline: 12px; }
+.bird-tree-root-drop span { display: none; }
+.bird-tree-dragging .bird-tree-root-drop span {
+  display: block;
+  margin-block: 5px;
+  padding: 6px;
+  border: 1px dashed var(--bird-line);
+  border-radius: 4px;
+  color: var(--bird-muted);
+  font-size: 12px;
+  text-align: center;
+}
+.bird-tree-root-drop.dnd-inside span { border-color: var(--bird-accent); background: var(--bird-active); color: var(--bird-text); }
 .bird-connections .tree-item.selected, .bird-connections .tree-item.kb-selected { background: var(--bird-active); border-radius: 4px; }
 .bird-connections .tree-item-title { display: flex; align-items: center; gap: 7px; font-size: 14px; }
 .bird-connections .is-category .tree-item-title { font-size: 15px; font-weight: 650; }

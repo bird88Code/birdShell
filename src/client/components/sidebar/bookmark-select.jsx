@@ -63,6 +63,7 @@ export default auto(function BookmarkSelect (props) {
     expandedKeys,
     leftSidePanelWidth: bird ? props.width : leftSidePanelWidth,
     bookmarkGroupTree: store.bookmarkGroupTree,
+    onRowMenu: props.onRowMenu,
     autoFocus,
     initLoadingData
   }

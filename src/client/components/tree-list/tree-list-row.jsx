@@ -37,6 +37,7 @@ function TreeListRow (props) {
     onDragEnter,
     onDragLeave,
     onDragOver,
+    onRowMenu,
     isHidden
   } = props
   const { item, isGroup, parentId, depth } = row
@@ -62,6 +63,8 @@ function TreeListRow (props) {
     itemLabel: isGroup ? (item?.title || '') : (props.bird && item.title ? item.title : createName(item)),
     itemColor: item?.color,
     itemIcon: item?.icon,
+    itemHost: item.host,
+    bookmarkCount: item.bookmarkIds?.length || 0,
     itemDescription: item?.description,
     itemLevel: item?.level,
     itemPath,
@@ -103,6 +106,7 @@ function TreeListRow (props) {
           editItem={editItem}
           addSubCat={addSubCat}
           duplicateItem={duplicateItem}
+          onRowMenu={onRowMenu}
         />
       </div>
     )
@@ -137,6 +141,7 @@ function TreeListRow (props) {
           editItem={editItem}
           addSubCat={addSubCat}
           duplicateItem={duplicateItem}
+          onRowMenu={onRowMenu}
         />
       </div>
     </div>

@@ -51,34 +51,37 @@ function NewConnectionDialog ({ store, draft }) {
   )
 }
 
-function NewGroupDialog ({ store, parentId }) {
+export function BookmarkGroupDialog ({ store, parentId, group, onClose }) {
   const [form] = Form.useForm()
-  const [color, setColor] = useState(getRandomDefaultColor)
-  const [icon, setIcon] = useState('')
-  const close = () => { store.newBookmarkGroupParent = null }
+  const [color, setColor] = useState(() => group ? group.color || '' : getRandomDefaultColor())
+  const [icon, setIcon] = useState(group?.icon || '')
+  const close = onClose || (() => { store.newBookmarkGroupParent = null })
   const save = ({ title }) => {
-    store.addBookmarkGroup({
-      id: uid(),
-      title: title.trim(),
-      bookmarkIds: [],
-      bookmarkGroupIds: [],
-      ...(parentId ? { level: 2 } : {}),
-      color,
-      icon
-    }, parentId)
+    const fields = { title: title.trim(), color, icon }
+    if (group) {
+      store.editBookmarkGroup(group.id, fields)
+    } else {
+      store.addBookmarkGroup({
+        ...fields,
+        id: uid(),
+        bookmarkIds: [],
+        bookmarkGroupIds: [],
+        ...(parentId ? { level: 2 } : {})
+      }, parentId)
+    }
     close()
   }
   return (
     <Modal
       open centered width={380} getContainer={false}
       rootClassName='bird-create-dialog'
-      title={t('新建分组', 'New group')}
-      okText={t('创建', 'Create')}
+      title={group ? t('编辑分组', 'Edit group') : t('新建分组', 'New group')}
+      okText={group ? t('保存', 'Save') : t('创建', 'Create')}
       cancelText={t('取消', 'Cancel')}
       onCancel={close}
       onOk={() => form.submit()}
     >
-      <Form form={form} layout='vertical' onFinish={save}>
+      <Form form={form} layout='vertical' onFinish={save} initialValues={{ title: group?.title }}>
         <Form.Item
           name='title'
           label={t('分组名称', 'Group name')}
@@ -100,7 +103,7 @@ export default auto(function BirdCreateDialogs ({ store }) {
     <>
       {newBookmarkDraft && <NewConnectionDialog store={store} draft={newBookmarkDraft} />}
       {newBookmarkGroupParent !== null && (
-        <NewGroupDialog key={newBookmarkGroupParent} store={store} parentId={newBookmarkGroupParent} />
+        <BookmarkGroupDialog key={newBookmarkGroupParent} store={store} parentId={newBookmarkGroupParent} />
       )}
     </>
   )

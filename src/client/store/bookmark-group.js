@@ -117,11 +117,16 @@ export default Store => {
     if (tobeDel.bookmarkGroupIds && tobeDel.bookmarkGroupIds.length) {
       parentGroup.bookmarkGroupIds = [
         ...new Set([...parentGroup.bookmarkGroupIds, ...tobeDel.bookmarkGroupIds])
-      ]
+      ].filter(groupId => groupId !== parentGroup.id)
     }
 
-    // Remove the group from bookmarkGroups
+    for (const group of bookmarkGroups) {
+      if (group.bookmarkGroupIds?.includes(id)) {
+        group.bookmarkGroupIds = group.bookmarkGroupIds.filter(groupId => groupId !== id)
+      }
+    }
     bookmarkGroups.splice(index, 1)
+    store.expandedKeys = store.expandedKeys.filter(groupId => groupId !== id)
 
     // Reset current group if it was deleted
     if (id === store.currentBookmarkGroupId) {

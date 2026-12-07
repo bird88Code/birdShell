@@ -18,7 +18,7 @@ function areEqual (prevProps, nextProps) {
   const nextRowSelected = Boolean(nextProps.rowSelected)
 
   return prevProps.bird === nextProps.bird && prevProps.connected === nextProps.connected &&
-    prevProps.item.host === nextProps.item.host && prevProps.item.bookmarkIds?.length === nextProps.item.bookmarkIds?.length &&
+    prevProps.itemHost === nextProps.itemHost && prevProps.bookmarkCount === nextProps.bookmarkCount &&
     prevProps.isGroup === nextProps.isGroup &&
     prevProps.parentId === nextProps.parentId &&
     prevProps.staticList === nextProps.staticList &&
@@ -126,11 +126,7 @@ function TreeListItem (props) {
     'data-item-id': item.id,
     'data-parent-id': props.parentId,
     'data-is-group': isGroup ? 'true' : 'false',
-    onDragOver,
-    onDragStart,
-    onDragEnter,
-    onDragLeave,
-    onDrop
+    ...(!props.bird && { onDragOver, onDragStart, onDragEnter, onDragLeave, onDrop })
   }
   const titleProps = {
     className: 'tree-item-title',
@@ -153,8 +149,8 @@ function TreeListItem (props) {
           ? <><DesktopOutlined /><span className={'bird-bookmark-dot' + (props.connected ? ' connected' : '')} /></>
           : (isGroup ? groupTag : tag)}
         <span className='elli'>{titleHighlight}</span>
-        {props.bird && isGroup && <small className='bird-group-count'>({item.bookmarkIds?.length || 0})</small>}
-        {props.bird && !isGroup && !window.store.config.hideIP && <span className='bird-bookmark-address'>{item.host}</span>}
+        {props.bird && isGroup && <small className='bird-group-count'>({props.bookmarkCount})</small>}
+        {props.bird && !isGroup && !window.store.config.hideIP && <span className='bird-bookmark-address'>{props.itemHost}</span>}
       </div>
     </div>
   )

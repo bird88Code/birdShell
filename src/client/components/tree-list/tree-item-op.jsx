@@ -4,6 +4,7 @@ import {
   EditOutlined,
   FolderAddOutlined,
   FolderOpenOutlined,
+  MoreOutlined,
   RightSquareOutlined
 } from '@ant-design/icons'
 import {
@@ -12,6 +13,7 @@ import {
 } from 'antd'
 import { useState } from 'react'
 import CopyBookmark from '../bookmark-form/copy-bookmark'
+import { birdText } from '../bird-shell/design'
 import {
   defaultBookmarkGroupId
 } from '../../common/constants'
@@ -29,7 +31,8 @@ export default function TreeItemOp (props) {
     openMoveModal,
     editItem,
     addSubCat,
-    duplicateItem
+    duplicateItem,
+    onRowMenu
   } = props
 
   if (!item) {
@@ -40,7 +43,7 @@ export default function TreeItemOp (props) {
   const canShowSharedOps = !staticList && !isDefaultGroup
 
   const handleDel = (event) => {
-    del(pendingDeleteItem || item, event)
+    del(pendingDeleteItem || item, event, isGroup)
     setPendingDeleteItem(null)
   }
 
@@ -133,7 +136,7 @@ export default function TreeItemOp (props) {
     )
   }
 
-  const shouldShowEdit = !((staticList && isGroup) || (!staticList && !isGroup))
+  const shouldShowEdit = !onRowMenu && !((staticList && isGroup) || (!staticList && !isGroup))
   if (shouldShowEdit) {
     buttons.push(
       <EditOutlined
@@ -142,6 +145,23 @@ export default function TreeItemOp (props) {
         onClick={handleEditItem}
         className='edit-icon'
       />
+    )
+  }
+
+  if (onRowMenu) {
+    const label = birdText('更多操作', 'More actions')
+    buttons.push(
+      <button
+        key='row-menu'
+        type='button'
+        className='bird-row-menu'
+        title={label}
+        aria-label={label}
+        aria-haspopup='menu'
+        onClick={onRowMenu}
+      >
+        <MoreOutlined />
+      </button>
     )
   }
 

@@ -19,6 +19,7 @@ import copy from 'json-deep-copy'
 import NewButtonsGroup from './bookmark-toolbar'
 import findBookmarkGroupId from '../../common/find-bookmark-group-id'
 import { birdText } from '../bird-shell/design'
+import { getConnectionDropPosition, moveConnectionTreeItem, planConnectionDrop } from '../bird-shell/connection-drag'
 import getInitItem from '../../common/init-setting-item'
 import uid from '../../common/uid'
 import { action } from 'manate'
@@ -433,15 +434,20 @@ export default class ItemListTree extends Component {
     }), parentId ? undefined : this.scrollTreeToTop)
   }
 
-  del = (item, e) => {
-    e.stopPropagation()
+  del = action((item, e, isGroup) => {
+    e?.stopPropagation()
     const { store } = window
-    if (item.bookmarkIds) {
+    if (isGroup) {
       return store.delBookmarkGroup(item)
     }
-    store.onDelItem(item, this.props.type)
     store.delItem(item, this.props.type)
-  }
+    store.onDelItem(item, this.props.type)
+    for (const group of store.bookmarkGroups) {
+      if (group.bookmarkIds?.includes(item.id)) {
+        group.bookmarkIds = group.bookmarkIds.filter(id => id !== item.id)
+      }
+    }
+  })
 
   closeNewGroupForm = () => {
     this.setState({
@@ -551,6 +557,81 @@ export default class ItemListTree extends Component {
   openAll = (item) => {
     window.store.openAllBookmarkInCategory(item, this.props.panel)
   }
+
+  getBirdDragRow = element => {
+    const row = element.closest('.tree-list-row')?.querySelector('.tree-item')
+    return row && {
+      id: row.dataset.itemId,
+      isGroup: row.dataset.isGroup === 'true',
+      parentId: row.dataset.parentId.split('#').at(-1)
+    }
+  }
+
+  onBirdDragStart = e => {
+    const row = this.getBirdDragRow(e.target)
+    if (!row || !e.target.closest('.tree-item')) return
+    this.birdDragged = row
+    e.dataTransfer.effectAllowed = 'move'
+    e.dataTransfer.setData('application/x-birdshell-tree-item', row.id)
+    this.listRef.current.classList.add('bird-tree-dragging')
+  }
+
+  getBirdDrop = e => {
+    if (!this.birdDragged) return null
+    const row = e.target.closest('.tree-list-row')
+    const element = row || e.currentTarget.querySelector('.bird-tree-root-drop')
+    const target = row && this.getBirdDragRow(row)
+    const rect = element.getBoundingClientRect()
+    const position = getConnectionDropPosition(this.birdDragged, target, (e.clientY - rect.top) / rect.height)
+    const plan = planConnectionDrop(window.store.bookmarkGroups, this.birdDragged, target, position)
+    return plan && { element, plan }
+  }
+
+  highlightBirdDrop = (element, position) => {
+    const indicator = position && `dnd-${position}`
+    if (this.birdDropElement === element && this.birdDropIndicator === indicator) return
+    this.birdDropElement?.classList.remove(this.birdDropIndicator)
+    this.birdDropElement = element
+    this.birdDropIndicator = indicator
+    element?.classList.add(indicator)
+  }
+
+  onBirdDragOver = e => {
+    if (!this.birdDragged) return
+    const drop = this.getBirdDrop(e)
+    this.highlightBirdDrop(drop?.element, drop?.plan.position)
+    if (drop) e.preventDefault()
+    e.dataTransfer.dropEffect = drop ? 'move' : 'none'
+  }
+
+  onBirdDragLeave = e => {
+    if (!e.currentTarget.contains(e.relatedTarget)) this.highlightBirdDrop()
+  }
+
+  onBirdDragEnd = () => {
+    this.birdDragged = null
+    this.highlightBirdDrop()
+    this.listRef.current?.classList.remove('bird-tree-dragging')
+  }
+
+  onBirdDrop = action(e => {
+    e.preventDefault()
+    const source = this.birdDragged
+    const drop = this.getBirdDrop(e)
+    this.onBirdDragEnd()
+    if (!drop) return
+
+    const { store } = window
+    const { plan } = drop
+    moveConnectionTreeItem(store.bookmarkGroups, source, plan, window.translate('ROOT'))
+    if (!source.isGroup) {
+      setItemJSON(treeSortLsKey, null)
+      this.setState({ sort: null })
+    }
+    if (plan.parentId && plan.parentId !== rootBookmarkGroupId && !store.expandedKeys.includes(plan.parentId)) {
+      store.expandedKeys.push(plan.parentId)
+    }
+  })
 
   onDragStart = e => {
     let {
@@ -811,6 +892,7 @@ export default class ItemListTree extends Component {
         activeItemId={this.props.activeItemId}
         selectedRowKey={this.state.selectedRowKey}
         staticList={this.props.staticList}
+        onRowMenu={this.props.onRowMenu}
         leftSidePanelWidth={this.props.leftSidePanelWidth}
         {...pick(
           this,
@@ -969,6 +1051,7 @@ export default class ItemListTree extends Component {
       )
     }
     const {
+      bird,
       type,
       staticList,
       listStyle = {}
@@ -994,6 +1077,11 @@ export default class ItemListTree extends Component {
           tabIndex={0}
           onKeyDown={this.handleListKeyDown}
           onDoubleClick={this.handleDoubleClick}
+          onDragStart={bird ? this.onBirdDragStart : undefined}
+          onDragOver={bird ? this.onBirdDragOver : undefined}
+          onDragLeave={bird ? this.onBirdDragLeave : undefined}
+          onDragEnd={bird ? this.onBirdDragEnd : undefined}
+          onDrop={bird ? this.onBirdDrop : undefined}
         >
           {this.renderVirtualTreeContent(rows, editor)}
           {this.renderEditorOverlay(editor)}
@@ -1001,6 +1089,11 @@ export default class ItemListTree extends Component {
             <p className='bird-tree-empty'>
               {birdText('还没有连接，点击上方的加号添加', 'No connections yet. Use the plus button to add one.')}
             </p>
+          )}
+          {bird && (
+            <div className='bird-tree-root-drop'>
+              <span>{birdText('移到顶层', 'Move to top level')}</span>
+            </div>
           )}
         </div>
       </div>
