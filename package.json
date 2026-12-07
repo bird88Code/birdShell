@@ -1,7 +1,7 @@
 {
   "name": "birdshell",
   "productName": "birdShell",
-  "version": "6.2.9",
+  "version": "6.2.10",
   "description": "birdShell: a Windows SSH/SFTP terminal client.",
   "main": "app.js",
   "scripts": {
